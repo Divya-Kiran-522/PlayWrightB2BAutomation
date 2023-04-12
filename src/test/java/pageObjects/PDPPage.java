@@ -351,7 +351,92 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Template Saved')]")
 	public WebElement TemplateToastMsg;
-	
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'List Price')]")
+	public WebElement ListPrice;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Special Contract')]")
+	public WebElement SpecialContract;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--unit-price list-price']")
+	public WebElement UnitPrice;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--total-price']")
+	public WebElement TotalPrice;
+
+	@FindBy(how = How.XPATH, using = "//input[@id='qtyInput']")
+	public WebElement qtyInput;
+
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[1]")
+	public WebElement EndUser;
+
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[2]")
+	public WebElement ExpirationDate;
+
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[3]")
+	public WebElement ApporvedQTY;
+
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[4]")
+	public WebElement RemainingQTY;
+
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[5]")
+	public WebElement OrderedQTY;
+
+	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[6]/input[1]")
+	public WebElement OrderedQTY1;
+
+	@FindBy(how = How.XPATH, using = "//tbody/tr[2]/td[6]/input[1]")
+	public WebElement DiscountOrderedQTY2;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Subtotal QTY')]")
+	public WebElement SubtotalQTY;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__subtotal--qty subtotal-qty--operators']")
+	public WebElement SubtotalQTYTotal;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Item Total')]")
+	public WebElement ItemTotal;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__total-and-checkout--total-price item-total']")
+	public WebElement ItemTotalPrice;
+
+	@FindBy(how = How.XPATH, using = "//p[contains(text(),'List price: add to cart to see your price.')]")
+	public WebElement SPMListPriceText;
+
+	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
+	public WebElement SPMAddToCartCTA;
+
+	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary  add-to-cart__checkout checkout_button']")
+	public WebElement SPMCheckoutPopupCTA;
+
+	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")
+	public WebElement RailsHeader;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Total Operators must = total Rails')]")
+	public WebElement TotalOperatorsText;
+
+	@FindBy(how = How.XPATH, using = "//th[contains(text(),'RAIL')]")
+	public WebElement RailHeader;
+
+	@FindBy(how = How.XPATH, using = "//th[contains(text(),'PRODUCT CODE')]")
+	public WebElement ProductCode;
+
+	@FindBy(how = How.XPATH, using = "//th[contains(text(),'PRICE')][1]")
+	public WebElement PricePerItem;
+
+	@FindBy(how = How.XPATH, using = "//table[@id='rails-table']//th[contains(text(),'ORDERED')]")
+	public WebElement SPMRailsOrderedQTY;
+
+	@FindBy(how = How.XPATH, using = "//th[contains(text(),'PRICE')][2]")
+	public WebElement PriceTotal;
+
+	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
+	public WebElement SPMAddRails;
+
+	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
+	public WebElement RailsQTY;
+
+
 	public PDPPage(WebDriver driver) {
 
 		this.driver = driver;

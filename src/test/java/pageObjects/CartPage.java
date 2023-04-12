@@ -195,6 +195,34 @@ public class CartPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-toast__message']//a[contains(text(),'Saved Carts')]")
 	public WebElement SavedCartLinkToastMsg;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-count-container__discount-banner']")
+	public WebElement SPMContractMessage;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Special Contract Price')]")
+	public WebElement SPMContractPriceText;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price'][1]")
+	public WebElement SPMContractPrice;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'My price')]")
+	public WebElement SPMMyPriceText;
+
+	@FindBy(how = How.XPATH, using = "//body/div[1]/form[1]/section[1]/main[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/section[1]/div[2]/div[1]/span[3]")
+	public WebElement SPMMYPrice;
+
+	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")
+	public WebElement SPMRailsHeader;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-price']")
+	public WebElement SPMRailsContractPrice;
+
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-spm']")
+	public WebElement SPMRailsMYPrice;
+
+
+
+
 	
 	public CartPage(WebDriver driver) {
 		this.driver = driver;

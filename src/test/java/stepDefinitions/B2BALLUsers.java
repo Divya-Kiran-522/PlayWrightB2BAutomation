@@ -37,6 +37,28 @@ public class B2BALLUsers extends BaseClass {
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	   }
+
+	@Given("^User will log in as SPM US registered user$")
+	public void user_will_log_in_as_SPM_US_registered_user() throws Throwable {
+		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		pageLoadTimeout();
+		sendKeys(loginpage.userName, "automationuserusbuilderspm@mailinator.com");
+		sendKeys(loginpage.password, "Test@123");
+		click(loginpage.PartnerAccountSignInHeader);
+		jsClick(loginpage.signinButton);
+	}
+
+
+	@Given("^User will log in as SPM CA registered user$")
+	public void user_will_log_in_as_SPM_CA_registered_user() throws Throwable {
+		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		pageLoadTimeout();
+		sendKeys(loginpage.userName, "automationuserbuilderspmca@mailinator.com");
+		sendKeys(loginpage.password, "Test@123");
+		click(loginpage.PartnerAccountSignInHeader);
+		jsClick(loginpage.signinButton);
+
+	}
 	
 	@Given("^User will log in as No order Limited Pricing user$")
 	public void user_will_log_in_as_No_order_Limited_Pricing_user() throws Throwable {
@@ -47,6 +69,8 @@ public class B2BALLUsers extends BaseClass {
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
+
+
 	
 	@Given("^User will log in as No order No Pricing user$")
 	public void user_will_log_in_as_No_order_No_Pricing_user() throws Throwable {
