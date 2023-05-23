@@ -64,7 +64,7 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_No_order_Limited_Pricing_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "NoOrderLimitedPricing@mailinator.com");
+	   sendKeys(loginpage.userName, "uat1noorderwithlimitedpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
@@ -76,7 +76,7 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_No_order_No_Pricing_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "NoOrderNoPricing@mailinator.com");
+	   sendKeys(loginpage.userName, "uat1noorderorpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
@@ -86,7 +86,7 @@ public class B2BALLUsers extends BaseClass {
 	public void User_will_log_in_as_US_no_order_with_pricing_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "demouatnoorderwithpricing@mailinator.com");
+	   sendKeys(loginpage.userName, "uat1noorderwithpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);

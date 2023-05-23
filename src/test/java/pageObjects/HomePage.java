@@ -40,7 +40,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Legal Disclaimer')]")
 	public WebElement LegalDiscFooterLink;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Privacy Policy') and contains(@title,'Privacy Policy')]")
+	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Privacy Notice') and contains(@title,'Privacy Notice')]")
 	public WebElement PrivacyPolicyFooterLink;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Social Terms & Conditions')]")

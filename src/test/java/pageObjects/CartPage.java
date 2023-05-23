@@ -220,10 +220,6 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-spm']")
 	public WebElement SPMRailsMYPrice;
 
-
-
-
-	
 	public CartPage(WebDriver driver) {
 		this.driver = driver;
 		wait = new WebDriverWait(driver, Duration.ofSeconds(30));

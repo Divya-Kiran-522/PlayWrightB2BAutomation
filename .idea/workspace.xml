@@ -4,27 +4,29 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Non bbu products and users are added">
-      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC102ValidationofBuilderSPMSectiononPDPPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC103OrderProcessingForSPMProducts.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC104ValidationofRailsProductonPDPPageforCAUser.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC105CAOrderProcessingForSPMProductswithRailsandAccessories.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC104ValidationofRailsProductonPDPPageforCAUser.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC105CAOrderProcessingForSPMProductswithRailsandAccessories.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC106OrderconfirmationemailforBuilderSPMUSregisteredPaymenttermsuser.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC107OrderconfirmationemailforBuilderSPMCAuser.feature" afterDir="false" />
+    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Added Builder SPM Scripts">
+      <change afterPath="$PROJECT_DIR$/src/test/java/pageObjects/SavedCartDetailsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC108ValidationofSavedCartdetailsPage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC108ValidationofSavedCartdetailsPage.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -114,6 +116,26 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="Scenario: Validation of saved cart details page" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="1.2" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC108ValidationofSavedCartdetailsPage.feature" />
+      <option name="GLUE" value="stepDefinitions" />
+      <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
+      <module name="B2BAutomation" />
+      <option name="NAME_FILTER" value="^Validation of saved cart details page$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Validation of saved cart details page$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Validation of saved cart details page" />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="cucumber.api.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TestRunner" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="B2BAutomation" />
       <extension name="coverage">
@@ -132,6 +154,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.TestRunner" />
+        <item itemvalue="Cucumber Java.Scenario: Validation of saved cart details page" />
         <item itemvalue="Cucumber Java.Scenario: Product Detail Page GDO without rails adding to cart." />
         <item itemvalue="Cucumber Java.Scenario: Product Detail Page SPM Product accessories adding to cart." />
         <item itemvalue="Cucumber Java.Scenario: Product Detail Page GDO without rails and accessories adding to cart path." />
@@ -182,7 +205,14 @@
       <option name="project" value="LOCAL" />
       <updated>1679913637329</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Added Builder SPM Scripts">
+      <created>1681320122795</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1681320122795</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -200,7 +230,8 @@
     <MESSAGE value="Updated Editshipto and users" />
     <MESSAGE value="Incentives Test Cases are included" />
     <MESSAGE value="Non bbu products and users are added" />
-    <option name="LAST_COMMIT_MESSAGE" value="Non bbu products and users are added" />
+    <MESSAGE value="Added Builder SPM Scripts" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Builder SPM Scripts" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/B2B_Automation$Scenario__Product_Detail_Page_SPM_Product_accessories_adding_to_cart_.ic" NAME="Scenario: Product Detail Page SPM Product accessories adding to cart. Coverage Results" MODIFIED="1681131112922" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false">
