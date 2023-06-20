@@ -223,6 +223,20 @@ public class BaseClass {
 		}
 	}
 
+	public static void selectByValue(WebElement element, int dropdownValue) {
+		try {
+			Select dd = new Select(element);
+			/*WebDriverWait wait = new WebDriverWait(driver, 60);
+			wait.until(ExpectedConditions.elementToBeClickable(dropDown));*/
+			explicitWaitVisible(element);
+			dd.selectByIndex(dropdownValue);
+			highLightElement(element);
+		} catch (Exception e) {
+
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+		}
+	}
+
 	public static void sendKeys(WebElement element, String text) throws ClassNotFoundException, SQLException, IOException {
 		try {
 			pageLoadTimeout();

@@ -15,7 +15,10 @@ public class CheckoutPage extends BaseClass{
 	
 	WebDriver driver;
 	WebDriverWait wait;
-	
+
+
+	@FindBy(how = How.XPATH, using = "//h1[@class='p3-page-checkout__header-title']")
+	public WebElement Checkoutpageheader;
 	@FindBy(how = How.ID, using = "deliveryDetailsFormSave")
 	public WebElement ShippingandDeliverySaveButton;
 	
@@ -285,6 +288,9 @@ public class CheckoutPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Payment')]")
 	public WebElement PaymentLabel;
+
+	@FindBy(how = How.XPATH, using = "//p[@class = 'p3-product__estshipdate']")
+	public WebElement EstShipdate;
 	
 	public CheckoutPage(WebDriver driver) {
 		this.driver = driver;

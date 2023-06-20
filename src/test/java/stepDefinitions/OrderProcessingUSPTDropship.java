@@ -20,7 +20,8 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
 	
 	String pdpurl = configFileReader.getApplicationUrl();
-	
+
+
 	@Given("^User will navigate to PDP page of product \"([^\"]*)\"$")
 	public void user_will_navigate_to_PDP_page_of_product(String arg1) throws Throwable {
 		driver.navigate().to(pdpurl+arg1);
@@ -84,5 +85,7 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 	    jsClick(checkout.DropShipAddressSaveButton);
 	    Thread.sleep(15000);
 	}
+
+
 
 }

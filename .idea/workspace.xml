@@ -4,17 +4,29 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Added Builder SPM Scripts">
-      <change afterPath="$PROJECT_DIR$/src/test/java/pageObjects/SavedCartDetailsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC108ValidationofSavedCartdetailsPage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC108ValidationofSavedCartdetailsPage.feature" afterDir="false" />
+    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Added Saved Cart functionality and Restore functionality">
+      <change afterPath="$PROJECT_DIR$/src/test/java/pageObjects/BackOfficePage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC109ValidationofEstimateShipto.feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC110ValidateEstimatedshiptodateforUSsingleshiptoPTuser .feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC112ValidateEstimatedshiptodateforUSsingleshiptoCCuser .feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC114ValidateEstimatedshiptodateforCASoldtoCCuser .feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC115ValidateEstimatedshiptodateforCASoldtoPTuser .feature" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC116ValidateEstimatedshiptodateforUSSoldtoPTuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/baseClass/BaseClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/baseClass/BaseClass.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CheckoutPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CheckoutPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderConfirmationPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderConfirmationPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSPTDropship.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSPTDropship.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderprocessingCAPT.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderprocessingCAPT.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,20 +63,28 @@
     &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/dkiran/B2CAUTOMATION&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/dkiran/B2B Automation/src/test/resources/features&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;inlay.hints&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\dkiran\B2B Automation\src\test\resources\features" />
+    </key>
+  </component>
   <component name="RunManager" selected="JUnit.TestRunner">
-    <configuration name="Scenario: Product Detail Page GDO without rails adding to cart." type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Enable Estimate ship to flag from backofiice" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC109ValidationofEstimateShipto.feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Product Detail Page GDO without rails adding to cart\.$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Product Detail Page GDO without rails adding to cart\.$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Product Detail Page GDO without rails adding to cart." />
+      <option name="NAME_FILTER" value="^Enable Estimate ship to flag from backofiice$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Enable Estimate ship to flag from backofiice$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Enable Estimate ship to flag from backofiice" />
       <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -76,15 +96,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Scenario: Product Detail Page GDO without rails and accessories adding to cart path." type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Validate Delivery option toggle on Cart page (1)" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSMultipleshiptoCCuser .feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Product Detail Page GDO without rails and accessories adding to cart path\.$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Product Detail Page GDO without rails and accessories adding to cart path\.$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Product Detail Page GDO without rails and accessories adding to cart path." />
+      <option name="NAME_FILTER" value="^Validate Delivery option toggle on Cart page$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Validate Delivery option toggle on Cart page$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Validate Delivery option toggle on Cart page" />
       <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -96,15 +116,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Scenario: Product Detail Page SPM Product accessories adding to cart." type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Validate Delivery option toggle on Cart page" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Product Detail Page SPM Product accessories adding to cart\.$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Product Detail Page SPM Product accessories adding to cart\.$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Product Detail Page SPM Product accessories adding to cart." />
+      <option name="NAME_FILTER" value="^Validate Delivery option toggle on Cart page$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Validate Delivery option toggle on Cart page$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Validate Delivery option toggle on Cart page" />
       <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -116,15 +136,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Scenario: Validation of saved cart details page" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Verify Cart page with Single shipto locatons" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC108ValidationofSavedCartdetailsPage.feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSMultipleshiptoCCuser .feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Validation of saved cart details page$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Validation of saved cart details page$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Validation of saved cart details page" />
+      <option name="NAME_FILTER" value="^Verify Cart page with Single shipto locatons$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Verify Cart page with Single shipto locatons$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Verify Cart page with Single shipto locatons" />
       <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -154,10 +174,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.TestRunner" />
-        <item itemvalue="Cucumber Java.Scenario: Validation of saved cart details page" />
-        <item itemvalue="Cucumber Java.Scenario: Product Detail Page GDO without rails adding to cart." />
-        <item itemvalue="Cucumber Java.Scenario: Product Detail Page SPM Product accessories adding to cart." />
-        <item itemvalue="Cucumber Java.Scenario: Product Detail Page GDO without rails and accessories adding to cart path." />
+        <item itemvalue="Cucumber Java.Scenario: Verify Cart page with Single shipto locatons" />
+        <item itemvalue="Cucumber Java.Scenario: Validate Delivery option toggle on Cart page (1)" />
+        <item itemvalue="Cucumber Java.Scenario: Validate Delivery option toggle on Cart page" />
+        <item itemvalue="Cucumber Java.Scenario: Enable Estimate ship to flag from backofiice" />
       </list>
     </recent_temporary>
   </component>
@@ -212,7 +232,14 @@
       <option name="project" value="LOCAL" />
       <updated>1681320122795</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Added Saved Cart functionality and Restore functionality">
+      <created>1684844249189</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1684844249189</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -231,7 +258,18 @@
     <MESSAGE value="Incentives Test Cases are included" />
     <MESSAGE value="Non bbu products and users are added" />
     <MESSAGE value="Added Builder SPM Scripts" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Builder SPM Scripts" />
+    <MESSAGE value="Added Saved Cart functionality and Restore functionality" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Saved Cart functionality and Restore functionality" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.NullPointerException" package="java.lang" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/B2B_Automation$Scenario__Product_Detail_Page_SPM_Product_accessories_adding_to_cart_.ic" NAME="Scenario: Product Detail Page SPM Product accessories adding to cart. Coverage Results" MODIFIED="1681131112922" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false">

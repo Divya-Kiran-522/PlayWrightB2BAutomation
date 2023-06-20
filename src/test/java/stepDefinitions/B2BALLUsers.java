@@ -9,13 +9,7 @@ import baseClass.ConfigFileReader;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-import pageObjects.CartPage;
-import pageObjects.CheckoutPage;
-import pageObjects.HomePage;
-import pageObjects.LoginPage;
-import pageObjects.MiniCartFlyerPage;
-import pageObjects.OrderConfirmationPage;
-import pageObjects.QuickOrderPage;
+import pageObjects.*;
 
 public class B2BALLUsers extends BaseClass {
 	
@@ -26,7 +20,10 @@ public class B2BALLUsers extends BaseClass {
 	   CartPage cartPage = PageFactory.initElements(driver, CartPage.class);
 	   CheckoutPage checkoutPage = PageFactory.initElements(driver, CheckoutPage.class);
 	   OrderConfirmationPage orderConfirmationPage = PageFactory.initElements(driver, OrderConfirmationPage.class);
+	   BackOfficePage backOfficePage = PageFactory.initElements(driver, BackOfficePage.class);
 	   public static ConfigFileReader configFileReader = new ConfigFileReader();
+
+
 	   
 	@Given("^User will log in as US registered Payment Term user$")
 	public void user_will_log_in_as_US_registered_Payment_Term_user() throws Throwable {
@@ -163,7 +160,7 @@ public class B2BALLUsers extends BaseClass {
 	   jsClick(loginpage.signinButton);
 	
 	}
-	
+
 	@Given("^User verify log in is successful$")
 	public void user_verify_log_in_is_successful() throws Throwable {
 	    //isElementDisplayed(homepage.HeaderSearchTextBox, true);
@@ -248,9 +245,11 @@ public class B2BALLUsers extends BaseClass {
 	    jsClick(checkoutPage.CheckoutStickyPlaceOrderButton);
 	}
 
+
 	@Then("^User will be redirected to order confirmation page$")
 	public void user_will_be_redirected_to_order_confirmation_page() throws Throwable {
 		isElementDisplayed(orderConfirmationPage.OrderConfMessageText, true);
 	}
+
 
 }

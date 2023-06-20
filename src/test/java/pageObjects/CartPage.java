@@ -220,6 +220,24 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-spm']")
 	public WebElement SPMRailsMYPrice;
 
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-checkout-est-ship-disclaimer-single']")
+	public WebElement Estdatemessage;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-product_cart_estshipdate '][1]")
+	public WebElement EstShiptodate;
+
+	@FindBy(how = How.XPATH, using = "//div[@class = 'est-ship-text-secondary']")
+	public WebElement SoldtoText;
+
+	@FindBy(how = How.XPATH, using = "//select[@id = 'addressDataId']")
+	public WebElement SelectShipTo;
+
+	@FindBy(how = How.XPATH, using = "//button[@id = 'saveShipAddressButton']")
+	public WebElement SoldtoUpdateCTA;
+
+
+
+
 	public CartPage(WebDriver driver) {
 		this.driver = driver;
 		wait = new WebDriverWait(driver, Duration.ofSeconds(30));

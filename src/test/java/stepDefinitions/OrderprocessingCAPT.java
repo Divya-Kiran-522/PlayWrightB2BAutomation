@@ -11,6 +11,7 @@ import pageObjects.LoginPage;
 public class OrderprocessingCAPT extends BaseClass {
 	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
 	CheckoutPage checkout = PageFactory.initElements(driver, CheckoutPage.class);
+
 	
 	@Then("^User will add CA dropship address$")
 	public void user_will_add_CA_dropship_address() throws Throwable {

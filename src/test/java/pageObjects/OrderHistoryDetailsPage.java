@@ -86,6 +86,10 @@ public class OrderHistoryDetailsPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Order #')]")
 	public WebElement OrderDetailPageTitle;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-order-details__est_ship'][1]")
+	public WebElement EstShiptodate;
+
 	
 	public OrderHistoryDetailsPage(WebDriver driver) {
 		// TODO Auto-generated constructor stub

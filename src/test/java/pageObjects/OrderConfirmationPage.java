@@ -24,6 +24,14 @@ public class OrderConfirmationPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Merci! Order')]")
 	public WebElement frOrderConfMessageText;
+
+	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Shipping & Delivery')]")
+	public WebElement Orderconfirmationpageheader;
+
+
+	@FindBy(how = How.XPATH, using = "//p[@class = 'p3-product__estshipdate']")
+	public WebElement EstShipdate;
+
 	
 	public OrderConfirmationPage(WebDriver driver) {
 		this.driver = driver;
