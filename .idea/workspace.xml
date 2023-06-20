@@ -4,30 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Added Saved Cart functionality and Restore functionality">
-      <change afterPath="$PROJECT_DIR$/src/test/java/pageObjects/BackOfficePage.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC109ValidationofEstimateShipto.feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC110ValidateEstimatedshiptodateforUSsingleshiptoPTuser .feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC112ValidateEstimatedshiptodateforUSsingleshiptoCCuser .feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC114ValidateEstimatedshiptodateforCASoldtoCCuser .feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC115ValidateEstimatedshiptodateforCASoldtoPTuser .feature" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC116ValidateEstimatedshiptodateforUSSoldtoPTuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/baseClass/BaseClass.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/baseClass/BaseClass.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CheckoutPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CheckoutPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderConfirmationPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderConfirmationPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSPTDropship.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSPTDropship.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderprocessingCAPT.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderprocessingCAPT.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" afterDir="false" />
-    </list>
+    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Estimated shipto address functionality added" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -239,7 +216,14 @@
       <option name="project" value="LOCAL" />
       <updated>1684844249189</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Estimated shipto address functionality added">
+      <created>1687267574620</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1687267574620</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -259,7 +243,8 @@
     <MESSAGE value="Non bbu products and users are added" />
     <MESSAGE value="Added Builder SPM Scripts" />
     <MESSAGE value="Added Saved Cart functionality and Restore functionality" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Saved Cart functionality and Restore functionality" />
+    <MESSAGE value="Estimated shipto address functionality added" />
+    <option name="LAST_COMMIT_MESSAGE" value="Estimated shipto address functionality added" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
