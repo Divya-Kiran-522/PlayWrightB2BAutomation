@@ -98,7 +98,7 @@
 
 	</dependencies>
 		<properties>
-		<envname>UAT</envname>
+		<envname>CCV2</envname>
 		<browsername>CHROME</browsername>
 		</properties>
 	

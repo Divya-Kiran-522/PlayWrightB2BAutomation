@@ -4,7 +4,25 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Estimated shipto address functionality added" />
+    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Estimated shipto address functionality added">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/config.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC110ValidateEstimatedshiptodateforUSsingleshiptoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC110ValidateEstimatedshiptodateforUSsingleshiptoPTuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC112ValidateEstimatedshiptodateforUSsingleshiptoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC112ValidateEstimatedshiptodateforUSsingleshiptoCCuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC114ValidateEstimatedshiptodateforCASoldtoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC114ValidateEstimatedshiptodateforCASoldtoCCuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC115ValidateEstimatedshiptodateforCASoldtoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC115ValidateEstimatedshiptodateforCASoldtoPTuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC116ValidateEstimatedshiptodateforUSSoldtoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC116ValidateEstimatedshiptodateforUSSoldtoPTuser .feature" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -53,26 +71,6 @@
     </key>
   </component>
   <component name="RunManager" selected="JUnit.TestRunner">
-    <configuration name="Scenario: Enable Estimate ship to flag from backofiice" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
-      <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC109ValidationofEstimateShipto.feature" />
-      <option name="GLUE" value="stepDefinitions" />
-      <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
-      <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Enable Estimate ship to flag from backofiice$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Enable Estimate ship to flag from backofiice$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Enable Estimate ship to flag from backofiice" />
-      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="cucumber.api.cli.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="Scenario: Validate Delivery option toggle on Cart page (1)" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
       <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSMultipleshiptoCCuser .feature" />
@@ -133,6 +131,26 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="Scenario: Verify non BBU product on checkout Page" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+      <option name="CUCUMBER_CORE_VERSION" value="1.2" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" />
+      <option name="GLUE" value="stepDefinitions" />
+      <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
+      <module name="B2BAutomation" />
+      <option name="NAME_FILTER" value="^Verify non BBU product on checkout Page$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Verify non BBU product on checkout Page$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Verify non BBU product on checkout Page" />
+      <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="cucumber.api.cli.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TestRunner" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="B2BAutomation" />
       <extension name="coverage">
@@ -151,10 +169,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.TestRunner" />
+        <item itemvalue="Cucumber Java.Scenario: Verify non BBU product on checkout Page" />
         <item itemvalue="Cucumber Java.Scenario: Verify Cart page with Single shipto locatons" />
         <item itemvalue="Cucumber Java.Scenario: Validate Delivery option toggle on Cart page (1)" />
         <item itemvalue="Cucumber Java.Scenario: Validate Delivery option toggle on Cart page" />
-        <item itemvalue="Cucumber Java.Scenario: Enable Estimate ship to flag from backofiice" />
       </list>
     </recent_temporary>
   </component>
@@ -223,7 +241,14 @@
       <option name="project" value="LOCAL" />
       <updated>1687267574620</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="Estimated shipto address functionality added">
+      <created>1687267686064</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1687267686064</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">

@@ -189,12 +189,20 @@ public class B2BALLUsers extends BaseClass {
 
 	@Then("^User will proceed to cart page from mini cart flyer$")
 	public void i_will_proceed_to_cart_page_from_mini_cart_flyer() throws Throwable {
-	    jsClick(miniCartFlyerPage.MiniCartFlyerCheckout);
+		jsClick(miniCartFlyerPage.MiniCartFlyerCheckout);
+		Thread.sleep(4000);
+
+
 	}
 
 	@When("^User click on Checkout button in cart page$")
 	public void i_click_on_Checkout_button_in_cart_page() throws Throwable {
 	    jsClick(cartPage.CartPageCheckoutButton);
+	}
+
+	@Then("^User will Click on Reviewitems and view cart CTA$")
+	public void user_will_Click_on_Reviewitems_and_view_cart_CTA() throws Throwable {
+		jsClick(cartPage.RemoveItemsViewCart);
 	}
 
 	@Then("^User Navigates to Checkout page$")

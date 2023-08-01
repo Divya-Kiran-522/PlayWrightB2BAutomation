@@ -54,6 +54,9 @@ public class CartPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Checkout')]")
 	public WebElement CartPageCheckoutButton;
+
+	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Remove Item(s) & View Cart')]")
+	public WebElement RemoveItems;
 	
 	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Caisse')]")
 	public WebElement frCartPageCheckoutButton;

@@ -147,7 +147,9 @@ public class EstimatedShiptoDate extends BaseClass {
 
     @Given("^User is on cart page$")
     public void user_is_on_cart_page() throws Throwable {
+        Thread.sleep(3000);
         isElementDisplayed(cartPage.CartPageTitle,true);
+
     }
 
     @Given("^User Validates Estimated ship to message on cart page$")
@@ -197,7 +199,7 @@ public class EstimatedShiptoDate extends BaseClass {
         String ordernumberindex = messageConfsplit[3];
         ordernumber = ordernumberindex.substring(1);
         Thread.sleep(10000);
-        driver.navigate().to("https://partner-uat.liftmaster.com/my-account/order/"+ordernumber);
+        driver.navigate().to("/my-account/order/"+ordernumber);
         pageLoadTimeout();
     }
 
