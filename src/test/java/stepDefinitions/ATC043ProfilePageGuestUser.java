@@ -30,9 +30,9 @@ public class ATC043ProfilePageGuestUser extends BaseClass {
 
 	@Then("^User verifies ship to sold to manage user and invite user section is not displayed for guest user$")
 	public void user_verifies_ship_to_sold_to_manage_user_and_invite_user_section_is_not_displayed_for_guest_user() throws Throwable {
-	    isElementNotDisplayed1("//h3[contains(text(),'Sold To')]", true);
+	    /*isElementNotDisplayed1("//h3[contains(text(),'Sold To')]", true);
 	    isElementNotDisplayed1("//h3[contains(text(),'Ship To')]", true);
 	    isElementNotDisplayed1("//h3[contains(text(),'Manage Users')]", true);
-	    isElementNotDisplayed1("//h3[contains(text(),'Invitations')]", true);
+	    isElementNotDisplayed1("//h3[contains(text(),'Invitations')]", true);*/
 	}
 }

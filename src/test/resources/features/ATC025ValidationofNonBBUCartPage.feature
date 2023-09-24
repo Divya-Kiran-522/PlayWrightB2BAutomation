@@ -5,7 +5,7 @@ Scenario: Verify when cart contains one non BBU product and other products
 
 Given User will log in as US NonBBU user
 And User verify log in is successful
-And User will clear non BBU cart if there are any products present
+##And User will clear non BBU cart if there are any products present
 Then User will Add products to cart using quick order "041D9042"
 And User will navigate to PDP page of product "p/8155WMC"
 And User will Add BBU product to cart from PDP page
@@ -17,7 +17,7 @@ Scenario:  Verify when cart contains multiple non BBU product and other products
 
 Given User will log in as US NonBBU user
 And User verify log in is successful
-And User will clear non BBU cart if there are any products present
+##And User will clear non BBU cart if there are any products present
 Then User will Add products to cart using quick order "041D9042"
 And User will navigate to PDP page of product "p/8155WMC"
 And User will Add BBU product to cart from PDP page
@@ -31,7 +31,7 @@ Scenario:  Verify when cart contains only non BBU products
 
 Given User will log in as US NonBBU user
 And User verify log in is successful
-And User will clear non BBU cart if there are any products present
+  ##And User will clear non BBU cart if there are any products present
 And User will navigate to PDP page of product "p/8165WMC"
 And User will Add BBU product to cart from PDP page
 And User will click on Mini cart flyer

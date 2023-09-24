@@ -31,7 +31,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Contact Us')]")
 	public WebElement ContactUSFooterLink;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Partner Support') and contains (@title,'Partner Support')]")
+	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Partner Support')]")
 	public WebElement PartnerSupportFooterLink;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'FAQ')]")
@@ -40,7 +40,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Legal Disclaimer')]")
 	public WebElement LegalDiscFooterLink;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Privacy Notice') and contains(@title,'Privacy Notice')]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Policy')]")
 	public WebElement PrivacyPolicyFooterLink;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Social Terms & Conditions')]")

@@ -6,7 +6,7 @@ Feature: ATC107 Validating order confirmation email and OrderHistory for Builder
     Given User will log in as SPM CA registered user
     And User verify log in is successful
     And User will clear cart if there are any products present
-    When User navigates to PDP page of product "8160WMC"
+    When User navigates to PDP page of product "84602MC"
     Then User selects Special Contract on GDO product
     Then User selects rails on GDO product
     And User clicks on Add to Cart CTA for Rails product

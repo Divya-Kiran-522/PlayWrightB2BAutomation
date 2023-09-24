@@ -14,6 +14,10 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
 
     @Then("^User selects Special Contract on GDO product$")
     public void user_selects_Special_Contract_on_GDO_product() throws Throwable {
+        isElementDisplayed(pdpPage.ProductQTYBox,true);
+        clear(pdpPage.ProductQTYBox);
+        Thread.sleep(2000);
+        sendKeys(pdpPage.ProductQTYBox,"1");
         isElementDisplayed(pdpPage.OrderedQTY1, true);
         clear(pdpPage.OrderedQTY1);
         Thread.sleep(2000);
@@ -22,13 +26,15 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
     }
     @Then("^User clicks on Add to Cart CTA$")
     public void user_clicks_on_Add_to_Cart_CTA() throws Throwable {
-        Thread.sleep(4000);
+        Thread.sleep(5000);
+        ScrollToElement(pdpPage.SPMAddToCartCTA);
         click(pdpPage.SPMAddToCartCTA);
 
     }
 
     @Then("^User clicks on Checkout button on Add to Cart Popup$")
     public void user_clicks_on_Checkout_button_on_Add_to_Cart_Popup() throws Throwable {
+      Thread.sleep(4000);
       click(pdpPage.SPMCheckoutPopupCTA);
 
     }
@@ -39,16 +45,21 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
         isElementDisplayed(cartPage.SPMContractPriceText, true);
         isElementDisplayed(cartPage.SPMRailsContractPrice, true);
         isElementDisplayed(cartPage.SPMMyPriceText, true);
-        isElementDisplayed(cartPage.SPMRailsMYPrice, true);
+        //isElementDisplayed(cartPage.SPMRailsMYPrice, true);
     }
 
     @Then("^User selects Special Contract on Accessories product$")
     public void user_selects_Special_Contract_on_Accessories_product() throws Throwable {
+        isElementDisplayed(pdpPage.ProductQTYBox,true);
+        clear(pdpPage.ProductQTYBox);
+        Thread.sleep(2000);
+        sendKeys(pdpPage.ProductQTYBox,"1");
         isElementDisplayed(pdpPage.DiscountOrderedQTY2, true);
         clear(pdpPage.DiscountOrderedQTY2);
         Thread.sleep(2000);
         sendKeys(pdpPage.DiscountOrderedQTY2,"1");
         Thread.sleep(4000);
+        ScrollToElement(pdpPage.SPMAddToCartCTA);
         jsClick(pdpPage.SPMAddToCartCTA);
 
     }

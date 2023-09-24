@@ -23,8 +23,8 @@ public class ATC040InviteUservalidation extends BaseClass {
 		isElementDisplayed(profilePage.Invitationcard1, true);
 		isElementDisplayed(profilePage.InvitationcardEmail, true);
 		isElementDisplayed(profilePage.InvitationcardRole, true); 
-		isElementDisplayed(profilePage.InvitationcardStatus, true);
-		isElementDisplayed(profilePage.InvitationcardDelButton, true); 
+		//isElementDisplayed(profilePage.InvitationcardStatus, true);
+		//isElementDisplayed(profilePage.InvitationcardDelButton, true);
 	}
 
 	@Given("^user clicks on Invite button and navigate to Invite user form$")

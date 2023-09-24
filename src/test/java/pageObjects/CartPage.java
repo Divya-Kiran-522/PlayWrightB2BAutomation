@@ -226,7 +226,7 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-checkout-est-ship-disclaimer-single']")
 	public WebElement Estdatemessage;
 
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-product_cart_estshipdate '][1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-product_cart_estshipdate'][1]")
 	public WebElement EstShiptodate;
 
 	@FindBy(how = How.XPATH, using = "//div[@class = 'est-ship-text-secondary']")

@@ -4,24 +4,51 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Estimated shipto address functionality added">
+    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Modifed test data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/config.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/LoginPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/ProfilePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/ProfilePage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC040InviteUservalidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC040InviteUservalidation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC043ProfilePageGuestUser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC043ProfilePageGuestUser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC050MostOrderedProductsPageValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC050MostOrderedProductsPageValidation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC061SingleSKUPDPOverviewSection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC061SingleSKUPDPOverviewSection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC062SingleSKUPDPStickyNavig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC062SingleSKUPDPStickyNavig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC065CDOPDPPagevalidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC065CDOPDPPagevalidation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC071CDOProductCartPageValidations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC071CDOProductCartPageValidations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC083LoginPageValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC083LoginPageValidation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC103OrderProcessingForSPMProducts.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC103OrderProcessingForSPMProducts.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ReorderValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ReorderValidation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeCartPageValidations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeCartPageValidations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeFooterVerifications.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeFooterVerifications.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_CA.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_CA.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_US.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_US.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC023ReorderValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC023ReorderValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC024ReorderDisabledValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC024ReorderDisabledValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC025ValidationofNonBBUCartPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC025ValidationofNonBBUCartPage.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC043ProfilePageGuestUser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC043ProfilePageGuestUser.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC050MostOrderedProductsPageValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC050MostOrderedProductsPageValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC072SavedCartValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC072SavedCartValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC073CheckoutPageShippingValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC073CheckoutPageShippingValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC074CheckoutPageDeliveryValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC074CheckoutPageDeliveryValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC075CheckoutPageReviewSection.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC075CheckoutPageReviewSection.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC076CheckoutPageCreditCardValid.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC076CheckoutPageCreditCardValid.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC077CheckoutPageBillingAddress.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC077CheckoutPageBillingAddress.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC081ValidationofmyQConnectivitySolutionsTab.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC081ValidationofmyQConnectivitySolutionsTab.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC110ValidateEstimatedshiptodateforUSsingleshiptoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC110ValidateEstimatedshiptodateforUSsingleshiptoPTuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC112ValidateEstimatedshiptodateforUSsingleshiptoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC112ValidateEstimatedshiptodateforUSsingleshiptoCCuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC114ValidateEstimatedshiptodateforCASoldtoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC114ValidateEstimatedshiptodateforCASoldtoCCuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC115ValidateEstimatedshiptodateforCASoldtoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC115ValidateEstimatedshiptodateforCASoldtoPTuser .feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC116ValidateEstimatedshiptodateforUSSoldtoPTuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC116ValidateEstimatedshiptodateforUSSoldtoPTuser .feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC104ValidationofRailsProductonPDPPageforCAUser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC104ValidationofRailsProductonPDPPageforCAUser.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC105CAOrderProcessingForSPMProductswithRailsandAccessories.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC105CAOrderProcessingForSPMProductswithRailsandAccessories.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC107OrderconfirmationemailforBuilderSPMCAuser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC107OrderconfirmationemailforBuilderSPMCAuser.feature" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,15 +98,15 @@
     </key>
   </component>
   <component name="RunManager" selected="JUnit.TestRunner">
-    <configuration name="Scenario: Validate Delivery option toggle on Cart page (1)" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Product Detail Page SPM Product accessories adding to cart." type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSMultipleshiptoCCuser .feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Validate Delivery option toggle on Cart page$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Validate Delivery option toggle on Cart page$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Validate Delivery option toggle on Cart page" />
+      <option name="NAME_FILTER" value="^Product Detail Page SPM Product accessories adding to cart\.$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Product Detail Page SPM Product accessories adding to cart\.$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Product Detail Page SPM Product accessories adding to cart." />
       <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -91,9 +118,9 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="Scenario: Validate Delivery option toggle on Cart page" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Validate Delivery option toggle on Cart page (1)" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC111ValidateEstimatedshiptodateforCAsingleshiptoPTuser .feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSMultipleshiptoCCuser .feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
@@ -169,10 +196,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.TestRunner" />
+        <item itemvalue="Cucumber Java.Scenario: Product Detail Page SPM Product accessories adding to cart." />
         <item itemvalue="Cucumber Java.Scenario: Verify non BBU product on checkout Page" />
         <item itemvalue="Cucumber Java.Scenario: Verify Cart page with Single shipto locatons" />
         <item itemvalue="Cucumber Java.Scenario: Validate Delivery option toggle on Cart page (1)" />
-        <item itemvalue="Cucumber Java.Scenario: Validate Delivery option toggle on Cart page" />
       </list>
     </recent_temporary>
   </component>
@@ -248,7 +275,14 @@
       <option name="project" value="LOCAL" />
       <updated>1687267686064</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="Estimated shipto address functionality added">
+      <created>1690895290647</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1690895290647</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -269,7 +303,8 @@
     <MESSAGE value="Added Builder SPM Scripts" />
     <MESSAGE value="Added Saved Cart functionality and Restore functionality" />
     <MESSAGE value="Estimated shipto address functionality added" />
-    <option name="LAST_COMMIT_MESSAGE" value="Estimated shipto address functionality added" />
+    <MESSAGE value="Modifed test data" />
+    <option name="LAST_COMMIT_MESSAGE" value="Modifed test data" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -278,6 +313,11 @@
           <properties class="java.lang.NullPointerException" package="java.lang" />
           <option name="timeStamp" value="1" />
         </breakpoint>
+        <line-breakpoint suspend="NONE" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/stepDefinitions/ATC065CDOPDPPagevalidation.java</url>
+          <line>75</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>

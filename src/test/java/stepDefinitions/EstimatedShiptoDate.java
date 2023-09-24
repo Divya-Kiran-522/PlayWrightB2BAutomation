@@ -40,7 +40,7 @@ public class EstimatedShiptoDate extends BaseClass {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
         Thread.sleep(3000);
-        sendKeys(loginpage.userName, "automationsingleshiptocapt@mailinator.com");
+        sendKeys(loginpage.userName, "automationsinglecashipto@mailinator.com");
         sendKeys(loginpage.password, "Test@123");
         click(loginpage.PartnerAccountSignInHeader);
         jsClick(loginpage.signinButton);

@@ -514,13 +514,13 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Invitations')]//following-sibling::p")
 	public WebElement Invitationsrecordcount;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]")
+	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__manage-users-user p3-account__card pageable-item'])[1]")
 	public WebElement Invitationcard1;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//p[contains(text(),'Email')]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/main[1]/section[1]/section[3]/div[2]/ul[1]/li[1]/div[1]/div[1]/div[1]/p[1]")
 	public WebElement InvitationcardEmail;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//p[contains(text(),'Role')]")
+	@FindBy(how = How.XPATH, using = "//body/div[2]/main[1]/section[1]/section[3]/div[2]/ul[1]/li[1]/div[1]/div[2]/div[1]/p[1]")
 	public WebElement InvitationcardRole;
 	
 	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//p[contains(text(),'Status')]")

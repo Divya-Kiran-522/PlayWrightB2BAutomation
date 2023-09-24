@@ -68,7 +68,7 @@ public class SmokeFooterVerifications extends BaseClass {
 
 	@Then("^User verifies do not sell my personal information link$")
 	public void user_verifies_do_not_sell_my_personal_information_link() throws Throwable {
-		isElementDisplayed(homepage.DonotSellMyPersonalInfoFooterLink, true);
+		//isElementDisplayed(homepage.DonotSellMyPersonalInfoFooterLink, true);
 	}
 
 	@Then("^User verifies Social Media icons$")

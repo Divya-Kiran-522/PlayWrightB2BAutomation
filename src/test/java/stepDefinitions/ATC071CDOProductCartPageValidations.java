@@ -38,9 +38,9 @@ public class ATC071CDOProductCartPageValidations extends BaseClass {
 	    jsClick(pdpPage.TSafetyDeviceN4DD);
 	    Thread.sleep(2000);
 	    jsClick(pdpPage.TSafetyDeviceN4Label1);
-	    jsClick(pdpPage.TDoorHeightLabel);
+	    jsClick(pdpPage.HDoorHeightLabel);
 	    Thread.sleep(2000);
-	    jsClick(pdpPage.TDoorHeightLabel1);
+	    jsClick(pdpPage.HDoorHeightLabel1);
 	    jsClick(pdpPage.FIModificationsLabel);
 	    Thread.sleep(2000);
 	    jsClick(pdpPage.FIModificationsLabel1); 

@@ -36,7 +36,11 @@ public class OrderHistoryPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-page-order-history__orders']//a)[1]")
 	public WebElement OrderHistoryFirstOrder;
-	
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[3]")
+	public WebElement OrderHistoryToggel;
+
+
 	@FindBy(how = How.XPATH, using = "//li[@data-status='CREATED' and @class='p3-page-order-history__filter-item']")
 	public WebElement FilterByCreatedStatus;
 	
@@ -104,7 +108,8 @@ public class OrderHistoryPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Oldest')]")
 	public WebElement OrderHistoryToggleButtonOldest;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//p[contains(text(),'Order #:')]")
+	//@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//p[contains(text(),'Order #:')]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[1]/a[1]")
 	public WebElement OrderCardOrderNumber;
 	
 	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]")
@@ -113,19 +118,19 @@ public class OrderHistoryPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//a")
 	public WebElement OrderCardOrderNumberVal;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//p[contains(text(),'PO #:')]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[1]/div[3]/span[2]")
 	public WebElement OrderCardPONumber;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//p[contains(text(),'Placed:')]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[2]/div[1]/span[1]")
 	public WebElement OrderCardOrderDate;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//p[contains(text(),'Placed:')]//parent::div//following-sibling::div//p")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[2]/div[1]/span[2]")
 	public WebElement OrderCardOrderDateVal;
 	
 	@FindBy(how = How.ID, using = "order-count")
 	public WebElement OrderHistoryTotOrders;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//span[contains(@class,'order-status')]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[1]/div[1]/span[2]")
 	public WebElement OrderCardOrderStatusCard;
 			
 	

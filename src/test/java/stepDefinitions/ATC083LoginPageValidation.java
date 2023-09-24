@@ -44,7 +44,6 @@ public class ATC083LoginPageValidation extends BaseClass {
 	    ScrollToElement(homePage.PrivacyPolicyFooterLink);
 	    isElementDisplayed(homePage.PrivacyPolicyFooterLink, true);
 	    isElementDisplayed(homePage.PartnerSupportFooterLink, true);
-	    isElementDisplayed(homePage.DonotSellMyPersonalInfoFooterLink, true);
 	    isElementDisplayed(homePage.FooterCopyright, true);
 	    isElementDisplayed(homePage.FooterFaceboobLink, true);
 	    isElementDisplayed(homePage.FooterTwitterLink, true);

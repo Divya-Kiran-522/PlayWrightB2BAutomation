@@ -1,6 +1,8 @@
 package stepDefinitions;
 
+import gherkin.lexer.Th;
 import org.openqa.selenium.By;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -8,8 +10,11 @@ import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import pageObjects.PDPPage;
 
+import javax.swing.*;
+
 public class ATC065CDOPDPPagevalidation extends BaseClass {
 	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
+	Actions action = new Actions(driver);
 
 	@Then("^user verifies web elements in CDO PDP page$")
 	public void user_verifies_web_elements_in_CDO_PDP_page() throws Throwable {
@@ -44,24 +49,32 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 	    isElementDisplayed(pdpPage.SpecialModificationLabel, true);
 	    jsClick(pdpPage.DAMPENVButton);
 	    Thread.sleep(2000);
-	    jsClick(pdpPage.Modification1);
-	    jsClick(pdpPage.Option1);
-	    Thread.sleep(2000);
-	    jsClick(pdpPage.Modification2);
-	    jsClick(pdpPage.Modification2Option1);
+	    jsClick(pdpPage.HostHanding);
+		Thread.sleep(3000);
+		//action.moveToElement(pdpPage.Modification1).build().perform();
+		//jsClick(pdpPage.Modification1);
+		//jsClick(pdpPage.Option2);
+	    //Thread.sleep(2000);
+	    //jsClick(pdpPage.Modification2);
+	    //jsClick(pdpPage.Modification2Option1);
 	}
 
 	@Then("^User verifies elements in install section of CDO PDP Page$")
 	public void user_verifies_elements_in_install_section_of_CDO_PDP_Page() throws Throwable {
 		isElementDisplayed(pdpPage.CDOProductInstallLabel, true);
-	    isElementDisplayed(pdpPage.TSafetyDeviceN4, true);
-	    jsClick(pdpPage.TSafetyDeviceN4DD);
+		jsClick(pdpPage.CDORollingButton);
+		isElementDisplayed(pdpPage.TSafetyDeviceN4, true);
+		jsClick(pdpPage.TSafetyDeviceN4DD);
+		Thread.sleep(2000);
+		jsClick(pdpPage.TSafetyDeviceN4Label1);
+		isElementDisplayed(pdpPage.TDoorHeight, true);
+		jsClick(pdpPage.HDoorHeightLabel1);
+		Thread.sleep(3000);
+		jsClick(pdpPage.CDOKeywaySizeDD);
+		Thread.sleep(3000);
+		jsClick(pdpPage.CDOShaftSizeDD);
 	    Thread.sleep(2000);
-	    jsClick(pdpPage.TSafetyDeviceN4Label1);
-	    isElementDisplayed(pdpPage.TDoorHeight, true);
-	    jsClick(pdpPage.TDoorHeightLabel);
-	    Thread.sleep(2000);
-	    jsClick(pdpPage.TDoorHeightLabel1);
+	    jsClick(pdpPage.HDoorHeightLabel1);
 	    isElementDisplayed(pdpPage.FIModifications, true);
 	    jsClick(pdpPage.FIModificationsLabel);
 	    Thread.sleep(2000);

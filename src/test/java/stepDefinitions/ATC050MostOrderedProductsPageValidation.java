@@ -18,6 +18,8 @@ public class ATC050MostOrderedProductsPageValidation extends BaseClass {
 	@Then("^verify web elements in most ordered products page$")
 	public void verify_web_elements_in_most_ordered_products_page() throws Throwable {
 		verifypageURL("/favorite-products");
+		driver.navigate().refresh();
+		Thread.sleep(3000);
 	    isElementDisplayed(mostOrderedProductsPage.MostOrderedProductsPriceDisc, true);
 	    isElementDisplayed(mostOrderedProductsPage.MostOrderedProductsTab, true);
 	    isElementDisplayed(mostOrderedProductsPage.MostOrderedProductsImage, true);

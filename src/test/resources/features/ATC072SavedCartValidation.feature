@@ -8,10 +8,7 @@ And User verify log in is successful
 Then User will Add products to cart using quick order "001A4811"
 Then user navigates to cart page
 And Save existing cart
-
-Scenario: Validation of actions in saved cart page
-
-Given user is on saved carts pages
+Then user is on saved carts pages
 Then Verfies saved cart page web elements
 And verify sort by Drop down 
 And Verify first saved cart card details

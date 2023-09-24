@@ -220,23 +220,30 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Voltage, phase & frequency')]")
 	public WebElement TVoltagePhaseLabel;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@id='T-VOLTAGE-PHASE-FREQUENCY']//label)[1]")
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'575VAC, 3PH, 60Hz')]")
 	public WebElement TVoltagePhaseLabel3;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Horse Power')]")
 	public WebElement THorsePowerLabel;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@id='T-HP']//label)[1]")
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'1/2 H.P.')]")
 	public WebElement THorsePowerLabel3;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Special Modification')]")
 	public WebElement SpecialModificationLabel;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Left')]")
+	public WebElement HostHanding;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='modifications1']/div/div")
+	@FindBy(how = How.XPATH, using = "//div[@id='modifications1']")
 	public WebElement Modification1;
 	
 	@FindBy(how = How.XPATH, using = "//*[@id='modifications1']/div/ul/li[1]")
 	public WebElement Option1;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'AUX. OPEN/CLOSE LIMITS W/WIRE')]")
+	public WebElement Option2;
+
 	
 	@FindBy(how = How.XPATH, using = "//*[@id='modifications2']/div/div")
 	public WebElement Modification2;
@@ -244,7 +251,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//*[@id='modifications2']/div/ul/li/label")
 	public WebElement Modification2Option1;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@id='T-SPECIAL']//label)[1]")
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Damp Environment')]")
 	public WebElement DAMPENVButton;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Safety Device N4')]")
@@ -259,11 +266,11 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Door Height')]")
 	public WebElement TDoorHeight;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='T_DOOR_HEIGHT']//div)[1]")
-	public WebElement TDoorHeightLabel;
+	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
+	public WebElement HDoorHeightLabel;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='T_DOOR_HEIGHT']//li)[1]")
-	public WebElement TDoorHeightLabel1;
+	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
+	public WebElement HDoorHeightLabel1;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Field Installed Modifications')]")
 	public WebElement FIModifications;
@@ -367,19 +374,19 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//input[@id='qtyInput']")
 	public WebElement qtyInput;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[1]")
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[2]")
 	public WebElement EndUser;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[2]")
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[3]")
 	public WebElement ExpirationDate;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[3]")
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[4]")
 	public WebElement ApporvedQTY;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[4]")
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[5]")
 	public WebElement RemainingQTY;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[5]")
+	@FindBy(how = How.XPATH, using = "//thead/tr/th[6]")
 	public WebElement OrderedQTY;
 
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[6]/input[1]")
@@ -406,7 +413,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
 	public WebElement SPMAddToCartCTA;
 
-	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary  add-to-cart__checkout checkout_button']")
+	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary add-to-cart__checkout checkout_button']")
 	public WebElement SPMCheckoutPopupCTA;
 
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")

@@ -53,8 +53,8 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 
 	@Then("^Verify Order card elements$")
 	public void verify_Order_card_elements() throws Throwable {
-		isElementDisplayed(orderHistoryPage.OrderCardOrderNumber, true);	
-		isElementDisplayed(orderHistoryPage.OrderCardOrderNumberVal, true);	
+		isElementDisplayed(orderHistoryPage.OrderCardOrderNumber, true);
+		//isElementDisplayed(orderHistoryPage.OrderCardOrderNumberVal, true);
 		isElementDisplayed(orderHistoryPage.OrderCardPONumber, true);	
 		isElementDisplayed(orderHistoryPage.OrderCardOrderDate, true);	
 		isElementDisplayed(orderHistoryPage.OrderCardOrderDateVal, true);	

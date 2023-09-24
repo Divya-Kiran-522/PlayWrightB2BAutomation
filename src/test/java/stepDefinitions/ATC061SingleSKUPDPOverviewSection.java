@@ -16,6 +16,11 @@ public class ATC061SingleSKUPDPOverviewSection extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"p/"+arg1);
 	}
 
+	@When("^User navigates to PDP page of SPM product \"([^\"]*)\"$")
+	public void user_navigates_to_PDP_page_of__SPM_product(String arg1) throws Throwable {
+		driver.navigate().to(configFileReader.getApplicationUrl()+"ATS-Accessories/893MAX/p/"+arg1);
+	}
+
 	@Then("^Verifies Gallery section of PDP page$")
 	public void verifies_Gallery_section_of_PDP_page() throws Throwable {
 	    isElementDisplayed(pdpPage.ProductHeroImage, true);

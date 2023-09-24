@@ -1,4 +1,4 @@
-@Regression @High @MyAccount @GuestUser
+@Regression @High @MyAccount @GuestUser @ATC043
 Feature: ATC043 Profilepage validation for guest user
 
 Scenario: Verifying my account page for guest user

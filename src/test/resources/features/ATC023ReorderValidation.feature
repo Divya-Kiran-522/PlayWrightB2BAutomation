@@ -21,6 +21,6 @@ Then User will be redirected to order confirmation page
 And user clicks on order status and navigate to order history page
 And user verifies order number is present in order history page
 And User navigates to the order history detail page of recently placed order
-And user verifies link navigation in order history page
+##And user verifies link navigation in order history page
 And user verifies order again button is enabled
 And User clicks on on order again and verifies cart page

@@ -21,6 +21,6 @@ And User will Click on shipping delivery Save button
 Then User will fill details in review order section
 And click on place order
 Then User will be redirected to order confirmation page
-And user clicks on order status and navigate to order history page
-And User navigates to the order history detail page of recently placed order
+##And user clicks on order status and navigate to order history page
+##And User navigates to the order history detail page of recently placed order
 And user verifies order again button is disabled

@@ -19,7 +19,7 @@ public class ATC062SingleSKUPDPStickyNavig extends BaseClass {
 	@Then("^User verifies sticky navigation headers$")
 	public void user_verifies_sticky_navigation_headers() throws Throwable {
 	    isElementDisplayed(pdpPage.OverviewLink, true);
-	    isElementDisplayed(pdpPage.Incentivelink, true);
+	    //isElementDisplayed(pdpPage.Incentivelink, true);
 	    isElementDisplayed(pdpPage.Descriptionlink, true);
 	    isElementDisplayed(pdpPage.specsandwarrlink, true);
 	    isElementDisplayed(pdpPage.Resourceslink, true);

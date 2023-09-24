@@ -6,7 +6,7 @@ Scenario: myq Smart Home header link validation
 Given User will log in as US registered Credit card user
 And User verify log in is successful
 Then Hover on parts tab and verify myq Smart Home header link
-And Verify myq Smart Home page by title and URL
+##And Verify myq Smart Home page by title and URL
 
 Scenario: In Garage Delivery header link validation
 

@@ -37,7 +37,7 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Inicio de sesión de cuenta de socio')]")
 	public WebElement PartnerAccountSignInHeaderesp;
 
-	@FindBy(how = How.XPATH, using = "//button[@class='p3-authentication__header-language-select-toggle']")
+	@FindBy(how = How.XPATH, using = "//div[@id='GLGOLanguageSelector']")
 	public WebElement LanguageSelector;
 	
 	@FindBy(how = How.XPATH, using = "//input[@id='lang-selection-text-en']//parent::label")
