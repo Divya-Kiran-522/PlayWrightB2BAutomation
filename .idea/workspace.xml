@@ -6,49 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Modifed test data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/HomePage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/LoginPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryDetailsPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/OrderHistoryPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/ProfilePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/ProfilePage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC040InviteUservalidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC040InviteUservalidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC043ProfilePageGuestUser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC043ProfilePageGuestUser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC050MostOrderedProductsPageValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC050MostOrderedProductsPageValidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC061SingleSKUPDPOverviewSection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC061SingleSKUPDPOverviewSection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC062SingleSKUPDPStickyNavig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC062SingleSKUPDPStickyNavig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC065CDOPDPPagevalidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC065CDOPDPPagevalidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC071CDOProductCartPageValidations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC071CDOProductCartPageValidations.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC083LoginPageValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC083LoginPageValidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC103OrderProcessingForSPMProducts.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC103OrderProcessingForSPMProducts.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/EstimatedShiptoDate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ReorderValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ReorderValidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeCartPageValidations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeCartPageValidations.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeFooterVerifications.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeFooterVerifications.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_CA.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_CA.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_US.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ValidationOfOrderHistory_US.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC023ReorderValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC023ReorderValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC024ReorderDisabledValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC024ReorderDisabledValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC025ValidationofNonBBUCartPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC025ValidationofNonBBUCartPage.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC026ValidationofNonBBUcheckoutPage.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC043ProfilePageGuestUser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC043ProfilePageGuestUser.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC050MostOrderedProductsPageValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC050MostOrderedProductsPageValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC065CDOPDPPagevalidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC072SavedCartValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC072SavedCartValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC073CheckoutPageShippingValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC073CheckoutPageShippingValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC074CheckoutPageDeliveryValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC074CheckoutPageDeliveryValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC075CheckoutPageReviewSection.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC075CheckoutPageReviewSection.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC076CheckoutPageCreditCardValid.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC076CheckoutPageCreditCardValid.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC077CheckoutPageBillingAddress.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC077CheckoutPageBillingAddress.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC081ValidationofmyQConnectivitySolutionsTab.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC081ValidationofmyQConnectivitySolutionsTab.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC102ValidationofBuilderSPMSectiononPDPPage.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC104ValidationofRailsProductonPDPPageforCAUser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC104ValidationofRailsProductonPDPPageforCAUser.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC105CAOrderProcessingForSPMProductswithRailsandAccessories.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC105CAOrderProcessingForSPMProductswithRailsandAccessories.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC107OrderconfirmationemailforBuilderSPMCAuser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC107OrderconfirmationemailforBuilderSPMCAuser.feature" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -282,7 +241,14 @@
       <option name="project" value="LOCAL" />
       <updated>1690895290647</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Modifed test data">
+      <created>1695525503248</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1695525503248</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
