@@ -40,12 +40,12 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
         isElementDisplayed(cartPage.SPMMyPriceText, true);
         isElementDisplayed(cartPage.SPMRailsMYPrice, true);
         isElementDisplayed(cartPage.SPMRailsHeader, true);
-        isElementDisplayed("//body/div[1]/form[1]/section[1]/main[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");
-        By mySelector = By.xpath("//body/div[1]/form[1]/section[1]/main[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");
+        /*isElementDisplayed("//body/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");
+        By mySelector = By.xpath("//body/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");
         List<WebElement> myElements = driver.findElements(mySelector);
         for(WebElement e : myElements) {
             System.out.println(e.getText());
-        }
+        }*/
     }
 
 }

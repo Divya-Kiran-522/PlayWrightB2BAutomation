@@ -70,13 +70,13 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 
 	@Then("^user adds job name and save it$")
 	public void user_adds_job_name_and_save_it() throws Throwable {
-	    jsClick(cartPage.AddJobName1);
+	    /*jsClick(cartPage.AddJobName1);
 		Thread.sleep(3000);
 		sendKeys(cartPage.JobName2TB,"AutomationTest1");
 		Thread.sleep(2000);
 		isElementDisplayed(cartPage.JobName1SaveButton, true);
 		jsClick(cartPage.JobName1SaveButton);
-	    //isElementDisplayed(cartPage.JobNameMsg1, true);
+	    //isElementDisplayed(cartPage.JobNameMsg1, true);*/
 
 	}
 

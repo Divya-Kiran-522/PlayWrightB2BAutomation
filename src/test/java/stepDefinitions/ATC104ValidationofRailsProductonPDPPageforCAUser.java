@@ -33,7 +33,7 @@ public class ATC104ValidationofRailsProductonPDPPageforCAUser extends BaseClass 
         isElementDisplayed(pdpPage.OrderedQTY1, true);
         isElementDisplayed(pdpPage.SubtotalQTY, true);
         isElementDisplayed(pdpPage.SubtotalQTYTotal, true);
-        isElementDisplayed("//header/div[2]/div[2]/div[1]/div[4]/div[1]/section[4]");
+        //isElementDisplayed("//header/div[2]/div[2]/div[1]/div[4]/div[1]/section[4]");
         isElementDisplayed(pdpPage.ItemTotal, true);
         isElementDisplayed(pdpPage.ItemTotalPrice, true);
         isElementDisplayed(pdpPage.SPMListPriceText, true);

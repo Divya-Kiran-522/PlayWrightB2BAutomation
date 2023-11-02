@@ -1,4 +1,4 @@
-@Regression @Medium
+@Regression @Medium @ATC098
 Feature: ATC098 Validating No Order NO Pricing user accessability across the site
 
 Scenario: Validating No Order NO Pricing user accessability

@@ -26,6 +26,13 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 	public void user_will_navigate_to_PDP_page_of_product(String arg1) throws Throwable {
 		driver.navigate().to(pdpurl+arg1);
 	}
+
+	@Then("^user add Products to cart \"([^\"]*)\"$")
+	public void user_add_Products_to_cart(String arg1) throws Throwable {
+		driver.navigate().to(pdpurl+arg1);
+		Thread.sleep(2000);
+		jsClick(pdpPage.ProductAddToCartCTA);
+	}
 	
 	@And("^Click on CheckoutCTA on Pop Up$")
 	public void Click_on_CheckoutCTA_on_Pop_Up() throws Throwable {

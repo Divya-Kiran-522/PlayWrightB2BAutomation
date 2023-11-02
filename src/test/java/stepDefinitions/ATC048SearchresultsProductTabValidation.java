@@ -30,7 +30,7 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 //	      {
 //	    	  throw new Exception("No products present in Search results page");
 //	      }
-		searchProductTab("atomic-tab[id='tab-products']", "button[part='tab']");
+		searchProductTab("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^User verifies category facet section in product tab$")
@@ -94,11 +94,6 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 
 	@Then("^User verifies product name summary price image qty box and CTA for the resultant CDO product$")
 	public void user_verifies_product_name_summary_price_image_qty_box_and_CTA_for_the_resultant_GDO_product() throws Throwable {
-//		isElementDisplayed(searchResultsPage.FirstProdImage, true);
-//		isElementDisplayed(searchResultsPage.FirstProdName, true);
-//		isElementDisplayed(searchResultsPage.FirstProdSummary, true);
-//		isElementDisplayed(searchResultsPage.FirstProdPrice, true);
-//		isElementDisplayed("(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//a", true);
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-field-condition[class='field hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title[class='hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title-metadata[class='hydrated']");
@@ -107,10 +102,11 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 
 	@Then("^user verifies first product is redirected to PDP page$")
 	public void user_verifies_first_product_is_redirected_to_PDP_page() throws Throwable {
-//		isElementDisplayed(searchResultsPage.FirstProduct, true);
-//		jsClick(searchResultsPage.FirstProduct);
-//		verifypageURL("p/GT");
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		/*isElementDisplayed(searchResultsPage.FirstProduct, true);
+		jsClick(searchResultsPage.FirstProduct);
+		verifypageURL("p/GT");*/
+		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
+		//searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1)","atomic-result[class='result-component hydrated']");
 	}
 
 	@Then("^user verifies product name summary price image qty box and CTA for the resultant single sku product$")

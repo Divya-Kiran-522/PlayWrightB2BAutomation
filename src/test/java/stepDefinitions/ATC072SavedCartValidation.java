@@ -39,7 +39,8 @@ public class ATC072SavedCartValidation extends BaseClass {
 
 	@Given("^user is on saved carts pages$")
 	public void user_is_on_saved_carts_pages() throws Throwable {
-	    verifypageURL("my-account/saved-carts");
+		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account/saved-carts");
+		verifypageURL("my-account/saved-carts");
 	}
 
 	@Then("^Verfies saved cart page web elements$")

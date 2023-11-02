@@ -18,9 +18,11 @@ public class SmokeCartPageValidations extends BaseClass {
 	public void i_will_clear_cart_if_there_are_any_products_present() throws Throwable {
 		driver.navigate().to(appurlCart+"cart");
 		Thread.sleep(3000);
-		/*click(cartPage.CartPageClearcartIcon);
-		click(cartPage.CartPageClearCartPopUPButton);
-		Thread.sleep(3000);*/
+		if(cartPage.CartPageClearcartIcon.isEnabled()) {
+			click(cartPage.CartPageClearcartIcon);
+			click(cartPage.CartPageClearCartPopUPButton);
+		}
+		else
 		click(homePage.LiftMasterLogo);
 	}
 

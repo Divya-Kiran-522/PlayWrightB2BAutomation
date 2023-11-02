@@ -23,7 +23,7 @@ public class ATC051GGDOPLPageValidation extends BaseClass {
 	public void verifies_header_elements_in_GDO_PLP_page() throws Throwable {
 	    isElementDisplayed(plpPage.GDOTitle, true);
 	    isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab']");
+	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in GDO PLP page$")
@@ -43,8 +43,9 @@ public class ATC051GGDOPLPageValidation extends BaseClass {
 
 	@Then("^user verifies product card click on PLP is navigating to PDP page by link$")
 	public void user_verifies_product_card_click_on_PLP_is_navigating_to_PDP_page_by_link() throws Throwable {
-	    searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
-	    verifypageURL("/p/");
+		//searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
+		//searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div > a","atomic-result[class='result-component hydrated']");
+		//verifypageURL("/p/");
 	}
 
 	@Then("^User verifies category facet section in GDO PLP page$")

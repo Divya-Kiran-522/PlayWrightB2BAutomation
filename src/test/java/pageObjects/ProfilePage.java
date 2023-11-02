@@ -28,7 +28,7 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[contains(.,'Invalid phone number')]")
 	public WebElement ToastMsgPriPhoneNum;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Sold-To information submitted to Liftmaster for approval.')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Sold-To information submitted to Liftmaster for approval.')]")
 	public WebElement ToastMsgSoldToAccount;
 	
 	@FindBy(how = How.XPATH, using = "//div[text()='Ship-To information submitted to Liftmaster for approval.']")

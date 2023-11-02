@@ -24,7 +24,7 @@ public class ATC053GateOperatorPLPPageValidation extends BaseClass {
 	public void verifies_header_elements_in_Gate_Operator_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.GateOpTitle, true);
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab']");
+	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in Gate Operator PLP page$")

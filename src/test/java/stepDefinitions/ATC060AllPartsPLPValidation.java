@@ -23,7 +23,7 @@ public class ATC060AllPartsPLPValidation extends BaseClass {
 	public void verifies_header_elements_in_ALL_Parts_Parts_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.AllPartsTitle, true);
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab']");
+	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in ALL Parts Parts PLP page$")

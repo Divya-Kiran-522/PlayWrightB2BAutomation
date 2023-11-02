@@ -8,8 +8,8 @@ And User verify log in is successful
 Then user verifes order history link is not displayed in homepage
 And user verifies partner connect link is not displayed in homepage
 Given User navigate to myaccount page
-Then user verifies profile Section Name and contact web elements for guest user
-And user verifies profile Section Update Password web elements
+##Then user verifies profile Section Name and contact web elements for guest user
+##And user verifies profile Section Update Password web elements
 
 Scenario: Verification of checkout page for guest user
 

@@ -54,7 +54,7 @@ public class ATC035SoldToFormValidation extends BaseClass {
 	@Then("^User fills editable fields in sold to form$")
 	public void user_edit_fields_in_sold_to_form() throws Throwable {
 		ScrollToElement(profilePage.SoldToCustomerNumberVal);
-		jsClick(profilePage.SoldToCustomerNumberVal);
+		jsClick(profilePage.SoldToCompanyNameVal);
 	    Thread.sleep(2000);
 	    clear(profilePage.SoldToCompanyNameTB);
 	    click(profilePage.SoldToAddressTB);
@@ -70,6 +70,7 @@ public class ATC035SoldToFormValidation extends BaseClass {
 	public void click_on_sold_to_form_save_button() throws Throwable {
 		ScrollToElement(profilePage.SoldToSaveButton);
 		jsClick(profilePage.SoldToSaveButton);
+		Thread.sleep(1000);
 	    isElementDisplayed(profilePage.ToastMsgSoldToAccount,true);
 	}
 
@@ -114,7 +115,7 @@ public class ATC035SoldToFormValidation extends BaseClass {
 			e.printStackTrace();
 			driver.navigate().to(configFileReader.getApplicationUrl());
 		}
-		isElementDisplayed("//span[contains(text(),'2022 The Chamberlain Group')]", true);
+		isElementDisplayed("//span[contains(text(),'2023 The Chamberlain Group')]", true);
 		isElementDisplayed("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]", true);
 		driver.navigate().to(configFileReader.getApplicationUrl());
 	}

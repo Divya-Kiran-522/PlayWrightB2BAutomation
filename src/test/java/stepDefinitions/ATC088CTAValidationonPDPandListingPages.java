@@ -61,8 +61,9 @@ public class ATC088CTAValidationonPDPandListingPages extends BaseClass {
 //			Assert.assertTrue("Element Not Found| Error - " + e,false);
 //		}
 		Thread.sleep(10000);
-	   	searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > form > button");
-	   	searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='result-component hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > form > button");
+	   	//searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > form > button");
+	   	searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
 	}
 
 	@Then("^verify Add to Cart CTA on PDP page$")
@@ -81,7 +82,7 @@ public class ATC088CTAValidationonPDPandListingPages extends BaseClass {
 	public void verify_Get_Support_CTA_on_PDP_page() throws Throwable {
 		Thread.sleep(10000);
 		searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > a");
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > a");
+		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");;
 	}
 	
 
@@ -94,7 +95,7 @@ public class ATC088CTAValidationonPDPandListingPages extends BaseClass {
 			AcceptCookies.click();
 		}
 		searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "p[id='notify-me-message']");
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");;
 
 	}
 
@@ -125,7 +126,7 @@ public class ATC088CTAValidationonPDPandListingPages extends BaseClass {
 	@Then("^verify Custom CTA on Search results page$")
 	public void verify_Custom_CTA_on_Search_results_page() throws Throwable {
 		searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > form > button");
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
 	}
 
 	@Then("^verify Custom CTA on PDP page and type of Custom CTA$")
@@ -136,13 +137,15 @@ public class ATC088CTAValidationonPDPandListingPages extends BaseClass {
 	@Then("^verify Learn more CTA on Search results page$")
 	public void verify_Learn_more_CTA_on_Search_results_page() throws Throwable {
 		searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > a");
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
+
 	}
 	
 	@Then("^verify Learn more CTA for configurable products on Search results page$")
 	public void verify_Learn_more_CTA_for_configurable_products_on_Search_results_page() throws Throwable {
 		searchElementCTA("atomic-result-list[class='hydrated']","atomic-result[class='hydrated']", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > a");
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
+
 	}
 
 	@Then("^verify Add to Cart CTA on PDP page disabled$")

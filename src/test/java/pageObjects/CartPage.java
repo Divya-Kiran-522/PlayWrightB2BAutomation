@@ -91,7 +91,7 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Save Cart') and contains(@type,'submit')]")
 	public WebElement SaveCartSubmitButton;
 	
-	@FindBy(how = How.XPATH, using = "(//button[contains(text(),'Add job name')][1])")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[1]/button[1]")
 	public WebElement AddJobName1;
 
 	@FindBy(how = How.XPATH, using = "(//label[@class='p3-product__job-name-label']//input[@id='jobName1000'])")

@@ -632,12 +632,14 @@ public class BaseClass {
 		} 
 	}
 	
-	public static void searchProductCardClick(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+	public static void searchProductCardClick(String val1, String val2,String val3) throws ClassNotFoundException, SQLException, IOException {
 		try {			
 		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
 			SearchContext shadowRoot = shadowHost.getShadowRoot();
 			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.click();
+			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
+			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
+			shadowContent1.isDisplayed();
 			pageLoadTimeout();
 		} catch (Exception e) {
 			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);

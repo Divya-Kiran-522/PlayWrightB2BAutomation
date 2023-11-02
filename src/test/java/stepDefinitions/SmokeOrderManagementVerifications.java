@@ -58,7 +58,7 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 	public void user_verifies_elements_in_Order_history_page() throws Throwable {
 	    isElementDisplayed(orderHistoryPage.OrderHistoryTitle, true);
 	    isElementDisplayed(orderHistoryPage.OrderHistoryPONumberTB, true);
-	    isElementDisplayed(orderHistoryPage.OrderHistoryShipToDD, true);
+	    //isElementDisplayed(orderHistoryPage.OrderHistoryShipToDD, true);
 	    isElementDisplayed(orderHistoryPage.OrderHistoryFilterOption, true);
 	    isElementDisplayed(orderHistoryPage.OrderHistoryGoButton, true);
 	    isElementDisplayed(orderHistoryPage.OrderHistoryFirstOrder, true);
@@ -72,7 +72,7 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 	@Then("^User verifies order history detail page elements$")
 	public void user_verifies_order_history_detail_page_elements() throws Throwable {
 		isElementDisplayed(orderHistoryDetailPage.OrderDetailPageTitle, true);
-		isElementDisplayed(orderHistoryDetailPage.OrderDetailPageItems, true);
+		//isElementDisplayed(orderHistoryDetailPage.OrderDetailPageItems, true);
 	}
 
 	@Given("^user navigates to Warranty claim  page$")

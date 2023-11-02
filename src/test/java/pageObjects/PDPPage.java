@@ -237,12 +237,18 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//div[@id='modifications1']")
 	public WebElement Modification1;
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]")
+	public WebElement ModificationDD;
 	
 	@FindBy(how = How.XPATH, using = "//*[@id='modifications1']/div/ul/li[1]")
 	public WebElement Option1;
 
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'AUX. OPEN/CLOSE LIMITS W/WIRE')]")
 	public WebElement Option2;
+
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'SOLENOID BRAKE MOD, DAMP ENV')]")
+	public WebElement Option3;
 
 	
 	@FindBy(how = How.XPATH, using = "//*[@id='modifications2']/div/div")
@@ -268,6 +274,9 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
 	public WebElement HDoorHeightLabel;
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]")
+	public WebElement HDoorHeightLabelSelect;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
 	public WebElement HDoorHeightLabel1;
@@ -313,12 +322,18 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_KEYWAY_SIZE']")
 	public WebElement CDOKeywaySizeDD;
-	
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]")
+	public WebElement CDOKeywaySizeDDSelect;
+
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_KEYWAY_SIZE']//ul//li)[1]")
 	public WebElement CDOKeywaySizeDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_SHAFT_SIZE']")
 	public WebElement CDOShaftSizeDD;
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]")
+	public WebElement CDOShaftSizeDDSelect;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]")
 	public WebElement CDOShaftSizeDDVal1;

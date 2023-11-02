@@ -58,7 +58,7 @@ public class StickyHeaderPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//div[@class='p3-product__notify-me']//button")
 	public WebElement NotifyMEBtn;
 	
-	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//button[@id='addToCartButton']")
+	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//div[@class='pdpCTA']//a[contains(text(),'CUSTOM')]")
 	public WebElement CustomCTAbtn;
 		
 	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//div[@class='pdpCTA']//a[contains(text(),'Get Support')]")

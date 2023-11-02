@@ -92,8 +92,9 @@ public class ATC039ManageUserValidation extends BaseClass {
 	    isElementDisplayed(profilePage.ManageUserPositionDDSalesVP, true);
 	    isElementDisplayed(profilePage.ManageUserPositionDDBranch, true);
 	    isElementDisplayed(profilePage.ManageUserPositionDDMarketing, true);
-	    isElementDisplayed(profilePage.ManageUserPositionDDService, true);
-	    isElementDisplayed(profilePage.ManageUserPositionDDTech, true);
+	    Thread.sleep(1000);
+		isElementDisplayed(profilePage.ManageUserPositionDDService, true);
+		isElementDisplayed(profilePage.ManageUserPositionDDTech, true);
 	}
 
 	@Then("^verifies cancel and save button for manage user section$")
