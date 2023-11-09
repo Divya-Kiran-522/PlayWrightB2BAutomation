@@ -48,7 +48,7 @@ public class SmokeFooterVerifications extends BaseClass {
 
 	@Then("^User verifies Privacy Policy link$")
 	public void user_verifies_Privacy_Policy_link() throws Throwable {
-		isElementDisplayed(homepage.PrivacyPolicyFooterLink, true);
+		isElementDisplayed(homepage.LoginpagePrivacyPolicyFooterLink, true);
 	}
 
 	@Then("^User verifies social terms conditions link$")

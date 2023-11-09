@@ -42,6 +42,9 @@ public class HomePage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Policy')]")
 	public WebElement PrivacyPolicyFooterLink;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Notice')]")
+	public WebElement LoginpagePrivacyPolicyFooterLink;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Social Terms & Conditions')]")
 	public WebElement SocialTermsFooterLink;
