@@ -16,17 +16,8 @@ public class DashBoardPage extends BaseClass{
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	@FindBy(how = How.LINK_TEXT, using = "Register Your Product")
-	public WebElement registerYourProductLink;
-	
-	@FindBy(how = How.ID, using = "country-dropdown-link")
-	public WebElement countryDropdownLink;
-	
-	@FindBy(how = How.CLASS_NAME, using = "current-lang")
-	public WebElement currentCountry;
-	
-	@FindBy(how = How.XPATH, using = "//body")
-	public WebElement pageBody;
+	@FindBy(how = How.XPATH, using = "//body/div[@id='colorbox']/div[@id='cboxWrapper']/div[2]/div[2]/div[1]/div[1]/div[1]/button[1]")
+	public WebElement DashboardClosepopup;
 	
 	public DashBoardPage(WebDriver driver) {
 		// TODO Auto-generated constructor stub

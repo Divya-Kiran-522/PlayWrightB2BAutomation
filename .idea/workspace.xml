@@ -5,16 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Modifed test data">
+      <change afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC117ValidatePartnerConnectDashboardpage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/ATC117ValidatePartnerConnectDashboard.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/config.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeSearchResultValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/SmokeSearchResultValidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC012SmokeOrderProcessingCACC.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC012SmokeOrderProcessingCACC.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC014OrderProcessingUSCC.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC014OrderProcessingUSCC.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC016OrderprocessingCAPT.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC016OrderprocessingCAPT.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC017OrderprocessingCAPTDropship.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC017OrderprocessingCAPTDropship.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC028EmailValidationUSCCUser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC028EmailValidationUSCCUser.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC030EmailValidationCACCUser.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC030EmailValidationCACCUser.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC048SearchresultsProductTabValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC048SearchresultsProductTabValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/DashBoardPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/DashBoardPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
