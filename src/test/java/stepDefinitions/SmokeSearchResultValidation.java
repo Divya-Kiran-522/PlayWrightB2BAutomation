@@ -28,7 +28,7 @@ public class SmokeSearchResultValidation extends BaseClass {
 //	   homepage.HeaderSearchTextBox.sendKeys(Keys.RETURN);
 //	   CompareExactText(searchResultsPage.SearchText, arg1);
 		Thread.sleep(3000);
-		searchText("8500WMC");
+		searchText(arg1);
 	}
 
 	@Then("^Verify Search results page header$")
@@ -50,7 +50,7 @@ public class SmokeSearchResultValidation extends BaseClass {
 	@Then("^User click on resources tab$")
 	public void user_click_on_resources_tab() throws Throwable {
 	   Thread.sleep(2000);
-	   searchClick("atomic-tab[tab-id='resources']", "button[part='tab']");
+	   searchClick("atomic-tab[tab-id='manuals']", "button[part='tab']");
 	}
 
 	@Then("^Verify resources tab by count$")

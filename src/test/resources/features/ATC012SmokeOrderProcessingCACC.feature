@@ -5,7 +5,7 @@ Scenario: Placing an order using CA registered Credit card user
 
 Given User will log in as CA registered Credit card user
 And User verify log in is successful
-Then User will Add products to cart using quick order "841LM"
+Then User will Add products to cart using quick order "G485LM"
 And User will click on Mini cart flyer
 And User will proceed to cart page from mini cart flyer
 When User click on Checkout button in cart page
