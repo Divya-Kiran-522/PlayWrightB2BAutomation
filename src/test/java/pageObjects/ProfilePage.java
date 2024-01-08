@@ -397,7 +397,7 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//input[@id='edit-user-form__phone']//following-sibling::span[contains(text(),'Phone*')]")
 	public WebElement ManageUserPhoneLabel;
 
-	@FindBy(how = How.XPATH, using = "//div[@id='editUserStatusActiveSection']//span")
+	@FindBy(how = How.XPATH, using = "//div[@id='editUserStatusActiveSection']")
 	public WebElement ManageUserActiveStatus;
 	
 	@FindBy(how = How.XPATH, using = "//div[@id='editUserStatusActiveSection']//button")

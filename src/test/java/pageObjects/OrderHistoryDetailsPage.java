@@ -22,7 +22,7 @@ public class OrderHistoryDetailsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[1]/div[2]/div[2]")
 	public WebElement OrderStatus;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Order History')]")
+	@FindBy(how = How.XPATH, using = "//a[@class='p3-link__secondary p3-text__blue p3-page-order-shipment-details__header--link-back']")
 	public WebElement OrderHistoryLink;
 	
 	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[1]/div[3]/div[1]/div[1]/div[1]")

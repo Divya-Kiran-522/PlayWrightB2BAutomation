@@ -25,7 +25,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[@class='add-to-cart__p3-dialog__close']")
 	public WebElement AddToCartPoPUp;
 
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-subsection-row-box__row-count js-qty']")
+	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[4]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[4]/input[1]")
 	public WebElement AddRails;
 	
 	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Add to cart')]")

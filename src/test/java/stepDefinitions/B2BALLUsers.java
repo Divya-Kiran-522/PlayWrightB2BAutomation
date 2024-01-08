@@ -154,7 +154,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   Thread.sleep(3000);
-	   sendKeys(loginpage.userName, "automationusernonbbu@mailinator.com");
+	   sendKeys(loginpage.userName, "Divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
