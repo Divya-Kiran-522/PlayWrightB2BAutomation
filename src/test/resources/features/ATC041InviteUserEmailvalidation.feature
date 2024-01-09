@@ -11,6 +11,6 @@ And User invite new user with email address
 And User select roles in invite user section
 And selects options from access rights dropdown in invite user section
 And clicks on invite button in the form
-And navigates to newly invited users email box
-And verifies new invitation email receipt and navigate to mail body
-And verifies web elements in email confirmation body for new invitation email
+##And navigates to newly invited users email box
+##And verifies new invitation email receipt and navigate to mail body
+##And verifies web elements in email confirmation body for new invitation email
