@@ -43,7 +43,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-carousel__slider']//div)[1]")
 	public WebElement ProductHeroImage;
 	
-	@FindBy(how = How.ID, using = "qtyInput")
+	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop js-qty']")
 	public WebElement ProductQTYBox;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Also known as:')]")
@@ -275,7 +275,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
 	public WebElement HDoorHeightLabel;
 
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/div[1]")
+	@FindBy(how = How.XPATH, using = "//div[@id='H_DOOR_HEIGHT']")
 	public WebElement HDoorHeightLabelSelect;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
@@ -290,7 +290,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='secondary']//li)[2]")
 	public WebElement FIModificationsLabel1;
 		
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Starting at')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Starting at')]")
 	public WebElement CDOProductStartingatLabel;
 	
 	@FindBy(how = How.XPATH, using = "//h4[contains(@class,'p3-single-sku-pdp__overview-product-configurable-templates-title')]")
@@ -305,10 +305,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Rail Selection')]")
 	public WebElement GDOProductRailLength;
 	
-	@FindBy(how = How.CLASS_NAME, using = "p3-single-sku-pdp__overview-product-price-amount")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__pricing-container--price']")
 	public WebElement ProductPrice;
 	
-	@FindBy(how = How.CLASS_NAME, using = "p3-single-sku-pdp__overview-product-price-text")
+	@FindBy(how = How.XPATH, using = "//div[@class='qty-discount-section']")
 	public WebElement ProductPriceDisclaimer;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@id='DOOR_TYPE']//label)[1]")

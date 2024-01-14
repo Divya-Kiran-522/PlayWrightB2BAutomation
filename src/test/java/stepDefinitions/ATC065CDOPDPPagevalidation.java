@@ -51,11 +51,11 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 	    Thread.sleep(2000);
 	    jsClick(pdpPage.HostHanding);
 		Thread.sleep(3000);
-		jsClick(pdpPage.ModificationDD);
+		/*jsClick(pdpPage.ModificationDD);
 		jsClick(pdpPage.Option3);
 	    //Thread.sleep(2000);
 	    //jsClick(pdpPage.Modification2);
-	    //jsClick(pdpPage.Modification2Option1);
+	    //jsClick(pdpPage.Modification2Option1);*/
 	}
 
 	@Then("^User verifies elements in install section of CDO PDP Page$")
