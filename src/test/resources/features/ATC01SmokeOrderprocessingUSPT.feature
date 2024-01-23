@@ -1,4 +1,4 @@
-@Smoke @High @Regression @ATC01
+@Smoke @High @Regression @ATC01 @PlaceOrder
 Feature: ATC01 Placing an order using US registered Payment Terms user
 
 Scenario: Placing an order using US registered Payment Terms user  
