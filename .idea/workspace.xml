@@ -5,7 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Modifed test data">
+      <change afterPath="$PROJECT_DIR$/src/test/resources/features/OrderHistory.feature" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,15 +72,15 @@
     </key>
   </component>
   <component name="RunManager" selected="JUnit.TestRunner">
-    <configuration name="Scenario: Product Detail Page SPM Product accessories adding to cart." type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
+    <configuration name="Scenario: Placing an order using US registered Payment Terms user" type="CucumberJavaRunConfigurationType" factoryName="Cucumber java" temporary="true" nameIsGenerated="true">
       <option name="CUCUMBER_CORE_VERSION" value="1.2" />
-      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/ATC103OrderProcessingForSPMProducts.feature" />
+      <option name="FILE_PATH" value="$PROJECT_DIR$/src/test/resources/features/OrderHistory.feature" />
       <option name="GLUE" value="stepDefinitions" />
       <option name="MAIN_CLASS_NAME" value="cucumber.api.cli.Main" />
       <module name="B2BAutomation" />
-      <option name="NAME_FILTER" value="^Product Detail Page SPM Product accessories adding to cart\.$" />
-      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Product Detail Page SPM Product accessories adding to cart\.$&quot;" />
-      <option name="SUGGESTED_NAME" value="Scenario: Product Detail Page SPM Product accessories adding to cart." />
+      <option name="NAME_FILTER" value="^Placing an order using US registered Payment Terms user$" />
+      <option name="PROGRAM_PARAMETERS" value=" --plugin org.jetbrains.plugins.cucumber.java.run.CucumberJvmSMFormatter --monochrome --name &quot;^Placing an order using US registered Payment Terms user$&quot;" />
+      <option name="SUGGESTED_NAME" value="Scenario: Placing an order using US registered Payment Terms user" />
       <option name="WORKING_DIRECTORY" value="$MODULE_WORKING_DIR$" />
       <extension name="coverage">
         <pattern>
@@ -167,6 +170,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.TestRunner" />
+        <item itemvalue="Cucumber Java.Scenario: Placing an order using US registered Payment Terms user" />
       </list>
     </recent_temporary>
   </component>

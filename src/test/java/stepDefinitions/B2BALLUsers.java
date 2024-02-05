@@ -161,6 +161,17 @@ public class B2BALLUsers extends BaseClass {
 	
 	}
 
+	@Given("^User will log in as US Order History registered Payment Term user$")
+	public void user_will_log_in_as_US_Order_History_registered_Payment_Term_user() throws Throwable {
+		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		pageLoadTimeout();
+		Thread.sleep(3000);
+		sendKeys(loginpage.userName, "mchebukin@techmatesgroup.com");
+		sendKeys(loginpage.password, "Test@123");
+		click(loginpage.PartnerAccountSignInHeader);
+		jsClick(loginpage.signinButton);
+	}
+
 	@Given("^User verify log in is successful$")
 	public void user_verify_log_in_is_successful() throws Throwable {
 	    //isElementDisplayed(homepage.HeaderSearchTextBox, true);
