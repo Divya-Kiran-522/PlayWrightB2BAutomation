@@ -98,7 +98,7 @@
 
 	</dependencies>
 		<properties>
-		<envname>DEV1</envname>
+		<envname>DEV2</envname>
 		<browsername>CHROME</browsername>
 		</properties>
 	
