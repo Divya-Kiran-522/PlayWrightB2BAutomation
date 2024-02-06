@@ -166,7 +166,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		Thread.sleep(3000);
-		sendKeys(loginpage.userName, "mchebukin@techmatesgroup.com");
+		sendKeys(loginpage.userName, "qa1-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
 		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
@@ -177,7 +177,18 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		Thread.sleep(3000);
-		sendKeys(loginpage.userName, "qa1-josh.marron@qa1-controlledproducts.com");
+		sendKeys(loginpage.userName, "qa1-cpsg-orderhistory@mailinator.com");
+		sendKeys(loginpage.password, "Test@123");
+		click(loginpage.PartnerAccountSignInHeader);
+		jsClick(loginpage.signinButton);
+	}
+
+	@Given("^User will log in as Amarr US Order History registered Payment Term user$")
+	public void user_will_log_in_as_Amarr_US_Order_History_registered_Payment_Term_user() throws Throwable {
+		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		pageLoadTimeout();
+		Thread.sleep(3000);
+		sendKeys(loginpage.userName, "qa1-entrematic-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
 		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
