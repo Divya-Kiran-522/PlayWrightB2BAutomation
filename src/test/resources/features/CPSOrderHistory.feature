@@ -1,4 +1,4 @@
-@Multipleordes
+@Multipleordes3
 Feature: Placing an order using CPS US registered Payment Terms user
 
   Scenario Outline: Placing an order using CPS US registered Payment Terms user

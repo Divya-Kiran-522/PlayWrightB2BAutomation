@@ -1,4 +1,4 @@
-@Multipleordes
+@Multipleordes2
 Feature: Placing an order using Amarr US registered Payment Terms user
 
   Scenario Outline: Placing an order using Amarr US registered Payment Terms user

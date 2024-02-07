@@ -1,4 +1,4 @@
-@Multipleordes
+@Multipleordes1
 Feature: Placing an order using US registered Payment Terms user
 
 Scenario Outline: Placing an order using US registered Payment Terms user
