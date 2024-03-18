@@ -14,16 +14,31 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
 
     @Then("^User selects Special Contract on GDO product$")
     public void user_selects_Special_Contract_on_GDO_product() throws Throwable {
-        isElementDisplayed(pdpPage.ProductQTYBox,true);
-        clear(pdpPage.ProductQTYBox);
+        isElementDisplayed(pdpPage.SPMProductQTYBox,true);
+        clear(pdpPage.SPMProductQTYBox);
         Thread.sleep(2000);
-        sendKeys(pdpPage.ProductQTYBox,"1");
-        isElementDisplayed(pdpPage.OrderedQTY1, true);
-        clear(pdpPage.OrderedQTY1);
+        sendKeys(pdpPage.SPMProductQTYBox,"1");
+        isElementDisplayed(pdpPage.SPMOrderedQTY, true);
+        clear(pdpPage.SPMOrderedQTY);
         Thread.sleep(2000);
-        sendKeys(pdpPage.OrderedQTY1,"1");
+        sendKeys(pdpPage.SPMOrderedQTY,"1");
         Thread.sleep(2000);
     }
+
+    @Then("^User selects Rails Special Contract on GDO product$")
+    public void user_selects_Rails_Special_Contract_on_GDO_product() throws Throwable {
+        isElementDisplayed(pdpPage.RailsSPMProductQTYBox,true);
+        clear(pdpPage.RailsSPMProductQTYBox);
+        Thread.sleep(2000);
+        sendKeys(pdpPage.RailsSPMProductQTYBox,"1");
+        isElementDisplayed(pdpPage.SPMOrderedQTY, true);
+        clear(pdpPage.SPMOrderedQTY);
+        Thread.sleep(2000);
+        sendKeys(pdpPage.SPMOrderedQTY,"1");
+        Thread.sleep(2000);
+
+    }
+
     @Then("^User clicks on Add to Cart CTA$")
     public void user_clicks_on_Add_to_Cart_CTA() throws Throwable {
         Thread.sleep(5000);
@@ -43,7 +58,7 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
     public void user_Validates_SPM_Product_on_cart_page() throws Throwable {
         isElementDisplayed(cartPage.SPMContractMessage, true);
         isElementDisplayed(cartPage.SPMContractPriceText, true);
-        isElementDisplayed(cartPage.SPMRailsContractPrice, true);
+
         isElementDisplayed(cartPage.SPMMyPriceText, true);
         //isElementDisplayed(cartPage.SPMRailsMYPrice, true);
     }

@@ -3,7 +3,7 @@ Feature: ATC102 Validation of BuilderSPM Section on PDP Page
   Scenario: Product Detail Page GDO without rails
     Given User will log in as SPM US registered user
     And User verify log in is successful
-    When User navigates to PDP page of product "G893MAXMC"
+    When User navigates to PDP page of product "G893LMMC"
     Then User verifies BuilderSPM section for product
     Then User scroll down for sticky navigation
     And User verifies sticky navigation headers

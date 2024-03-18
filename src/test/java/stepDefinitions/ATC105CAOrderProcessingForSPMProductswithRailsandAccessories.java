@@ -19,10 +19,10 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
 
     @Then("^User selects rails on GDO product$")
     public void user_selects_rails_on_GDO_product() throws Throwable {
-        isElementDisplayed(pdpPage.RailsQTY, true);
-        clear(pdpPage.RailsQTY);
+        isElementDisplayed(pdpPage.SPMRailsQTY, true);
+        clear(pdpPage.SPMRailsQTY);
         Thread.sleep(2000);
-        sendKeys(pdpPage.RailsQTY,"2");
+        sendKeys(pdpPage.SPMRailsQTY,"2");
 
     }
 
@@ -32,12 +32,12 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
         jsClick(pdpPage.HeadandRailsAddToCartCTA);
     }
 
-    @Then("^User Validates SPM Rails Product on cart page$")
-    public void user_Validates_SPM_Product_on_cart_page() throws Throwable {
+    @Then("^User Validates SPMRails Product on cart page$")
+    public void user_Validates_SPMRails_Product_on_cart_page() throws Throwable {
         isElementDisplayed(cartPage.SPMContractMessage, true);
-        isElementDisplayed(cartPage.SPMContractPriceText, true);
+        isElementDisplayed(cartPage.SPMRailContractPriceText, true);
         isElementDisplayed(cartPage.SPMRailsContractPrice, true);
-        isElementDisplayed(cartPage.SPMMyPriceText, true);
+        isElementDisplayed(cartPage.SPMRailsMyPriceText, true);
         isElementDisplayed(cartPage.SPMRailsMYPrice, true);
         isElementDisplayed(cartPage.SPMRailsHeader, true);
         /*isElementDisplayed("//body/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");

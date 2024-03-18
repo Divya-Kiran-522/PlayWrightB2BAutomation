@@ -45,7 +45,13 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop js-qty']")
 	public WebElement ProductQTYBox;
-	
+
+	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty']")
+	public WebElement SPMProductQTYBox;
+
+	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
+	public WebElement RailsSPMProductQTYBox;
+
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Also known as:')]")
 	public WebElement AlsoKnownAs;
 	
@@ -407,6 +413,9 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[6]/input[1]")
 	public WebElement OrderedQTY1;
 
+	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
+	public WebElement SPMOrderedQTY;
+
 	@FindBy(how = How.XPATH, using = "//tbody/tr[2]/td[6]/input[1]")
 	public WebElement DiscountOrderedQTY2;
 
@@ -457,6 +466,11 @@ public class PDPPage extends BaseClass{
 
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
 	public WebElement RailsQTY;
+
+	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[2]/div[2]/div[1]/div[5]/input[1]")
+	public WebElement SPMRailsQTY;
+
+
 
 
 	public PDPPage(WebDriver driver) {

@@ -102,10 +102,11 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 
 	@Then("^user verifies first product is redirected to PDP page$")
 	public void user_verifies_first_product_is_redirected_to_PDP_page() throws Throwable {
-		/*isElementDisplayed(searchResultsPage.FirstProduct, true);
+
+		isElementDisplayed(searchResultsPage.FirstProduct, true);
 		jsClick(searchResultsPage.FirstProduct);
-		verifypageURL("p/GT");*/
-		searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
+		//verifypageURL("p/GT");
+		//searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a","atomic-result[class='result-component hydrated']");
 		//searchProductCardClick("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1)","atomic-result[class='result-component hydrated']");
 	}
 

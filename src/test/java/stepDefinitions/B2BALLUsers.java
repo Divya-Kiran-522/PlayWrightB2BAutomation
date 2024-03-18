@@ -30,7 +30,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	   }
@@ -51,7 +51,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		sendKeys(loginpage.userName, "automationuserbuilderspmca@mailinator.com");
-		sendKeys(loginpage.password, "Test@123");
+		sendKeys(loginpage.password, "12341234");
 		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 
@@ -62,7 +62,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "uat1noorderwithlimitedpricing@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -74,7 +74,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "uat1noorderorpricing@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -84,7 +84,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "uat1noorderwithpricing@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -94,7 +94,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "divya.kiran@yahoo.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -104,7 +104,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "automationusercacc@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -114,7 +114,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "Automationguestuserca@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -124,7 +124,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "automationusercapt@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -134,7 +134,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -144,7 +144,7 @@ public class B2BALLUsers extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "Automationguestuserus@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
@@ -167,7 +167,7 @@ public class B2BALLUsers extends BaseClass {
 		pageLoadTimeout();
 		Thread.sleep(3000);
 		sendKeys(loginpage.userName, "qa1-orderhistory@mailinator.com");
-		sendKeys(loginpage.password, "Test@123");
+		sendKeys(loginpage.password, "12341234");
 		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}

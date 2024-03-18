@@ -37,7 +37,7 @@ public class SearchResultsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]")
 	public WebElement FacetPriceLabel;
 	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-plp__product-item'])[1]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"search\"]/div[2]/atomic-result-list//div/div/div[1]/atomic-result")
 	public WebElement FirstProduct;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[1]")

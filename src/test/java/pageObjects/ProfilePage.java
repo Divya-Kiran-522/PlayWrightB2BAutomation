@@ -151,7 +151,7 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.ID, using = "communicationPreferencesLink")
 	public WebElement CommunicationPrefLink;
 	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Communication Preferences')]")
+	@FindBy(how = How.XPATH, using = "//label[@for='piEmailPrefEmail']")
 	public WebElement CommunicationPrefHeading;
 	
 	@FindBy(how = How.XPATH, using = "//iframe[contains(@src,'emailPreference')]")

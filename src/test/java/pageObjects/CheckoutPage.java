@@ -76,7 +76,7 @@ public class CheckoutPage extends BaseClass{
 	@FindBy(how = How.NAME, using = "firstName")
 	public WebElement DropShipAddressFirstName;
 	
-	@FindBy(how = How.XPATH, using = "//span[text()='Add drop-ship address']")
+	@FindBy(how = How.XPATH, using = "//button[@id='addDropshipAddressButton']//span[text()='Add drop-ship address']")
 	public WebElement AddDropshipAddressLink;
 	
 	@FindBy(how = How.NAME, using = "lastName")

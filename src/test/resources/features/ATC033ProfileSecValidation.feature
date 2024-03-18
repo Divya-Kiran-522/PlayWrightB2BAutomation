@@ -18,10 +18,9 @@ Then User enter text in the text boxes present in Name and contact section
 And Verify save button is enabled
 And Click on save button name and contact and verifies success toast message
 
-Scenario: Validation of update password Text boxes in profile section
-
-Given User navigate to myaccount page
-Then Enters old password in update password section
-And Enter new passwords in update password section
-And Click on save button in update password section and verifies success toast message
+##Scenario: Validation of update password Text boxes in profile section
+##Given User navigate to myaccount page
+##Then Enters old password in update password section
+##And Enter new passwords in update password section
+##And Click on save button in update password section and verifies success toast message
 

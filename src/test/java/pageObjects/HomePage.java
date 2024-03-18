@@ -94,7 +94,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[text()='Resources']")
 	public WebElement ResourcesMenu;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(@href,'my-account/orders')]")
+	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item visible-lg']//a[@class='p3-header__navigation-secondary-btn p3-button__text']")
 	public WebElement Orderstatuslink;
 	
 	@FindBy(how = How.XPATH, using = "//img[@alt='Order Status']//parent::a")

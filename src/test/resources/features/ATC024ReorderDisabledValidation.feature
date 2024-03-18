@@ -7,7 +7,7 @@ Given User will log in as US registered Payment Term user
 And User verify log in is successful
 And User will clear cart if there are any products present
 Then User will Add products to cart using quick order "041A5507-7C"
-And User will navigate to PDP page of product "p/BH505L5R3"
+And User will navigate to PDP page of product "p/H"
 And User will select options from install step in CDO PDP page
 And User will Add product to cart from CDO PDP page
 And Click on CheckoutCTA on Pop Up

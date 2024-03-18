@@ -9,7 +9,7 @@ Feature: ATC105 CA Order Processing For SPM Products with Rails and Accessories
     Then User selects rails on GDO product
     And User clicks on Add to Cart CTA for Rails product
     And User clicks on Checkout button on Add to Cart Popup
-    And User Validates SPM Rails Product on cart page
+    And User Validates SPMRails Product on cart page
 
 
   Scenario: Product Detail Page SPM Product accessories adding to cart.

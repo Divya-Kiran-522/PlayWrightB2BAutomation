@@ -13,6 +13,8 @@ And User will click on Mini cart flyer
 And User will proceed to cart page from mini cart flyer
 When User click on Checkout button in cart page
 Then User Navigates to Checkout page
+  ##And User will click on CA address link
+  ##And User will add CA dropship address
 And I will select ship to delivery address
 And User will select shipping method
 And User will Click on shipping delivery Save button

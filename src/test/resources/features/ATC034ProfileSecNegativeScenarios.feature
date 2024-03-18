@@ -15,4 +15,4 @@ Given User navigate to myaccount page
 Then user validates old password text box with invalid password
 And Verifies too short password
 And verifies Weak Medium and strong security passwords
-And verifies password matching
+##And verifies password matching

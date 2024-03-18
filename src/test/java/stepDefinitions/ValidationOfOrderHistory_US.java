@@ -100,7 +100,7 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 			driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		}
 	   sendKeys(loginpage.userName, "automationusershipto@mailinator.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);	   
 	}

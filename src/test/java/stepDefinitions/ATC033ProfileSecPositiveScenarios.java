@@ -96,13 +96,13 @@ public class ATC033ProfileSecPositiveScenarios extends BaseClass {
 
 	@Then("^Enters old password in update password section$")
 	public void enters_old_password_in_update_password_section() throws Throwable {
-	    sendKeys(profilePage.OldPasswordTB, "Test@123");
+	    sendKeys(profilePage.OldPasswordTB, "12341234");
 	}
 
 	@Then("^Enter new passwords in update password section$")
 	public void enter_new_passwords_in_update_password_section() throws Throwable {
-		sendKeys(profilePage.NewPasswordTB, "Test@123");
-		sendKeys(profilePage.ConfirmNewPasswordTB, "Test@123");
+		sendKeys(profilePage.NewPasswordTB, "12341234");
+		sendKeys(profilePage.ConfirmNewPasswordTB, "12341234");
 		Thread.sleep(4000);
 		click(profilePage.UpdatePasswordHeading);
 	}

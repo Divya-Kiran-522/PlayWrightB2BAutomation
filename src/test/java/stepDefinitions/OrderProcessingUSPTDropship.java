@@ -46,9 +46,15 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 		Thread.sleep(2000);
 		jsClick(homePage.LiftMasterLogo);
 	}
+	@Then("^User will click on CA address link$")
+	public void user_will_click_on_CA_address_link() throws Throwable {
+		Thread.sleep(5000);
+		jsClick(checkout.GuestAddnewAddress);
+	}
 	@Then("^User will click on dropship address link$")
 	public void user_will_Click_on_dropship_address_link() throws Throwable {
-		click(checkout.AddDropshipAddressLink);
+		Thread.sleep(5000);
+		jsClick(checkout.AddDropshipAddressLink);
 		Thread.sleep(5000);
 	}
 	@Then("^User will verify elements present in dropship address pop up$")
