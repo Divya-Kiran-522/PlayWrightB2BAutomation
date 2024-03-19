@@ -113,7 +113,7 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_CA_Guest_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "Automationguestuserca@mailinator.com");
+	   sendKeys(loginpage.userName, "automationguestuserca@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
@@ -143,7 +143,7 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_US_Guest_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "Automationguestuserus@mailinator.com");
+	   sendKeys(loginpage.userName, "automationguestuserus@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
