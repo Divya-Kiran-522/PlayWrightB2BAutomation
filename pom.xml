@@ -98,7 +98,7 @@
 
 	</dependencies>
 		<properties>
-		<envname>QA1</envname>
+		<envname>UAT</envname>
 		<browsername>CHROME</browsername>
 		</properties>
 	

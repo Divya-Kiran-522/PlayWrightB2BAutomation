@@ -7,7 +7,12 @@
     <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Modifed test data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC025ValidationofNonBBUCartPage.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC025ValidationofNonBBUCartPage.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC07SmokePDPPageValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC07SmokePDPPageValidation.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC096EmailValidationUSCCUserWithBillingAddress.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC096EmailValidationUSCCUserWithBillingAddress.feature" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC113ValidateEstimatedshiptodateforUSSoldtoCCuser .feature" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -327,7 +332,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710733179047</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Modifed test data">
+      <option name="closed" value="true" />
+      <created>1710851839162</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1710851839162</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="UnknownFeatures">

@@ -10,7 +10,7 @@ And Verify Product Name Price CTA Summary Gallery Image Price disclaimer for sin
 
 Scenario: Verification PDP page for GDO product
 
-Given User will navigate to GDO product PDP page "p/8010"
+Given User will navigate to GDO product PDP page "p/85870MC"
 And Verify Product Name Price CTA Rail Length Gallery Image Price disclaimer for GDO
 
 Scenario: Verification PDP page for CDO product

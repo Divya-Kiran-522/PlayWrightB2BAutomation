@@ -146,6 +146,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationguestuserus@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   click(loginpage.PartnerAccountSignInHeader);
+
 	   jsClick(loginpage.signinButton);
 	}
 	

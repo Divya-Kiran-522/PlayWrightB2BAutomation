@@ -5,7 +5,7 @@ Feature: ATC113 Validate Estimated ship date for US Multiple Sold to CC user
     And User verify log in is successful
     And User will clear cart if there are any products present
     Then User will Add products to cart using quick order "041D9042"
-    And User will navigate to PDP page of product "p/8500WMC"
+    And User will navigate to PDP page of product "p/98022MC"
     And User will Add product to cart from PDP page
     And User will click on Mini cart flyer
     And User will proceed to cart page from mini cart flyer
