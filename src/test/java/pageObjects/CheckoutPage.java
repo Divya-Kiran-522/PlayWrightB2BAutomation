@@ -226,7 +226,7 @@ public class CheckoutPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//p[@class='p3-product__my-price'])[1]")
 	public WebElement ProductEachPriceCheckoutPage;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-product__quantity'])[1]")
+	@FindBy(how = How.XPATH, using = "(//div[@class='p3-product-card-preview__description--qty-checkout'])[1]")
 	public WebElement ProductQTYCheckoutPage;
 	
 	@FindBy(how = How.XPATH, using = "(//div[contains(@class,'p3-product__total-price')])[1]//p[@class='p3-product__my-price']")

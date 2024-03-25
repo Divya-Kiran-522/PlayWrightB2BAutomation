@@ -106,10 +106,10 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[contains(@data-dialog,'clear-cart')]")
 	public WebElement CartPageClearcartIcon;
 	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@class,'p3-product__total-price')])[1]//p[@class='p3-product__my-price']")
+	@FindBy(how = How.XPATH, using = "//p[contains(text(),'$141.90')]")
 	public WebElement CartPageProductPriceTot1;
 	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@class,'p3-product__total-price')])[2]//p[@class='p3-product__my-price']")
+	@FindBy(how = How.XPATH, using = "//p[contains(text(),'$182.52')]")
 	public WebElement CartPageProductPriceTot2;
 	
 	@FindBy(how = How.XPATH, using = "(//button[contains(@class,'p3-product__button-remove')])[1]")

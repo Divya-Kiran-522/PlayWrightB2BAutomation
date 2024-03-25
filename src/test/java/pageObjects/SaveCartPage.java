@@ -49,7 +49,7 @@ public class SaveCartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//p[contains(text(),'Modified')])[1]")
 	public WebElement ModifiedDate1;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='savedCartsForm']/ul/li[1]/div/div[2]/div[2]/span[1]")
+	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[1]/div[1]/div[1]/section[1]/main[1]/div[2]/form[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[2]/span[1]")
 	public WebElement QTY1;
 	
 	@FindBy(how = How.XPATH, using = "//*[@id='savedCartsForm']/ul/li[1]/div/div[2]/div[2]/span[2]")

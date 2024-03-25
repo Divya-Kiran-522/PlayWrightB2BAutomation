@@ -94,8 +94,8 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 
 	@Then("^user change the quantity of a single SKU product$")
 	public void user_change_the_quantity_of_a_single_SKU_product() throws Throwable {
-	    sendKeys(cartPage.CartPageProductQTYBox1, "3");	
-	    click(cartPage.CartPageProductPriceTot1);
+	    sendKeys(cartPage.CartPageProductQTYBox1, "3");
+	    jsClick(cartPage.CartPageProductPriceTot1);
 	    Thread.sleep(3000);
 	    jsClick(cartPage.UpdateCart1);
 	    pageLoadTimeout();

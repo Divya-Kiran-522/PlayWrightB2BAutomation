@@ -9,6 +9,7 @@ And User will clear cart if there are any products present
 And User will navigate to PDP page of product "p/041-0031"
 And User will Add product to cart from PDP page
   Then user add Products to cart "p/041A5507-7C"
+  And Click on CheckoutCTA on Pop Up
 And User will click on Mini cart flyer
 And User will proceed to cart page from mini cart flyer
 And verify all web elements related to single SKU product in cart page

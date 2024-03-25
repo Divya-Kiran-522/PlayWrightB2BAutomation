@@ -1,4 +1,5 @@
-@Regression @High @PDP
+@Regression @High @PDP @TC063
+
 Feature: ATC063 Validation of download icon of single SKU PDP page
 
 Scenario: Verification of download icon of single sku PDP Page

@@ -40,13 +40,13 @@ public class StickyHeaderPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-single-sku-pdp__product-short-info-text-wrapper']/div[2]")
 	public WebElement StickyNavSummary;
 	
-	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//p[contains(text(),'List price')]")
+	@FindBy(how = How.XPATH, using = "//p[contains(text(),'List price')]")
 	public WebElement ListPriceDisc;
 	
 	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//p[@class='p3-single-sku-pdp__product-short-info-price-value']")
 	public WebElement PriceVal;
 	
-	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//label[@for='qtyInput']")
+	@FindBy(how = How.XPATH, using = "//input[@id='productQtyBox']")
 	public WebElement QTYBox;
 	
 	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//button[@id='addToCartButton']")
@@ -58,8 +58,8 @@ public class StickyHeaderPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//div[@class='p3-product__notify-me']//button")
 	public WebElement NotifyMEBtn;
 	
-	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//div[@class='pdpCTA']//a[contains(text(),'CUSTOM')]")
-	public WebElement CustomCTAbtn;
+	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Get replacement')]")
+	public WebElement ReplacementCTAbtn;
 		
 	@FindBy(how = How.XPATH, using = "//nav[@id='sticky-navbar']//div[@class='pdpCTA']//a[contains(text(),'Get Support')]")
 	public WebElement GetSupportCTAbtn;

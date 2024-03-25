@@ -32,12 +32,12 @@ public class ATC090PDPStickyNavigationValidation extends BaseClass {
 	    isElementDisplayed(stickyPage.GetSupportCTAbtn, true);
 	}
 
-	@Then("^user verifies Custom CTA in sticky navigation of PDP page$")
-	public void user_verifies_Custom_CTA_in_sticky_navigation_of_PDP_page() throws Throwable {
+	@Then("^user verifies Replacement CTA in sticky navigation of PDP page$")
+	public void user_verifies_Replacement_CTA_in_sticky_navigation_of_PDP_page() throws Throwable {
 		isElementDisplayed(stickyPage.StickyNavImage, true);
 	    isElementDisplayed(stickyPage.StickyNavPName, true);
 	    isElementDisplayed(stickyPage.StickyNavSummary, true);
-	    isElementDisplayed(stickyPage.CustomCTAbtn, true);    
+	    isElementDisplayed(stickyPage.ReplacementCTAbtn, true);
 	}
 
 	@Then("^user verifies Notify ME CTA in sticky navigation of PDP page$")

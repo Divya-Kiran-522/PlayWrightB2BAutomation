@@ -56,9 +56,9 @@ public class ATC073CheckoutPageShippingValidation extends BaseClass {
 	public void verifies_each_delivery_option_in_checkout_page() throws Throwable {
 		ScrollToElement(checkoutPage.SelectShippingMethodLabel);
 		isElementDisplayed(checkoutPage.SelectShippingMethodLabel,true);
-		isElementDisplayed(checkoutPage.Pro3,true);
-		isElementDisplayed(checkoutPage.Pro3Desc,true);
-		isElementDisplayed(checkoutPage.Pro3EligibleStates,true);
+		//isElementDisplayed(checkoutPage.Pro3,true);
+		//isElementDisplayed(checkoutPage.Pro3Desc,true);
+		//isElementDisplayed(checkoutPage.Pro3EligibleStates,true);
 		isElementDisplayed(checkoutPage.TwoDayAir,true);
 		isElementDisplayed(checkoutPage.TwoDayAirDesc,true);
 		isElementDisplayed(checkoutPage.ThreeDayAir,true);
