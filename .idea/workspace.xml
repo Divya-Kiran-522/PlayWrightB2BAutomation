@@ -6,21 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Modifed test data">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CartPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/CheckoutPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/CheckoutPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/SaveCartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/SaveCartPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/StickyHeaderPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/StickyHeaderPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC070CartPageValidationsSingleSKU.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC070CartPageValidationsSingleSKU.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC073CheckoutPageShippingValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC073CheckoutPageShippingValidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC083LoginPageValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC083LoginPageValidation.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC090PDPStickyNavigationValidation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/ATC090PDPStickyNavigationValidation.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/Browserdriver/chromedriver.exe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC061SingleSKUPDPOverviewSection.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC061SingleSKUPDPOverviewSection.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC063SingleSKUPDPDownloadICONValid.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC063SingleSKUPDPDownloadICONValid.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC070CartPageValidationsSingleSKU.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC070CartPageValidationsSingleSKU.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC089MyAccountStickyHeaderValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC089MyAccountStickyHeaderValidation.feature" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/resources/features/ATC090PDPStickyNavigationValidation.feature" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/resources/features/ATC090PDPStickyNavigationValidation.feature" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -364,7 +351,15 @@
       <option name="project" value="LOCAL" />
       <updated>1710957500542</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="Modifed test data">
+      <option name="closed" value="true" />
+      <created>1711393780435</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1711393780435</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="UnknownFeatures">

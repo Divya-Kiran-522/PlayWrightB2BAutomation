@@ -14,7 +14,9 @@ public class ATC090PDPStickyNavigationValidation extends BaseClass {
 
 	@Then("^user verifies Add to cart CTA in sticky navigation of PDP page$")
 	public void user_verifies_Add_to_cart_CTA_in_sticky_navigation_of_PDP_page() throws Throwable {
-	    isElementDisplayed(stickyPage.StickyNavImage, true);
+	    Thread.sleep(3000);
+		isElementDisplayed(stickyPage.StickyNavImage, true);
+		Thread.sleep(3000);
 	    isElementDisplayed(stickyPage.StickyNavPName, true);
 	    isElementDisplayed(stickyPage.StickyNavSummary, true);
 	    isElementDisplayed(stickyPage.ListPriceDisc, true);
@@ -66,6 +68,7 @@ public class ATC090PDPStickyNavigationValidation extends BaseClass {
 		isElementDisplayed(stickyPage.StickyNavImage, true);
 	    isElementDisplayed(stickyPage.StickyNavPName, true);
 	    isElementDisplayed(stickyPage.StickyNavSummary, true);
+		Thread.sleep(4000);
 	    isElementDisplayed(stickyPage.ListPriceDisc, true);
 	    isElementDisplayed(stickyPage.PriceVal, true);
 	    isElementDisplayed(stickyPage.QTYBox, true);
