@@ -9,8 +9,5 @@
         <module name="B2BAutomation" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="B2BAutomation" target="1.8" />
-    </bytecodeTargetLevel>
   </component>
 </project>

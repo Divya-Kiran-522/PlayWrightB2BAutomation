@@ -156,6 +156,10 @@ public class ProfilePage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//iframe[contains(@src,'emailPreference')]")
 	public WebElement CommunicationPrefiFrame;
+
+	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Edit')]")
+	public WebElement SoldToEditCTA;
+
 	
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Sold To')]//following-sibling::p")
 	public WebElement SoldToReqLabel;

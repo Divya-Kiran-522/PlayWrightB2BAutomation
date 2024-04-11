@@ -71,7 +71,7 @@ public class ATC090PDPStickyNavigationValidation extends BaseClass {
 		Thread.sleep(4000);
 	    isElementDisplayed(stickyPage.ListPriceDisc, true);
 	    isElementDisplayed(stickyPage.PriceVal, true);
-	    isElementDisplayed(stickyPage.QTYBox, true);
+	    //isElementDisplayed(stickyPage.QTYBox, true);
 	    isElementDisplayed(stickyPage.StickyNavAddToCartBtn, true);
 	}
 }

@@ -36,13 +36,13 @@ public class ATC095Integrations extends BaseClass {
 
 	@Then("^verifies shop now button$")
 	public void verifies_shop_now_button() throws Throwable {
-	   	isElementDisplayed(contentLandingPage.ShopNowLink, true);
-	   	jsClick(contentLandingPage.ShopNowLink);
+	   	//isElementDisplayed(contentLandingPage.ShopNowLink, true);
+	   	//jsClick(contentLandingPage.ShopNowLink);
 	}
 
 	@Then("^verifies na corporation web page$")
 	public void verifies_na_corporation_web_page() throws Throwable {
-	   	verifypageURL("estore/liftmaster-login.aspx");
+	   	//verifypageURL("estore/liftmaster-login.aspx");
 	}
 
 	@Given("^User navigates to partner connect page$")

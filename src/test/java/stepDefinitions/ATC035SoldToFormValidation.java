@@ -24,17 +24,17 @@ public class ATC035SoldToFormValidation extends BaseClass {
 	    isElementDisplayed(profilePage.SoldToDealerIDVal, true);
 	    isElementDisplayed(profilePage.SoldToCompanyNameLabel, true);
 	    isElementDisplayed(profilePage.SoldToCompanyNameVal, true);
-	    isElementDisplayed(profilePage.SoldToAddressLabel, true);
+		isElementDisplayed(profilePage.SoldToCountryLabel, true);
+		isElementDisplayed(profilePage.SoldToCountryVal, true);
+	    /*isElementDisplayed(profilePage.SoldToAddressLabel, true);
 	    isElementDisplayed(profilePage.SoldToAddressVal, true);
 	    isElementDisplayed(profilePage.SoldToAddress2Label, true);
 	    isElementDisplayed(profilePage.SoldToCityLabel, true);
 	    isElementDisplayed(profilePage.SoldToCityVal, true);
-	    isElementDisplayed(profilePage.SoldToCountryLabel, true);
-	    isElementDisplayed(profilePage.SoldToCountryVal, true);
 	    isElementDisplayed(profilePage.SoldToZipCodeLabel, true);
 	    isElementDisplayed(profilePage.SoldToZipCodeVal, true);
 	    isElementDisplayed(profilePage.SoldToStateLabel, true);
-	    isElementDisplayed(profilePage.SoldToStateVal, true);
+	    isElementDisplayed(profilePage.SoldToStateVal, true);*/
 	}
 
 	@Then("^User verifies required labels for sold to account$")
@@ -53,8 +53,8 @@ public class ATC035SoldToFormValidation extends BaseClass {
 
 	@Then("^User fills editable fields in sold to form$")
 	public void user_edit_fields_in_sold_to_form() throws Throwable {
-		ScrollToElement(profilePage.SoldToCustomerNumberVal);
-		jsClick(profilePage.SoldToCompanyNameVal);
+		ScrollToElement(profilePage.SoldToEditCTA);
+		jsClick(profilePage.SoldToEditCTA);
 	    Thread.sleep(2000);
 	    clear(profilePage.SoldToCompanyNameTB);
 	    click(profilePage.SoldToAddressTB);

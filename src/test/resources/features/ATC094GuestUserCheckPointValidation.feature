@@ -13,7 +13,7 @@ Given User navigate to myaccount page
 
 Scenario: Verification of checkout page for guest user
 
-Then User will Add products to cart using quick order "041D9042"
+Then User will Add products to cart using quick order "HTR460"
 Then user navigates to cart page
 When User click on Checkout button in cart page
 Then User Navigates to Checkout page
