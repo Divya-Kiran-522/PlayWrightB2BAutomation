@@ -17,7 +17,7 @@ import java.io.IOException;
         features = "src/test/resources/features",
         glue = {"stepDefinitions"},
         plugin = {"com.cucumber.listener.ExtentCucumberFormatter:target/cucumber-reports/report.html"},
-        tags = {"@TC097"},
+        tags = {"@TC098"},
         monochrome = true
 )
 public class TestRunner {
