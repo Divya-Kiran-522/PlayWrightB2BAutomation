@@ -350,7 +350,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']//ul//li)[1]")
 	public WebElement CDOSafetyDeiceDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='addToCartLayer']/div[2]/a")
+	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary add-to-cart__checkout checkout_button']")
 	public WebElement CDOPopUPNOButton;
 	
 	@FindBy(how = How.ID, using = "saveToTemplateButton")
@@ -380,14 +380,24 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Template Saved')]")
 	public WebElement TemplateToastMsg;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'List Price')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'List Price')]")
 	public WebElement ListPrice;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Special Contract')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Your Price')]")
+	public WebElement YourPrice;
+
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Special Contract')]")
 	public WebElement SpecialContract;
 
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--unit-price list-price']")
-	public WebElement UnitPrice;
+	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[1]/div[2]/div[2]")
+	public WebElement YourPriceVal;
+
+	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[3]/div[1]")
+	public WebElement QtyDisc;
+
+	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[3]/div[2]")
+	public WebElement QtyDisc1;
+
 
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--total-price']")
 	public WebElement TotalPrice;
@@ -395,23 +405,26 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//input[@id='qtyInput']")
 	public WebElement qtyInput;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[2]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[1]/div[2]/div[1]/input")
+	public WebElement SPMqtyInput;
+
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='end-user']")
 	public WebElement EndUser;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[3]")
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='date']")
 	public WebElement ExpirationDate;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[4]")
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='approved-qty']")
 	public WebElement ApporvedQTY;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[5]")
-	public WebElement RemainingQTY;
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='unit-price']")
+	public WebElement UnitPrice;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[6]")
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='ordered-qty']")
 	public WebElement OrderedQTY;
 
-	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[6]/input[1]")
-	public WebElement OrderedQTY1;
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='total-price']")
+	public WebElement SPMPriceTotal;
 
 	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
 	public WebElement SPMOrderedQTY;
@@ -419,13 +432,13 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[2]/td[6]/input[1]")
 	public WebElement DiscountOrderedQTY2;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Subtotal QTY')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Subtotal QTY')]")
 	public WebElement SubtotalQTY;
 
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__subtotal--qty subtotal-qty--operators']")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--subtotal-qty p3-pdp-spm__subtotal--qty subtotal-qty--operators']")
 	public WebElement SubtotalQTYTotal;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Item Total')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Total Price')]")
 	public WebElement ItemTotal;
 
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__total-and-checkout--total-price item-total']")

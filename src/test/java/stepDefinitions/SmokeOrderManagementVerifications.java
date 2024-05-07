@@ -35,7 +35,7 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 	    isElementDisplayed(orderManagementPage.OrderManagementOrderHistoryLink, true);
 	    isElementDisplayed(orderManagementPage.OrderManagementRGASubmissionPageLink, true);
 	    isElementDisplayed(orderManagementPage.OrderManagementSavedCartLink, true);
-	    isElementDisplayed(orderManagementPage.OrderManagementSubmitClaimLink, true);
+	    isElementDisplayed(orderManagementPage.WarrantyClaimLink, true);
 	}
 
 	@Given("^user navigates to saved cart page$")

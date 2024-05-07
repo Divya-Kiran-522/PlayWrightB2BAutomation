@@ -52,7 +52,7 @@ public class SaveCartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[1]/div[1]/div[1]/section[1]/main[1]/div[2]/form[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[2]/span[1]")
 	public WebElement QTY1;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='savedCartsForm']/ul/li[1]/div/div[2]/div[2]/span[2]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"savedCartsForm\"]/ul/li[1]/div/div[1]/div[2]/div[2]/span[2]")
 	public WebElement QTYVal1;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-saved-carts__cart-qty-and-price'])[1]//span[@class='p3-page-saved-carts__cart-price']")

@@ -284,6 +284,7 @@ public class B2BALLUsers extends BaseClass {
 	@Then("^click on place order$")
 	public void click_on_place_order() throws Throwable {
 		isElementDisplayed(checkoutPage.CheckoutStickyPlaceOrderButton, true);
+		Thread.sleep(5000);
 	    jsClick(checkoutPage.CheckoutStickyPlaceOrderButton);
 	}
 

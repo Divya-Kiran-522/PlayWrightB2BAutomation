@@ -22,25 +22,31 @@ public class OrderManagementPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[text()='Saved Carts']")
 	public WebElement OrderManagementSavedCartLink;
 	
-	@FindBy(how = How.XPATH, using = "//a[text()='Submit claim']")
-	public WebElement OrderManagementSubmitClaimLink;
-	
+
+
+	@FindBy(how = How.XPATH, using = "//*[@id=\"headerNavSection\"]/div/div[2]/ul/li[1]/ul/div/div[3]/div/li[6]/a")
+	public WebElement OrderManagementSubmitClaimLink1;
+
 	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/p[1]/a[1]")
 	public WebElement OrderManagementOrderHistoryLink;
 	
-	@FindBy(how = How.XPATH, using = "//a[text()='Return Items']")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[2]/div[2]/div/div[2]/a")
 	public WebElement OrderManagementRGASubmissionPageLink;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Please contact Customer Care at (800) 323-2276 for any orders older than 120 days.')]")
 	public WebElement OrderHistoryCustomerDesc;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Please contact Customer Care at (800) 323-2276 for any returns older than 90 days.')]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[2]/div[2]/p")
 	public WebElement ReturnHistoryCustCareDesc;
 	
-	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[2]/div[1]/div[1]/div[2]/div[2]/div[1]/div[1]/p[1]/a[1]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[2]/div[2]/div/div[1]/p/a")
 	public WebElement ReturnHistoryLink;
+
+	@FindBy(how = How.XPATH, using = "//*[@id=\"headerNavSection\"]/div/div[2]/ul/li[1]/ul/div/div[3]/div/li[4]/a")
+	public WebElement ReturnHistoryLink1;
+
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Return Items')]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[2]/div[2]/div/div[2]/a")
 	public WebElement ReturnItemsLink;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Warranty Claims')]")
@@ -48,17 +54,20 @@ public class OrderManagementPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Submit claim')]")
 	public WebElement WarrantyClaimLink;
+
+	@FindBy(how = How.XPATH, using = "//a[text()='Submit claim']")
+	public WebElement OrderManagementSubmitClaimLink;
 	
-	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[2]/div[1]/div[1]/div[3]/div[2]/p[1]/a[1]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[3]/div[2]/p[1]/a")
 	public WebElement SavedCartLink;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'You can save items in your cart at anytime by clicking on the cart and selecting the “Save for later” button.')]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[3]/div[2]/p[2]")
 	public WebElement SavedCartDesc;
 	
-	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[2]/div[1]/div[1]/div[3]/div[1]/p[1]/a[1]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[3]/div[1]/p[1]/a")
 	public WebElement MyTemplatesLink;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'You can save a template once you have configured an operator from the product details page of an operator family of your choice.')]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[3]/div[1]/p[2]")
 	public WebElement MyTemplatesDesc;
 	
 	public OrderManagementPage(WebDriver driver) {

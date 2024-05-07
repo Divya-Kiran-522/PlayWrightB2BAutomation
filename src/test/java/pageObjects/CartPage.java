@@ -205,21 +205,21 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[1]/div[3]/div[1]")
 	public WebElement SPMContractPriceText;
 
-	@FindBy(how = How.XPATH, using = "//body/div[2]/form[1]/section[1]/main[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/div[2]/ul[1]/li[2]/div[1]/div[2]/div[3]/div[1]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[2]/div/div[2]/div[3]/div[1]")
 	public WebElement SPMRailContractPriceText;
 
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price'][1]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[2]/div/div[2]/div[3]/div[2]/div[3]")
 	public WebElement SPMContractPrice;
 
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[1]/div[2]")
 	public WebElement SPMMyPriceText;
 
-	@FindBy(how = How.XPATH, using = "//body/div[2]/form[1]/section[1]/main[1]/div[2]/div[1]/div[1]/ul[1]/li[2]/div[2]/ul[1]/li[2]/div[1]/div[2]/div[2]/div[1]")
-	public WebElement SPMRailsMyPriceText;
-	@FindBy(how = How.XPATH, using = "//body/div[1]/form[1]/section[1]/main[1]/div[2]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/section[1]/div[2]/div[1]/span[3]")
-	public WebElement SPMMYPrice;
+	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[4]/div/div[2]/div[2]/div[1]")
+	public WebElement SPMRailsYourPriceText;
+	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[4]/div/div[2]/div[2]/div[2]/div[3]")
+	public WebElement SPMYourPrice;
 
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[3]/h3")
 	public WebElement SPMRailsHeader;
 
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-price']")

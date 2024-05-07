@@ -19,21 +19,20 @@ public class ATC102ValidationofBuilderSPMSectiononPDPPage extends BaseClass {
         isElementDisplayed(pdpPage.ProductThumbnailImage, true);
         isElementDisplayed(pdpPage.ProductHeroImage, true);
         isElementDisplayed(pdpPage.ListPrice, true);
+        isElementDisplayed(pdpPage.YourPrice, true);
         isElementDisplayed(pdpPage.SpecialContract, true);
-        isElementDisplayed(pdpPage.UnitPrice, true);
-        isElementDisplayed(pdpPage.TotalPrice, true);
-        isElementDisplayed(pdpPage.qtyInput, true);
+        isElementDisplayed(pdpPage.YourPriceVal, true);
+        isElementDisplayed(pdpPage.QtyDisc, true);
+        isElementDisplayed(pdpPage.SPMqtyInput, true);
         isElementDisplayed(pdpPage.EndUser, true);
         isElementDisplayed(pdpPage.ExpirationDate, true);
         isElementDisplayed(pdpPage.ApporvedQTY, true);
-        isElementDisplayed(pdpPage.RemainingQTY, true);
+        isElementDisplayed(pdpPage.UnitPrice, true);
         isElementDisplayed(pdpPage.OrderedQTY, true);
-        isElementDisplayed(pdpPage.OrderedQTY1, true);
+        isElementDisplayed(pdpPage.SPMPriceTotal, true);
         isElementDisplayed(pdpPage.SubtotalQTY, true);
         isElementDisplayed(pdpPage.SubtotalQTYTotal, true);
         isElementDisplayed(pdpPage.ItemTotal, true);
-        isElementDisplayed(pdpPage.ItemTotalPrice, true);
-        isElementDisplayed(pdpPage.SPMListPriceText, true);
         isElementDisplayed(pdpPage.SPMAddToCartCTA, true);
 
     }
