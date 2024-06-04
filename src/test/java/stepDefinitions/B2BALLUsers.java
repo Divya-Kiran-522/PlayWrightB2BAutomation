@@ -2,6 +2,7 @@ package stepDefinitions;
 
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -23,15 +24,18 @@ public class B2BALLUsers extends BaseClass {
 	   BackOfficePage backOfficePage = PageFactory.initElements(driver, BackOfficePage.class);
 	   public static ConfigFileReader configFileReader = new ConfigFileReader();
 
+	   Actions actions = new Actions(driver);
+
 
 	   
 	@Given("^User will log in as US registered Payment Term user$")
 	public void user_will_log_in_as_US_registered_Payment_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
+		sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	   }
 
@@ -39,9 +43,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_SPM_US_registered_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "automationuserusbuilderspm@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 
@@ -50,9 +55,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_SPM_CA_registered_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "automationuserbuilderspmca@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 
 	}
@@ -61,9 +67,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_No_order_Limited_Pricing_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "noorderwithlimitedpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 
@@ -73,9 +80,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_No_order_No_Pricing_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "noorderorpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -83,9 +91,10 @@ public class B2BALLUsers extends BaseClass {
 	public void User_will_log_in_as_US_no_order_with_pricing_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "noorderwithpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -93,9 +102,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_US_registered_Payment_Term_user_Non_BBU() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 
@@ -103,9 +113,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_CA_registered_Credit_card_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "automationusercacc@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -113,9 +124,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_CA_Guest_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "automationguestuserca@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -123,9 +135,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_CA_registered_Payment_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "automationusercapt@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -133,9 +146,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_US_registered_Credit_card_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -143,10 +157,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_US_Guest_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "automationguestuserus@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
-
 	   jsClick(loginpage.signinButton);
 	}
 	
@@ -154,10 +168,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_US_NonBBU_user_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-	   Thread.sleep(3000);
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 	   sendKeys(loginpage.userName, "Divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "Test@123");
-	   click(loginpage.PartnerAccountSignInHeader);
 	   jsClick(loginpage.signinButton);
 	
 	}
@@ -166,10 +180,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_US_Order_History_registered_Payment_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		Thread.sleep(3000);
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "qa1-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 
@@ -177,10 +191,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_CPS_US_Order_History_registered_Payment_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		Thread.sleep(3000);
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "qa1-cpsg-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 
@@ -188,10 +202,10 @@ public class B2BALLUsers extends BaseClass {
 	public void user_will_log_in_as_Amarr_US_Order_History_registered_Payment_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		Thread.sleep(3000);
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "qa1-entrematic-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 

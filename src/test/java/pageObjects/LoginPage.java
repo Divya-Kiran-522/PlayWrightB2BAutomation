@@ -15,17 +15,22 @@ public class LoginPage extends BaseClass{
 	
 	WebDriver driver;
 	WebDriverWait wait;
+
+
+
+	@FindBy(how = How.XPATH, using = "//div[@id='loginForm1']")
+	public WebElement loginform;
 	
-	@FindBy(how = How.NAME, using = "j_username")
+	@FindBy(how = How.XPATH, using = "//input[@id='signInName']")
 	public WebElement userName;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Do not show again')]")
 	public WebElement acceptBrowser;
 	
-	@FindBy(how = How.NAME, using = "j_password")
+	@FindBy(how = How.XPATH, using = "//input[@id='password']")
 	public WebElement password;
 	
-	@FindBy(how = How.ID, using = "loginFormSave")
+	@FindBy(how = How.XPATH, using = "//button[@id='next']")
 	public WebElement signinButton;
 	
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Account Sign In')]")
