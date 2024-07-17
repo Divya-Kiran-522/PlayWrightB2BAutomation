@@ -1,4 +1,4 @@
-@Regression @ATC105 @CASPMOrder @BuilderSPM
+@Regression @ATC105 @CASPMOrder @BuilderSPM @Failed
 Feature: ATC105 CA Order Processing For SPM Products with Rails and Accessories
   Scenario: Product Detail Page GDO without rails adding to cart.
     Given User will log in as SPM CA registered user

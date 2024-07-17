@@ -1,4 +1,4 @@
-@Regression @High @TC090 @StickyHeader
+@Regression @High @TC090 @StickyHeader @Failed
 Feature: ATC090 Validation Sticky header in PDP page
 
 Scenario: Verification of add to cart CTA in sticky header

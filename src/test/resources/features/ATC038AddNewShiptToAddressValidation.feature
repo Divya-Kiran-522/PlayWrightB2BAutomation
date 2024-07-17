@@ -1,4 +1,4 @@
-@Regression @Medium @TC038 @MyAccount
+@Regression @Medium @TC038 @MyAccount @Failed
 Feature: ATC038 Add ship to address validation in my account page
 
 Scenario: Verifying web elements in Add Ship To form

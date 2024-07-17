@@ -1,4 +1,4 @@
-@Regression @Dashboard @ATC117
+@Regression @Dashboard @ATC117 @Failed
 Feature: ATC117 Validation of Partner Connect Dashboard page
 
   Scenario: Verification of web elements in Partner Connect Dashboard Page

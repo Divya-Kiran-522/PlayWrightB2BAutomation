@@ -4,7 +4,7 @@ Feature: ATC110 Validate Estimated ship date for US single ship to Payment Term 
     Given User will log in as Single Ship to US registered Payment Term user
     And User verify log in is successful
     And User will clear cart if there are any products present
-    Then User will Add products to cart using quick order "041A2817-6P"
+    Then User will Add products to cart using quick order "VKP1-LMMC"
     And User will click on Mini cart flyer
     And User will proceed to cart page from mini cart flyer
     Then User Validates Estimated ship to message on cart page

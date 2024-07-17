@@ -1,4 +1,4 @@
-@Regression @High @TC088 @CTAValidations
+@Regression @High @TC088 @CTAValidations @Failed
 Feature: ATC088 Different type of CTA validation on PDP and Listing pages
 
 Scenario: Validation of Add to cart CTA

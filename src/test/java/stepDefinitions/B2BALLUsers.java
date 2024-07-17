@@ -37,6 +37,7 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	   }
 
 	@Given("^User will log in as SPM US registered user$")
@@ -48,6 +49,7 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "automationuserusbuilderspm@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
 		jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 
 
@@ -60,6 +62,7 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "automationuserbuilderspmca@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 
 	}
 	
@@ -72,6 +75,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "noorderwithlimitedpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 
 
@@ -85,6 +89,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "noorderorpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as US no order with pricing user$")
@@ -96,6 +101,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "noorderwithpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as US registered Payment Term user Non BBU$")
@@ -107,6 +113,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 
 	@Given("^User will log in as CA registered Credit card user$")
@@ -118,6 +125,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationusercacc@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as CA Guest user$")
@@ -129,6 +137,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationguestuserca@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as CA registered Payment Term user$")
@@ -140,6 +149,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationusercapt@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as US registered Credit card user$")
@@ -151,6 +161,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as US Guest user$")
@@ -162,6 +173,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationguestuserus@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 	
 	@Given("^User will log in as US NonBBU user$")
@@ -173,6 +185,7 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "Divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	
 	}
 
@@ -185,6 +198,7 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "qa1-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
+		Thread.sleep(5000);
 	}
 
 	@Given("^User will log in as CPS US Order History registered Payment Term user$")

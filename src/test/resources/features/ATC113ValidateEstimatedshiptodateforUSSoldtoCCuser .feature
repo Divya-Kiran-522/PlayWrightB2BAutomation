@@ -4,7 +4,7 @@ Feature: ATC113 Validate Estimated ship date for US Multiple Sold to CC user
     Given User will log in as Multiple Sold to US CC user
     And User verify log in is successful
     And User will clear cart if there are any products present
-    Then User will Add products to cart using quick order "041D9042"
+    Then User will Add products to cart using quick order "LM-YRD256-MQ1-0BP"
     And User will navigate to PDP page of product "p/98022MC"
     And User will Add product to cart from PDP page
     And User will click on Mini cart flyer
@@ -16,7 +16,7 @@ Feature: ATC113 Validate Estimated ship date for US Multiple Sold to CC user
     And I will select ship to delivery address
     And User will select shipping method
     And User will Click on shipping delivery Save button
-    And User will enter credit card details for credit card details Card name "Visa" card number "4444333322221111" Exp Month "Aug" Exp Year"2028" CVV "241" CardHolder Name "AutomationUserUSCC"
+    And User will enter credit card details for credit card details Card name "Visa" card number "4444333322221111" Exp Month "Aug" Exp Year"2028" CVV "555" CardHolder Name "AutomationUserUSCC"
     And User will click on payment section save button
     Then User will fill details in review order section
     And click on place order

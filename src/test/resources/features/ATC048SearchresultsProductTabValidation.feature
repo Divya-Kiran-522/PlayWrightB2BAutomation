@@ -1,4 +1,4 @@
-@Regression @High @SearchResult @TC048
+@Regression @High @SearchResult @TC048 @Failed
 Feature: ATC048 Validation of Products tab in search results page
 
 Scenario: Verification of web elements in product tab search results Page

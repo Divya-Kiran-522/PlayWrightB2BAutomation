@@ -1,4 +1,4 @@
-@Regression @High @TC083 @Registration
+@Regression @High @TC083 @Registration @Failed
 Feature: ATC083 Login Page validation
 
 Scenario: Validation of web elements in Login Page

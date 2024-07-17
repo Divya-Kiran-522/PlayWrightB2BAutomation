@@ -1,4 +1,4 @@
-@Regression @High @EmailValidation @TC028
+@Regression @High @EmailValidation @TC028 @Failed
 Feature: ATC028 Validating order confirmation email for US registered Credit card user
 
 Scenario: Validating order confirmation email for US registered Credit card user  

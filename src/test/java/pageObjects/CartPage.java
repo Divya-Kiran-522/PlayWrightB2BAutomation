@@ -228,7 +228,7 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-spm']")
 	public WebElement SPMRailsMYPrice;
 
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-checkout-est-ship-disclaimer-single']")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-checkout-est-ship-disclaimer-single print-cart__state-est-ship-date-disclaimer']")
 	public WebElement Estdatemessage;
 
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-product_cart_estshipdate'][1]")

@@ -1,6 +1,7 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 import pageObjects.*;
 import cucumber.api.java.en.Given;
@@ -16,6 +17,7 @@ public class EstimatedShiptoDate extends BaseClass {
     OrderHistoryDetailsPage orderhistory = PageFactory.initElements(driver, OrderHistoryDetailsPage.class);
     String ordernumber;
 
+    Actions actions = new Actions(driver);
 
     @Given("^User will navigate to SAP Backoffice$")
     public void user_will_navigate_to_SAP_Backoffice() throws Throwable {
@@ -27,10 +29,10 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Single_Ship_to_US_registered_Payment_Term_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
         sendKeys(loginpage.userName, "automationsingleshiptouspt@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        sendKeys(loginpage.password, "12341234");
         jsClick(loginpage.signinButton);
 
     }
@@ -39,10 +41,11 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Single_Ship_to_CA_registered_Payment_Term_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
         sendKeys(loginpage.userName, "automationsinglecashipto@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        sendKeys(loginpage.password, "12341234");
+
         jsClick(loginpage.signinButton);
     }
 
@@ -50,10 +53,11 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Single_Ship_to_US_CC_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
-        sendKeys(loginpage.userName, "automationsingleshiptouscc@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
+        sendKeys(loginpage.userName, "uat-doorsquad@uat-yahoo.com");
+        sendKeys(loginpage.password, "12341234");
+
         jsClick(loginpage.signinButton);
     }
 
@@ -61,10 +65,11 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Multiple_Sold_to_US_CC_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
-        sendKeys(loginpage.userName, "automatiosoldtouscc@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
+        sendKeys(loginpage.userName, "uat-justinaysse@uat-doorpros.net");
+        sendKeys(loginpage.password, "12341234");
+
         jsClick(loginpage.signinButton);
     }
 
@@ -72,10 +77,11 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Multiple_Sold_to_CA_CC_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
-        sendKeys(loginpage.userName, "automatiosoldtocacc@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
+        sendKeys(loginpage.userName, "uat-jshomeltd@uat-gmail.com");
+        sendKeys(loginpage.password, "12341234");
+
         jsClick(loginpage.signinButton);
     }
 
@@ -84,10 +90,10 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Multiple_Sold_to_CA_PT_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
-        sendKeys(loginpage.userName, "automatiosoldtocapt@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
+        sendKeys(loginpage.userName, "uat-braydeng@uat-dor-co.com");
+        sendKeys(loginpage.password, "12341234");
         jsClick(loginpage.signinButton);
     }
 
@@ -95,10 +101,10 @@ public class EstimatedShiptoDate extends BaseClass {
     public void user_will_log_in_as_Multiple_Sold_to_US_PT_user() throws Throwable {
         driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
         pageLoadTimeout();
-        Thread.sleep(3000);
-        sendKeys(loginpage.userName, "automatiosoldtouspt@mailinator.com");
-        sendKeys(loginpage.password, "Test@123");
-        click(loginpage.PartnerAccountSignInHeader);
+        actions.moveToElement(loginpage.loginform).click();
+        driver.switchTo().frame("loginForm");
+        sendKeys(loginpage.userName, "uat-marvinallan@uat-madconc.com");
+        sendKeys(loginpage.password, "12341234");
         jsClick(loginpage.signinButton);
     }
     @Then("^User will log in to SAP Backoffice as admin$")

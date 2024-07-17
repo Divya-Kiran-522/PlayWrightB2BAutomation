@@ -1,4 +1,4 @@
-@Regression @High @TC026 @BBU @TestWed
+@Regression @High @TC026 @BBU @TestWed @Failed
 Feature: ATC026 Non BBU validations on checkout page
 
 Scenario: Verify non BBU product on checkout Page

@@ -1,4 +1,4 @@
-@Regression @ATC104 @SPMCA @BuilderSPM
+@Regression @ATC104 @SPMCA @BuilderSPM @Failed
 Feature:ATC104 Validation of Rails Product on PDPPage for CA User
   Scenario: Product Detail Page GDO with rails
     Given User will log in as SPM CA registered user
