@@ -350,8 +350,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']//ul//li)[1]")
 	public WebElement CDOSafetyDeiceDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary add-to-cart__checkout checkout_button']")
+	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
 	public WebElement CDOPopUPNOButton;
+
+	//a[contains(@class,'add-to-cart__checkout checkout_button')]
 	
 	@FindBy(how = How.ID, using = "saveToTemplateButton")
 	public WebElement TemplateSaveButton;

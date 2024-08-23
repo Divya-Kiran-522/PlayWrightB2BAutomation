@@ -1,4 +1,4 @@
-@Regression @High @TC033 @MyAccount
+@Regression @High @ATC033 @MyAccount
 Feature: ATC033 Verify profile section positive scenarios
 
 Scenario: Validating Profile section

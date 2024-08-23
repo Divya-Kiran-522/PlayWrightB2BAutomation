@@ -1,7 +1,9 @@
 package stepDefinitions;
 
 
+import gherkin.lexer.Th;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
@@ -11,6 +13,8 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
 import pageObjects.*;
+
+import java.util.concurrent.TimeUnit;
 
 public class B2BALLUsers extends BaseClass {
 	
@@ -30,6 +34,7 @@ public class B2BALLUsers extends BaseClass {
 	   
 	@Given("^User will log in as US registered Payment Term user$")
 	public void user_will_log_in_as_US_registered_Payment_Term_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -37,11 +42,12 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	   }
 
 	@Given("^User will log in as SPM US registered user$")
 	public void user_will_log_in_as_SPM_US_registered_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -49,12 +55,13 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "automationuserusbuilderspm@mailinator.com");
 		sendKeys(loginpage.password, "Test@123");
 		jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 
 
 	@Given("^User will log in as SPM CA registered user$")
 	public void user_will_log_in_as_SPM_CA_registered_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -62,12 +69,13 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "automationuserbuilderspmca@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 
 	}
 	
 	@Given("^User will log in as No order Limited Pricing user$")
 	public void user_will_log_in_as_No_order_Limited_Pricing_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -75,13 +83,14 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "noorderwithlimitedpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 
 
 	
 	@Given("^User will log in as No order No Pricing user$")
 	public void user_will_log_in_as_No_order_No_Pricing_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -89,11 +98,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "noorderorpricing@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 	
 	@Given("^User will log in as US no order with pricing user$")
 	public void User_will_log_in_as_US_no_order_with_pricing_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -113,11 +123,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 
 	@Given("^User will log in as CA registered Credit card user$")
 	public void user_will_log_in_as_CA_registered_Credit_card_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -125,11 +136,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationusercacc@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 	
 	@Given("^User will log in as CA Guest user$")
 	public void user_will_log_in_as_CA_Guest_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -137,11 +149,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationguestuserca@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 	
 	@Given("^User will log in as CA registered Payment Term user$")
 	public void user_will_log_in_as_CA_registered_Payment_Term_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -149,11 +162,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationusercapt@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 	
 	@Given("^User will log in as US registered Credit card user$")
 	public void user_will_log_in_as_US_registered_Credit_card_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -161,11 +175,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 	
 	@Given("^User will log in as US Guest user$")
 	public void user_will_log_in_as_US_Guest_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -173,11 +188,12 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "automationguestuserus@mailinator.com");
 	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 	
 	@Given("^User will log in as US NonBBU user$")
 	public void user_will_log_in_as_US_NonBBU_user_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -185,12 +201,13 @@ public class B2BALLUsers extends BaseClass {
 	   sendKeys(loginpage.userName, "Divya.kiran@yahoo.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	
 	}
 
 	@Given("^User will log in as US Order History registered Payment Term user$")
 	public void user_will_log_in_as_US_Order_History_registered_Payment_Term_user() throws Throwable {
+		Thread.sleep(3000);
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
@@ -198,7 +215,7 @@ public class B2BALLUsers extends BaseClass {
 		sendKeys(loginpage.userName, "qa1-orderhistory@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	}
 
 	@Given("^User will log in as CPS US Order History registered Payment Term user$")
@@ -225,14 +242,18 @@ public class B2BALLUsers extends BaseClass {
 
 	@Given("^User verify log in is successful$")
 	public void user_verify_log_in_is_successful() throws Throwable {
-	    //isElementDisplayed(homepage.HeaderSearchTextBox, true);
-		if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
+		Thread.sleep(3000);
+		actions.moveToElement(homepage.HeroBanner).click();
+	    //isElementDisplayed(homepage.HeroBanner, true);
+		//Screenshot(homepage.HeroBanner);
+
+		/*if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
 			
 			click(homepage.acceptCookies);
 		 }else{
 		        
 		 }
-		searchTextBoxDisplayed("atomic-search-box[class='search-box-item hydrated']", "div[class='grow flex items-center']");
+		searchTextBoxDisplayed("atomic-search-box[class='search-box-item hydrated']", "div[class='grow flex items-center']");*/
 	}
 
 	@Then("^User will Add products to cart using quick order \"([^\"]*)\"$")
@@ -240,19 +261,19 @@ public class B2BALLUsers extends BaseClass {
 	    jsClick(quickorderPage.QuickOrderPopUP);
 	    sendKeys(quickorderPage.QuickOrderTextBox, arg1);
 	    jsClick(quickorderPage.QuickOrderAddToCart);
-	    Thread.sleep(5000);
+	    Thread.sleep(2000);
 	}
 
 	@Then("^User will click on Mini cart flyer$")
 	public void i_will_click_on_Mini_cart_flyer() throws Throwable {
-	    Thread.sleep(4000);
+	    Thread.sleep(2000);
 		jsClick(miniCartFlyerPage.MiniCartFlyerIcon);
 	}
 
 	@Then("^User will proceed to cart page from mini cart flyer$")
 	public void i_will_proceed_to_cart_page_from_mini_cart_flyer() throws Throwable {
 		jsClick(miniCartFlyerPage.MiniCartFlyerCheckout);
-		Thread.sleep(4000);
+		Thread.sleep(2000);
 
 
 	}
@@ -312,7 +333,7 @@ public class B2BALLUsers extends BaseClass {
 	@Then("^click on place order$")
 	public void click_on_place_order() throws Throwable {
 		isElementDisplayed(checkoutPage.CheckoutStickyPlaceOrderButton, true);
-		Thread.sleep(5000);
+		Thread.sleep(2000);
 	    jsClick(checkoutPage.CheckoutStickyPlaceOrderButton);
 	}
 

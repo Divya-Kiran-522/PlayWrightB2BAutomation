@@ -2,6 +2,7 @@ package stepDefinitions;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -13,6 +14,7 @@ import pageObjects.LoginPage;
 public class ATC083LoginPageValidation extends BaseClass {
 	LoginPage loginPage = PageFactory.initElements(driver, LoginPage.class);
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	Actions actions = new Actions(driver);
 	
 	@Given("^User is on Login Page$")
 	public void user_is_on_Login_Page() throws Throwable {
@@ -53,13 +55,20 @@ public class ATC083LoginPageValidation extends BaseClass {
 	
 	@Then("^Clicks on forgot Password Link$")
 	public void clicks_on_forgot_Password_Link() throws Throwable {
-	    isElementDisplayed(loginPage.ForgotPasswordButton, true);
+		Thread.sleep(3000);
+		actions.moveToElement(loginPage.loginform).click();
+		driver.switchTo().frame("loginForm");
+		isElementDisplayed(loginPage.ForgotPasswordButton, true);
 		jsClick(loginPage.ForgotPasswordButton);
+		Thread.sleep(2000);
 	}
 
 	@Then("^Verify web elements of forgot password PopUP$")
 	public void verify_web_elements_of_forgot_password_PopUP() throws Throwable {
-	    isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
+		actions.moveToElement(loginPage.ForgotPasswordPopUp).click();
+		actions.moveToElement(loginPage.ForgotPasswordPopUp1).click();
+		Thread.sleep(2000);
+		isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupReqLabel, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupText, true);
 	    isElementDisplayed(loginPage.EmailAdd, true);
@@ -84,14 +93,17 @@ public class ATC083LoginPageValidation extends BaseClass {
 	
 	@Then("^user enters email address in forgot password text box$")
 	public void user_enters_email_address_in_forgot_password_text_box() throws Throwable {
+		actions.moveToElement(loginPage.ForgotPasswordPopUp).click();
+		Thread.sleep(2000);
+		actions.moveToElement(loginPage.EmailAdd).click();
 		sendKeys(loginPage.EmailAdd, "automationusercacc@mailinator.com");
-		isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
-		click(loginPage.ForgotPwdPopupHeader);
+		jsClick(loginPage.ForgotPwdPopupHeader);
 	}
 
 	@Then("^clicks on send email$")
 	public void clicks_on_send_email() throws Throwable {
-	    jsClick(loginPage.ForgotPwdSendEmailBtn);
+
+		jsClick(loginPage.ForgotPwdSendEmailBtn);
 	}
 
 	@Then("^user enters chamberlain email address in forgot password text box$")

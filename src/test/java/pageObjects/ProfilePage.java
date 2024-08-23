@@ -320,7 +320,7 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//h1[text()='Add Ship-To Address']")
 	public WebElement AddShipToHeading;
 	
-	@FindBy(how = How.XPATH, using = "//button[text()='Add']")
+	@FindBy(how = How.XPATH, using = "//button[normalize-space()='Add']")
 	public WebElement AddNewShipToButton;
 	
 	@FindBy(how = How.XPATH, using = "//h1[text()='Add Ship-To Address']//following-sibling::p[text()='* Required']")
@@ -620,7 +620,7 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Ship To')]")
 	public WebElement ShipToHeading;
 	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Manage Users')]")
+	@FindBy(how = How.XPATH, using = "//span[@class='manage-users__text-page-label']")
 	public WebElement ManageUsersHeading;
 
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Invitations')]")

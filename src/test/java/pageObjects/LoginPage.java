@@ -57,25 +57,38 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Remember me')]")
 	public WebElement RememberMeCheckBox;
 	
-	@FindBy(how = How.ID, using = "openForgotPasswordDialogBtn")
+	@FindBy(how = How.ID, using = "forgotPassword")
 	public WebElement ForgotPasswordButton;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Forgot password?')]")
+
+	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']")
+	public WebElement ForgotPasswordPopUp;
+
+	@FindBy(how = How.XPATH, using = "//form[@id='forgottenPwdForm']")
+	public WebElement ForgotPasswordPopUp1;
+
+	//div[@id='dialog-body__forgot-password']
+
+	@FindBy(how = How.XPATH, using = "//h4[normalize-space()='Forgot password?']")
 	public WebElement ForgotPwdPopupHeader;
 	
-	@FindBy(how = How.XPATH, using = "//span[@class = 'p3-dialog__label form-required-label']")
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-dialog__label form-required-label']")
 	public WebElement ForgotPwdPopupReqLabel;
 	
 	@FindBy(how = How.XPATH, using = "//p[@class='p3-dialog__message']")
 	public WebElement ForgotPwdPopupText;
 	
-	@FindBy(how = How.ID, using = "forgottenPwdEmail")
+	@FindBy(how = How.XPATH, using = "//input[@id='forgottenPwdEmail']")
 	public WebElement EmailAdd;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='forgottenPwdEmail']")
+	public WebElement EmailLabel;
+
+	//label[@for='forgottenPwdEmail']
 	
-	@FindBy(how = How.ID, using = "forgottenPwdFormSave")
+	@FindBy(how = How.XPATH, using = "//button[@id='forgottenPwdFormSave']")
 	public WebElement ForgotPwdSendEmailBtn;
 	
-	@FindBy(how = How.ID, using = "forgottenPwdFormClose")
+	@FindBy(how = How.XPATH, using = "//button[@id='forgottenPwdFormClose']")
 	public WebElement ForgotPwdCancelBtn;
 	
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Don’t have an account?')]")
