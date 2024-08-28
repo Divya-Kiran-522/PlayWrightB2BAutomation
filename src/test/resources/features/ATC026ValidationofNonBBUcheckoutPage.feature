@@ -5,7 +5,7 @@ Scenario: Verify non BBU product on checkout Page
 
 Given User will log in as US registered Payment Term user
 And User verify log in is successful
-##And User will clear cart if there are any products present
+And User will clear cart if there are any products present
 Then User will Add products to cart using quick order "041A5507-7C"
 And User will navigate to PDP page of product "p/84602MC"
 And User will Add BBU product to cart from PDP page

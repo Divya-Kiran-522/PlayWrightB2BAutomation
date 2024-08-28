@@ -354,10 +354,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]")
 	public WebElement CDOShaftSizeDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']")
+	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_N4']")
 	public WebElement CDOSafetyDeiceDD;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']//ul//li)[1]")
+	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-RPEN4 1-SIDE N4 MON PH EYE')])[1]")
 	public WebElement CDOSafetyDeiceDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
