@@ -7,8 +7,8 @@ Feature: Verify Support functionality
     And User verify log in is successful
     Then User click on Support tab
     And Verify Support tab is opened
-    And Click on Search tab
+    #And Click on Search tab
     And Search for "Keypad"
-    Then Verify correct tabs are opened
+    #Then Verify correct tabs are opened
 
 

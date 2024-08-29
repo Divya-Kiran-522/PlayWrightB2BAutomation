@@ -1,57 +1,26 @@
 package baseClass;
 
+import com.google.common.io.Files;
+import org.junit.Assert;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Properties;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
-import org.openqa.selenium.htmlunit.HtmlUnitDriver;
-import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
-import org.apache.commons.io.FileUtils;
-import org.apache.xpath.functions.Function;
-import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.SearchContext;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.ie.InternetExplorerDriver;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.CapabilityType;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.ui.ExpectedCondition;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.FluentWait;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.Wait;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import com.cucumber.listener.Reporter;
-import com.google.common.io.Files;
-//import com.google.common.base.Function;
-
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
-import junit.textui.TestRunner;
 
 public class BaseClass {
 
@@ -1160,12 +1129,53 @@ public class BaseClass {
 	    public static void switchToDefaultWindow(String defaultWindow){
 	    	if (defaultWindow != null) {
 				if (!(defaultWindow.equals(driver.getWindowHandle()))) {
-					closeCurrentWindow();
+					//closeCurrentWindow();
 				}
 				driver.switchTo().window(defaultWindow);
 			}
 	    	
 	    }
+
+	public static void supportSearchField(String searchString) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			WebElement shadowHost = null;
+			try
+			{
+				shadowHost = driver.findElement(By.tagName("atomic-search-box[class='search-box hydrated'"));
+			}
+			catch(Exception e)
+			{
+			}
+			if(shadowHost != null){
+				SearchContext shadowRoot = shadowHost.getShadowRoot();
+				WebElement shadowContent = shadowRoot.findElement(By.cssSelector("i[class='h-full outline-none bg-transparent w-0 grow px-4 py-3.5 text-neutral-dark placeholder-neutral-dark text-lg'"));
+				shadowContent.click();
+				shadowContent.clear();
+				shadowContent.sendKeys(searchString);
+				shadowContent.sendKeys(Keys.ENTER);
+			}
+			else{
+				//String searchF= "atomic-layout-section[@class='search-box-item hydrated focus-visible']";
+				WebElement shadowHost1 = driver.findElement(By.cssSelector("div[part=\'wrapper\'] atomic-focus-detector > div.grow.flex.items-center"));
+				SearchContext shadowRoot1 = shadowHost1.getShadowRoot();
+				WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
+				shadowContent1.click();
+				shadowContent1.clear();
+				shadowContent1.sendKeys(searchString);
+				shadowContent1.sendKeys(Keys.ENTER);
+				try {
+					Thread.sleep(3000);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
+			//Reporter.log("Element Not Found" + element + "| Error - " + e);
+		}
+	}
 	    
 		private static void closeCurrentWindow() {
 			driver.close();
