@@ -1156,7 +1156,7 @@ public class BaseClass {
 			}
 			else{
 				//String searchF= "atomic-layout-section[@class='search-box-item hydrated focus-visible']";
-				WebElement shadowHost1 = driver.findElement(By.cssSelector("div[part=\'wrapper\'] atomic-focus-detector > div.grow.flex.items-center"));
+				WebElement shadowHost1 = driver.findElement(By.cssSelector("atomic-layout-section[class='search-section hydrated']"));
 				SearchContext shadowRoot1 = shadowHost1.getShadowRoot();
 				WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
 				shadowContent1.click();
@@ -1175,6 +1175,33 @@ public class BaseClass {
 			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
 			//Reporter.log("Element Not Found" + element + "| Error - " + e);
 		}
+	}
+
+	public static void searchSupport(String arg1) throws ClassNotFoundException, SQLException, IOException, InterruptedException {
+		String cssSelectorForHost1 = "#ccoveo-ipx-c0a413e5-f2b4-48d9-a9d8-863779c5d5cf";
+
+		String cssSelectorForHost2 = ".search-box.hydrated";
+
+		Thread.sleep(1000);
+
+		SearchContext shadow0 = driver.findElement(By.cssSelector("#coveo-ipx-c0a413e5-f2b4-48d9-a9d8-863779c5d5cf")).getShadowRoot();
+
+		Thread.sleep(1000);
+
+		SearchContext shadow1 = shadow0.findElement(By.cssSelector(".search-box.hydrated")).getShadowRoot();
+
+		Thread.sleep(1000);
+
+		shadow1.findElement(By.cssSelector("input[placeholder='Search']")).click();
+
+			WebElement shadowContent = shadow1.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
+			shadowContent.click();
+			shadowContent.sendKeys(arg1);
+			shadowContent.sendKeys(Keys.ENTER);
+			Thread.sleep(5000);
+
+			pageLoadTimeout();
+
 	}
 	    
 		private static void closeCurrentWindow() {

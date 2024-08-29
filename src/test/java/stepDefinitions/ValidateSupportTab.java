@@ -22,19 +22,14 @@ public class ValidateSupportTab extends BaseClass {
     public void Verify_Support_tab_is_opened() throws Throwable{
         isElementDisplayed(supportTabPage.verifySupportTab,true);
     }
-    /*@Then("^Click on Search tab$")
-    public void Click_on_Search_tab() throws Throwable{
-        supportSearchField();
 
-
-        //click(supportTabPage.Search);
-    }*/
 
     @Then("^Search for \"([^\"]*)\"$")
     public void Search_for(String arg1) throws Throwable{
         //sendKeys(supportTabPage.Search, arg1);
         explicitWaitVisible(supportTabPage.verifySupportTab);
-        supportSearchField(arg1);
+        searchSupport(arg1);
+        Thread.sleep(5000);
     }
 
     @Then("^Verify correct tabs are opened$")
