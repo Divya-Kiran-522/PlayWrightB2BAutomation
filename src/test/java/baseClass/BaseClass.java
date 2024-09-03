@@ -1,57 +1,26 @@
 package baseClass;
 
+import com.google.common.io.Files;
+import org.junit.Assert;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Properties;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
-import org.openqa.selenium.htmlunit.HtmlUnitDriver;
-import org.openqa.selenium.TakesScreenshot;
-import org.openqa.selenium.WebDriver;
-import org.apache.commons.io.FileUtils;
-import org.apache.xpath.functions.Function;
-import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.SearchContext;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.ie.InternetExplorerDriver;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.remote.CapabilityType;
-import org.openqa.selenium.remote.DesiredCapabilities;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import org.openqa.selenium.support.ui.ExpectedCondition;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.FluentWait;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.Wait;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import com.cucumber.listener.Reporter;
-import com.google.common.io.Files;
-//import com.google.common.base.Function;
-
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
-import junit.textui.TestRunner;
 
 public class BaseClass {
 
@@ -1166,8 +1135,42 @@ public class BaseClass {
 			}
 	    	
 	    }
-	    
-		private static void closeCurrentWindow() {
+	public static boolean isElementBelow(String firstElementXPath, String secondElementXPath) {
+		// Locate the elements
+		WebElement firstElement = driver.findElement(By.xpath(firstElementXPath));
+		WebElement secondElement = driver.findElement(By.xpath(secondElementXPath));
+
+		// Get the locations of the elements
+		Point firstElementLocation = firstElement.getLocation();
+		Point secondElementLocation = secondElement.getLocation();
+
+		// Compare the y-coordinates
+		return firstElementLocation.getY() > secondElementLocation.getY();
+	}
+
+
+	public static boolean isSorted(List<String> listOfStrings) {
+		if (listOfStrings == null || listOfStrings.size() <= 1) {
+			return true;
+		}
+
+		Iterator<String> iter = listOfStrings.iterator();
+		String current, previous = iter.next();
+
+		while (iter.hasNext()) {
+			current = iter.next();
+			if (previous.compareTo(current) > 0) {
+				return false;
+			}
+			previous = current;
+		}
+
+		return true;
+	}
+
+
+
+	private static void closeCurrentWindow() {
 			driver.close();
 		}
 

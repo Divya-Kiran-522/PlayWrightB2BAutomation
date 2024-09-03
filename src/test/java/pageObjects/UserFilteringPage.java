@@ -1,0 +1,95 @@
+package pageObjects;
+
+import baseClass.BaseClass;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.How;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class UserFilteringPage extends BaseClass {
+    WebDriver driver;
+    WebDriverWait wait;
+
+    @FindBy(how = How.XPATH, using = "//a[contains(text(),'Manage Users')]")
+    public static WebElement Manageuser;
+
+    @FindBy(how = How.XPATH, using="/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[1]/span")
+    public  static WebElement verifyTitleMU;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[2]")
+    public static WebElement verifyNoOfrecords;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[1]/div[3]/span")
+    public static WebElement verifyNoOfrecordsDisplayingPerPage;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[2]/div/span[1]")
+    public  static  WebElement verifyActiveTab;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[2]/div/span[2]")
+    public static WebElement verifyInactiveTab;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]")
+    public static WebElement totalRecords;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[1]")
+    public static WebElement elementLocation;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[2]")
+    public static WebElement verifyNumberOfrecords;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[2]/div[2]/div/div[1]/div[4]/div[1]/div[1]/p[2]")
+    public static WebElement loggedInUserAccNo;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[2]/img")
+    public  static WebElement firstThreeDot;
+
+    @FindBy(how = How.XPATH, using = "//span[contains(text(),'Edit')]")
+    public static WebElement editButton;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[5]/div[2]/div")
+    public static WebElement registeredAccountDetails;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[1]/span")
+    public  static WebElement firstColumnName;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[2]/span")
+    public  static WebElement secondColumnName;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[3]/span")
+    public  static  WebElement thirdColumnName;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[4]/span")
+    public  static  WebElement fourthColumnName;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/span[2]")
+    public  static  WebElement userName;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/span[3]")
+    public static WebElement userEmail;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[2]/span[2]")
+    public static WebElement userRole;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[3]/span[2]")
+    public static WebElement userAccess;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[4]/span[2]")
+    public static WebElement userDHR;
+
+    @FindBy(how = How.XPATH, using = "//*[contains(@id,'onetrust-button-group-parent')]")
+    public  static WebElement showMore;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[2]/input")
+    public  static  WebElement checkbox;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div/span")
+    public static  WebElement expectedText;
+
+
+
+
+
+
+
+}
