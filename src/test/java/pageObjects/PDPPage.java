@@ -207,10 +207,17 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "")
 	public WebElement RailLengthSelectDD;
-	
+
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Templates')]//parent::div[@class='p3-single-sku-pdp__overview-product-configurable-templates']")
 	public WebElement TemplatesHeading;
-	
+
+
+	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]")
+	public WebElement TemplateDropdown;
+
+	//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]
+
+
 	@FindBy(how = How.XPATH, using = "(//div[@data-group-dropdown='template']//div)[2]")
 	public WebElement TemplatesDD;
 	
@@ -226,17 +233,20 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Voltage, phase & frequency')]")
 	public WebElement TVoltagePhaseLabel;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'575VAC, 3PH, 60Hz')]")
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='575VAC, 3PH, 60Hz']")
 	public WebElement TVoltagePhaseLabel3;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Horse Power')]")
 	public WebElement THorsePowerLabel;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'1/2 H.P.')]")
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='1/2 H.P.']")
 	public WebElement THorsePowerLabel3;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Special Modification')]")
 	public WebElement SpecialModificationLabel;
+
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='Damp Environment']")
+	public WebElement DampEnvironment;
 
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Left')]")
 	public WebElement HostHanding;
@@ -344,10 +354,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]")
 	public WebElement CDOShaftSizeDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']")
+	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_N4']")
 	public WebElement CDOSafetyDeiceDD;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']//ul//li)[1]")
+	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-RPEN4 1-SIDE N4 MON PH EYE')])[1]")
 	public WebElement CDOSafetyDeiceDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")

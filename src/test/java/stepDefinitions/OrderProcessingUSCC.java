@@ -19,6 +19,15 @@ public class OrderProcessingUSCC extends BaseClass {
 	
 	@Given("^User will select options from install step in CDO PDP page$")
 	public void user_will_select_options_from_install_step_in_CDO_PDP_page() throws Throwable {
+
+		jsClick(pdpPage.TVoltagePhaseLabel3);
+		Thread.sleep(2000);
+		jsClick(pdpPage.THorsePowerLabel3);
+		Thread.sleep(2000);
+		jsClick(pdpPage.DampEnvironment);
+		Thread.sleep(2000);
+		jsClick(pdpPage.HostHanding);
+		Thread.sleep(2000);
 		jsClick(pdpPage.CDORollingButton);
 	    Thread.sleep(2000);
 	    ScrollToElement(pdpPage.CDODoorHeightDD);
@@ -30,7 +39,7 @@ public class OrderProcessingUSCC extends BaseClass {
 	    Thread.sleep(1000);
 	    click(pdpPage.CDOShaftSizeDD);
 	    jsClick(pdpPage.CDOShaftSizeDDVal1);
-	    Thread.sleep(1000);
+	    Thread.sleep(3000);
 	    click(pdpPage.CDOSafetyDeiceDD);
 	    jsClick(pdpPage.CDOSafetyDeiceDDVal1);
 	    Thread.sleep(1000);

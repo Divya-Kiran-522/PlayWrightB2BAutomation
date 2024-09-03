@@ -55,7 +55,7 @@ public class EstimatedShiptoDate extends BaseClass {
         pageLoadTimeout();
         actions.moveToElement(loginpage.loginform).click();
         driver.switchTo().frame("loginForm");
-        sendKeys(loginpage.userName, "uat-doorsquad@uat-yahoo.com");
+        sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
         sendKeys(loginpage.password, "12341234");
 
         jsClick(loginpage.signinButton);
@@ -173,6 +173,7 @@ public class EstimatedShiptoDate extends BaseClass {
 
     @Given("^User Validates Estimated ship to on cart page$")
     public void user_Validates_Estimated_ship_to_on_cart_page() throws Throwable {
+      Thread.sleep(2000);
       isElementDisplayed(cartPage.EstShiptodate,true);
 
     }

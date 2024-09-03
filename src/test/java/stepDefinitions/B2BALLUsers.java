@@ -266,14 +266,14 @@ public class B2BALLUsers extends BaseClass {
 
 	@Then("^User will click on Mini cart flyer$")
 	public void i_will_click_on_Mini_cart_flyer() throws Throwable {
-	    Thread.sleep(2000);
+	    Thread.sleep(5000);
 		jsClick(miniCartFlyerPage.MiniCartFlyerIcon);
 	}
 
 	@Then("^User will proceed to cart page from mini cart flyer$")
 	public void i_will_proceed_to_cart_page_from_mini_cart_flyer() throws Throwable {
 		jsClick(miniCartFlyerPage.MiniCartFlyerCheckout);
-		Thread.sleep(2000);
+		Thread.sleep(5000);
 
 
 	}
