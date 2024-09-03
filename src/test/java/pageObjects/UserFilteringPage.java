@@ -86,6 +86,44 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div/span")
     public static  WebElement expectedText;
 
+    @FindBy(how = How.XPATH, using = "//*[contains(@id,'userSearchTerm')]")
+    public  static WebElement searchField;
+
+    @FindBy(how = How.XPATH, using = "//*[contains(@id,'submitUserSearchButton')]")
+    public  static WebElement applyButton;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]")
+    public static WebElement userRoleFilter;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]")
+    public static WebElement accessRightsFilter;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]")
+    public static WebElement featuresEnabledFilter;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[2]/lablel")
+    public static WebElement companyAdministratorFilterValue;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[3]/lablel")
+    public static WebElement companyEmployeeFilterValue;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[2]/lablel")
+    public static WebElement fullAccessFiltervalue;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[2]/lablel")
+    public static WebElement NoOrderingWithLimitedPricingFilterValue;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[4]/lablel" )
+    public static WebElement NoOrderingOrPricingFilterValue;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[5]/lablel")
+    public static WebElement NoOrderingWithPricingFilterValue;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[3]/div[2]/lablel")
+    public static WebElement homeownersharedDiagnosticsDHRNotificationFilterValue;
+
+
+
 
 
 
