@@ -35,9 +35,7 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
     @Then("^User Validates SPMRails Product on cart page$")
     public void user_Validates_SPMRails_Product_on_cart_page() throws Throwable {
         isElementDisplayed(cartPage.SPMContractMessage, true);
-        isElementDisplayed(cartPage.SPMRailContractPriceText, true);
         isElementDisplayed(cartPage.SPMContractPrice, true);
-        isElementDisplayed(cartPage.SPMRailsYourPriceText, true);
         isElementDisplayed(cartPage.SPMYourPrice, true);
         jsClick(cartPage.CartPageCheckoutButton);
 

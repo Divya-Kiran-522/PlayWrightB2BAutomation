@@ -202,13 +202,13 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-count-container__discount-banner']")
 	public WebElement SPMContractMessage;
 
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[1]/div[3]/div[1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-product-card-preview__description--desktop-tablet-view']//div[@class='p3-product-card-preview__description--special-contract-flex-row']")
 	public WebElement SPMContractPriceText;
 
 	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[2]/div/div[2]/div[3]/div[1]")
 	public WebElement SPMRailContractPriceText;
 
-	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[2]/div/div[2]/div[3]/div[2]/div[3]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-product-card-preview__description--desktop-tablet-view']//div[@class='p3-product-card-preview__description--price']")
 	public WebElement SPMContractPrice;
 
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[1]/div[2]")

@@ -14,15 +14,15 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
 
     @Then("^User selects Special Contract on GDO product$")
     public void user_selects_Special_Contract_on_GDO_product() throws Throwable {
-        Thread.sleep(3000);
+        /*Thread.sleep(3000);
         isElementDisplayed(pdpPage.SPMProductQTYBox,true);
         clear(pdpPage.SPMProductQTYBox);
         Thread.sleep(5000);
-        sendKeys(pdpPage.SPMProductQTYBox,"1");
+        sendKeys(pdpPage.SPMProductQTYBox,"1");*/
         isElementDisplayed(pdpPage.SPMOrderedQTY, true);
         clear(pdpPage.SPMOrderedQTY);
         Thread.sleep(5000);
-        sendKeys(pdpPage.SPMOrderedQTY,"1");
+        sendKeys(pdpPage.SPMOrderedQTY,"2");
         Thread.sleep(5000);
     }
 
@@ -75,10 +75,10 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
         clear(pdpPage.ProductQTYBox);
         Thread.sleep(2000);
         sendKeys(pdpPage.ProductQTYBox,"1");
-        isElementDisplayed(pdpPage.DiscountOrderedQTY2, true);
-        clear(pdpPage.DiscountOrderedQTY2);
+        isElementDisplayed(pdpPage.SPMOrderedQTY, true);
+        clear(pdpPage.SPMOrderedQTY);
         Thread.sleep(2000);
-        sendKeys(pdpPage.DiscountOrderedQTY2,"1");
+        sendKeys(pdpPage.SPMOrderedQTY,"1");
         Thread.sleep(4000);
         ScrollToElement(pdpPage.SPMAddToCartCTA);
         jsClick(pdpPage.SPMAddToCartCTA);

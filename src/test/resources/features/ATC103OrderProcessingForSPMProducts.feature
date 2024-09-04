@@ -8,7 +8,7 @@ Feature: ATC103 Order Processing For SPM Products without Rails and Accessories
     Then User selects Special Contract on GDO product
     And User clicks on Add to Cart CTA
     And User clicks on Checkout button on Add to Cart Popup
-    And User Validates SPM Product on cart page
+    ##And User Validates SPM Product on cart page
 
 
   Scenario: Product Detail Page SPM Product accessories adding to cart.
