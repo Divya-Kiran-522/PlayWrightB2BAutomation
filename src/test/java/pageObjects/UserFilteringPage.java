@@ -14,8 +14,8 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "//a[contains(text(),'Manage Users')]")
     public static WebElement Manageuser;
 
-    @FindBy(how = How.XPATH, using="/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[1]/span")
-    public  static WebElement verifyTitleMU;
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[1]/span")
+    public static WebElement verifyTitleMU;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[2]")
     public static WebElement verifyNoOfrecords;
@@ -24,7 +24,7 @@ public class UserFilteringPage extends BaseClass {
     public static WebElement verifyNoOfrecordsDisplayingPerPage;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[2]/div/span[1]")
-    public  static  WebElement verifyActiveTab;
+    public static WebElement verifyActiveTab;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[2]/div/span[2]")
     public static WebElement verifyInactiveTab;
@@ -42,7 +42,7 @@ public class UserFilteringPage extends BaseClass {
     public static WebElement loggedInUserAccNo;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[2]/img")
-    public  static WebElement firstThreeDot;
+    public static WebElement firstThreeDot;
 
     @FindBy(how = How.XPATH, using = "//span[contains(text(),'Edit')]")
     public static WebElement editButton;
@@ -51,19 +51,19 @@ public class UserFilteringPage extends BaseClass {
     public static WebElement registeredAccountDetails;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[1]/span")
-    public  static WebElement firstColumnName;
+    public static WebElement firstColumnName;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[2]/span")
-    public  static WebElement secondColumnName;
+    public static WebElement secondColumnName;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[3]/span")
-    public  static  WebElement thirdColumnName;
+    public static WebElement thirdColumnName;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[4]/span")
-    public  static  WebElement fourthColumnName;
+    public static WebElement fourthColumnName;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/span[2]")
-    public  static  WebElement userName;
+    public static WebElement userName;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/span[3]")
     public static WebElement userEmail;
@@ -78,19 +78,19 @@ public class UserFilteringPage extends BaseClass {
     public static WebElement userDHR;
 
     @FindBy(how = How.XPATH, using = "//*[contains(@id,'onetrust-button-group-parent')]")
-    public  static WebElement showMore;
+    public static WebElement showMore;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[2]/input")
-    public  static  WebElement checkbox;
+    public static WebElement checkbox;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div/span")
-    public static  WebElement expectedText;
+    public static WebElement expectedText;
 
     @FindBy(how = How.XPATH, using = "//*[contains(@id,'userSearchTerm')]")
-    public  static WebElement searchField;
+    public static WebElement searchField;
 
     @FindBy(how = How.XPATH, using = "//*[contains(@id,'submitUserSearchButton')]")
-    public  static WebElement applyButton;
+    public static WebElement applyButton;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]")
     public static WebElement userRoleFilter;
@@ -113,7 +113,7 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[2]/lablel")
     public static WebElement NoOrderingWithLimitedPricingFilterValue;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[4]/lablel" )
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[4]/lablel")
     public static WebElement NoOrderingOrPricingFilterValue;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[5]/lablel")
@@ -122,12 +122,67 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[3]/div[2]/lablel")
     public static WebElement homeownersharedDiagnosticsDHRNotificationFilterValue;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[2]/input")
+    public static WebElement companyAdministratorCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[3]/input")
+    public static WebElement companyEmployeeCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[2]/input")
+    public static WebElement fullAccessCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[3]/input")
+    public static WebElement noOrderingWithLimitedPricingCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[3]/input")
+    public static WebElement noOrderingOrPricingCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[5]/input")
+    public static WebElement noOrderingWithPricingCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[3]/div[2]/lablel")
+    public static WebElement homeownersharedDiagnosticsDHRNotificationCheckbox;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[2]/div")
+    public static WebElement firstToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[2]/div/div")
+    public static WebElement firstToolTipMsg;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[3]/div/img")
+    public static WebElement secondToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[1]/div[3]/div/div")
+    public static WebElement secondToolTipMsg;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[2]/div/img")
+    public static WebElement thirdToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[2]/div/div")
+    public static WebElement thirdToolTipMsg;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[3]/div/img")
+    public static WebElement fourthToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[3]/div/div")
+    public static WebElement fourthToolTipMsg;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[4]/div/img")
+    public static WebElement fifthToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[4]/div/div")
+    public static WebElement fifthToolTipMsg;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[5]/div/img")
+    public static WebElement sixthToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[2]/div[5]/div/div")
+    public static WebElement sixthToolTipMsg;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[3]/div[2]/div/img")
+    public static WebElement seventhToolTip;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[3]/div[2]/div/div")
+    public static WebElement seventhToolTipMsg;
 
 }

@@ -7,12 +7,12 @@ Feature: ATC039 Manage user Form Validation
     And User verify log in is successful
     Then User navigate to profile page
     And Click on Manage user tab
-    #And Search user and verify no result applied without hitting Apply button
-    #And Search user with Fname "<Fname>"
-    #And Search user with Lname "<Lname>"
-    #And Search user with Email "<Email>"
-    #And Search user with account number
-    #And Verify error message diplayed when entered account number does not belong to the logged in user "<AccountNumber>"
+    And Search user and verify no result applied without hitting Apply button
+    And Search user with Fname "<Fname>"
+    And Search user with Lname "<Lname>"
+    And Search user with Email "<Email>"
+    And Search user with account number
+    And Verify error message diplayed when entered account number does not belong to the logged in user "<AccountNumber>"
     And Verify Filters and Filters value
 
     Examples:
