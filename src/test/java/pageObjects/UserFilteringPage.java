@@ -185,4 +185,51 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[1]/div[3]/div[2]/div/div")
     public static WebElement seventhToolTipMsg;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[6]/div[2]/div")
+    public static WebElement roleAssigned;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[7]/div[2]/div/div")
+    public static WebElement accessRights;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[10]/div/label/span[1]")
+    public static WebElement dhrCheckbox;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[6]/div[2]/div/ul/li[1]/label")
+    public static WebElement anotherRoleAssigned;
+
+    @FindBy(how = How.ID, using = "manageUserFormSave")
+    public static WebElement saveButton;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[7]/div[2]/div/ul/li[4]/label")
+    public static WebElement selectAccessRights;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[2]/button[1]")
+    public static WebElement cancelButton;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[1]/div/label/input")
+    public static WebElement userEmailField;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[3]/div[3]/button")
+    public static WebElement deactivateCTA;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[2]")
+    public static WebElement deactivatePopUp;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[2]/div/button")
+    public static WebElement deactivateBtn;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div")
+    public static WebElement deactivatePopUpThruBtn;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div[3]/button[2]")
+    public static WebElement deactivateConfirmBtn;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div/div[2]/div/button")
+    public static WebElement activateBtn;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div[3]/button[2]")
+    public static WebElement activateConfirmBtn;
+
+
+
 }
