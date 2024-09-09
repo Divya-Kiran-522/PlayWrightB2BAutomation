@@ -188,28 +188,25 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[6]/div[2]/div")
     public static WebElement roleAssigned;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[7]/div[2]/div/div")
+    @FindBy(how = How.XPATH, using = "//p[contains(text(),'Access Rights*')]")
     public static WebElement accessRights;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[10]/div/label/span[1]")
+    @FindBy(how = How.XPATH, using = "//span[contains(text(),'Allow to receive notifications for Homeowner-shared Diagnostics')]")
     public static WebElement dhrCheckbox;
-
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[6]/div[2]/div/ul/li[1]/label")
-    public static WebElement anotherRoleAssigned;
 
     @FindBy(how = How.ID, using = "manageUserFormSave")
     public static WebElement saveButton;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[7]/div[2]/div/ul/li[4]/label")
+    @FindBy(how = How.XPATH, using = "/html/body/div[6]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[7]/div[2]/div/ul/li[1]")
     public static WebElement selectAccessRights;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[2]/button[1]")
+    @FindBy(how = How.ID, using = "manageUserFormCancel")
     public static WebElement cancelButton;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[1]/div/label/input")
+    @FindBy(how = How.XPATH, using = "//*[@id='edit-user-form__email'][1]")
     public static WebElement userEmailField;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[3]/div[3]/button")
+    @FindBy(how = How.XPATH, using = "//*[@data-dialog-id='dialog-body__deactivate-user']")
     public static WebElement deactivateCTA;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[2]")
@@ -218,7 +215,7 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[2]/div/button")
     public static WebElement deactivateBtn;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div")
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]")
     public static WebElement deactivatePopUpThruBtn;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div[3]/button[2]")
@@ -228,7 +225,7 @@ public class UserFilteringPage extends BaseClass {
     public static WebElement activateBtn;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div[3]/button[2]")
-    public static WebElement activateConfirmBtn;
+     public static WebElement activateConfirmBtn;
 
 
 
