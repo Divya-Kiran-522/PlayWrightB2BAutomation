@@ -227,6 +227,13 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div[3]/button[2]")
      public static WebElement activateConfirmBtn;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[3]/div[2]/button")
+    public static WebElement activateCTA;
 
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[3]")
+    public static WebElement activatePopUp;
+
+    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]")
+    public static WebElement activatePopUpThruBtn;
 
 }
