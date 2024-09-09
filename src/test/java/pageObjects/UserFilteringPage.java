@@ -47,7 +47,7 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "//span[contains(text(),'Edit')]")
     public static WebElement editButton;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[1]/form/div[1]/div[5]/div[2]/div")
+    @FindBy(how = How.XPATH, using = "//*[@data-id-key='manageUserForm_account']")
     public static WebElement registeredAccountDetails;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[1]/span")
