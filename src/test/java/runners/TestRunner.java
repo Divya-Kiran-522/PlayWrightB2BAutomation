@@ -1,5 +1,4 @@
 package runners;
-
 import baseClass.BaseClass;
 import baseClass.FileReaderManager;
 import com.cucumber.listener.Reporter;
@@ -20,6 +19,7 @@ import java.io.IOException;
         tags = {"@ManageUsersFilter"},
         monochrome = true
 )
+
 public class TestRunner {
 
     public static String globaldate = "";

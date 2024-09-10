@@ -11,7 +11,7 @@ public class ATC039ManageUsersSearch_ManageUserFormValidation extends BaseClass 
     UserFilteringPage UserFilteringPage = PageFactory.initElements(driver, UserFilteringPage.class);
 
     @Then("^Search user and verify no result applied without hitting Apply button \"([^\"]*)\"$")
-    public void Search_user_with_the_name(String arg1) throws Throwable {
+    public void Search_user_and_verify_no_result_applied_without_hitting_Apply_button(String arg1) throws Throwable {
         click(UserFilteringPage.searchField);
         sendKeys(UserFilteringPage.searchField, arg1);
         String value = getText(UserFilteringPage.totalRecords);

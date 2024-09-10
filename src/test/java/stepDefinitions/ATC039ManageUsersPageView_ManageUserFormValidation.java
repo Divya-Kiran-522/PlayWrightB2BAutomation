@@ -131,6 +131,7 @@ public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClas
 
         @Then("^Verify displayed message when no user available \"([^\"]*)\"$")
         public void Verify_displayed_message_when_no_user_available(String actualtext) throws  Throwable{
+        driver.navigate().refresh();
         click(UserFilteringPage.verifyInactiveTab);
         click(UserFilteringPage.checkbox);
         verifywebelementcontents(pageObjects.UserFilteringPage.expectedText,actualtext,true);
