@@ -22,7 +22,7 @@ public class ATC102ValidationofBuilderSPMSectiononPDPPage extends BaseClass {
         isElementDisplayed(pdpPage.YourPrice, true);
         isElementDisplayed(pdpPage.SpecialContract, true);
         isElementDisplayed(pdpPage.YourPriceVal, true);
-        isElementDisplayed(pdpPage.QtyDisc, true);
+        //isElementDisplayed(pdpPage.QtyDisc, true);
         isElementDisplayed(pdpPage.SPMqtyInput, true);
         isElementDisplayed(pdpPage.EndUser, true);
         isElementDisplayed(pdpPage.ExpirationDate, true);

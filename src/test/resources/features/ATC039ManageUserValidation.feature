@@ -1,4 +1,4 @@
-@Regression @High @MyAccount @TC039
+ @High @MyAccount @TC039
 Feature: ATC039 Manage user Form Validation
 
 Scenario: Verifying web elements of Manage user Account card

@@ -43,10 +43,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-carousel__slider']//div)[1]")
 	public WebElement ProductHeroImage;
 	
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop js-qty']")
+	@FindBy(how = How.XPATH, using = "//input[contains(@class,'p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop')]")
 	public WebElement ProductQTYBox;
 
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty']")
+	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
 	public WebElement SPMProductQTYBox;
 
 	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
@@ -404,7 +404,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[1]/div[2]/div[2]")
 	public WebElement YourPriceVal;
 
-	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[3]/div[1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--flex-column p3-referenced-section__discount-price scale-qty-box-0 active']")
 	public WebElement QtyDisc;
 
 	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[3]/div[2]")
@@ -414,10 +414,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--total-price']")
 	public WebElement TotalPrice;
 
-	@FindBy(how = How.XPATH, using = "//input[@id='qtyInput']")
+	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
 	public WebElement qtyInput;
 
-	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[1]/div[2]/div[1]/input")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
 	public WebElement SPMqtyInput;
 
 	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='end-user']")
@@ -462,7 +462,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
 	public WebElement SPMAddToCartCTA;
 
-	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary add-to-cart__checkout checkout_button']")
+	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
 	public WebElement SPMCheckoutPopupCTA;
 
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")
@@ -492,7 +492,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
 	public WebElement RailsQTY;
 
-	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[2]/div[2]/div[1]/div[5]/input[1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__rails-container p3-pdp-spm__rails']//div[1]//div[4]//input[1]")
 	public WebElement SPMRailsQTY;
 
 

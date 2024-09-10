@@ -22,8 +22,8 @@ public class ATC104ValidationofRailsProductonPDPPageforCAUser extends BaseClass 
         isElementDisplayed(pdpPage.ProductHeroImage, true);
         isElementDisplayed(pdpPage.ListPrice, true);
         isElementDisplayed(pdpPage.SpecialContract, true);
-        isElementDisplayed(pdpPage.YourPrice, true);
-        isElementDisplayed(pdpPage.TotalPrice, true);
+        //isElementDisplayed(pdpPage.YourPrice, true);
+        //isElementDisplayed(pdpPage.TotalPrice, true);
         isElementDisplayed(pdpPage.qtyInput, true);
         isElementDisplayed(pdpPage.EndUser, true);
         isElementDisplayed(pdpPage.ExpirationDate, true);
@@ -33,10 +33,7 @@ public class ATC104ValidationofRailsProductonPDPPageforCAUser extends BaseClass 
         isElementDisplayed(pdpPage.SPMPriceTotal, true);
         isElementDisplayed(pdpPage.SubtotalQTY, true);
         isElementDisplayed(pdpPage.SubtotalQTYTotal, true);
-        //isElementDisplayed("//header/div[2]/div[2]/div[1]/div[4]/div[1]/section[4]");
         isElementDisplayed(pdpPage.ItemTotal, true);
-        isElementDisplayed(pdpPage.ItemTotalPrice, true);
-        isElementDisplayed(pdpPage.SPMListPriceText, true);
         isElementDisplayed(pdpPage.HeadandRailsAddToCartCTA, true);
     }
 

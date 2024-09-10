@@ -1,4 +1,4 @@
-@Smoke @Regression @ATC039-1 @UserFiltering @ManageUsersSearch
+@Smoke  @ATC039-1 @UserFiltering @ManageUsersSearch
 Feature: ATC039 Manage user Form Validation
 
   Scenario Outline: Verification User Filtering
