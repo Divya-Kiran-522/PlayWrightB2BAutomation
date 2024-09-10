@@ -1,5 +1,5 @@
- @High @MyAccount @TC039
-Feature: ATC039 Manage user Form Validation
+ @High @MyAccount @ATC120 @Regression @ManageUsersFilter
+Feature: ATC120 Manage user Form Validation
 
 Scenario: Verifying web elements of Manage user Account card
 

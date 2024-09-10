@@ -1,5 +1,6 @@
-@Smoke  @ATC039-1 @UserFiltering @ManageUsersFilter
-Feature: ATC039 Manage user Form Validation
+@Smoke  @ATC039-1 @UserFiltering @ManageUsersFilter  @Regression
+
+Feature: ATC119  Validation of User filters on  Manage users Page
 
   Scenario: Verification User Filtering
 

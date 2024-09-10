@@ -1,7 +1,7 @@
-@Smoke  @ATC039 @UserFiltering
-Feature: ATC039 Manage user Form Validation
+@Smoke  @ATC039 @UserFiltering @Regression @ManageUsersFilter
+Feature: ATC039 Validating Manage user Page
 
-  Scenario: Verification User Filtering
+  Scenario: Validating Manage user Page
 
     Given User will log in as US registered Payment Term user
     And User verify log in is successful
