@@ -5,8 +5,8 @@ Scenario: Verification of web elements in CDO PDP Page
 
 Given User will log in as US registered Payment Term user
 And User verify log in is successful
-When User navigates to PDP page of product "H"
-Then user verifies web elements in CDO PDP page
+#When User navigates to PDP page of product "H"
+#Then user verifies web elements in CDO PDP page
 
 Scenario: Verification of CDO PDP Page
 

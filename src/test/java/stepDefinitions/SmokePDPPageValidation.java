@@ -28,7 +28,7 @@ public class SmokePDPPageValidation extends BaseClass {
 		isElementDisplayed(pDPage.ProductSummary, true);
 		CompareExactText(pDPage.ProductAddToCartCTA, "Add to cart");
 		isElementDisplayed(pDPage.ProductGalleryDownloadIcon, true);
-		String price = getText(pDPage.ProductPrice);
+		String price = getText(pDPage.productPrice);
 		price = price.substring(1);
 		float pricefloat = Float.parseFloat(price);
 		if (pricefloat == 0.00)
@@ -50,7 +50,7 @@ public class SmokePDPPageValidation extends BaseClass {
 		CompareExactText(pDPage.ProductAddToCartCTA, "Add to cart");
 		isElementDisplayed(pDPage.ProductGalleryDownloadIcon, true);
 		isElementDisplayed(pDPage.GDOProductRailLength, true);
-		String price = getText(pDPage.ProductPrice);
+		String price = getText(pDPage.productPrice);
 		price = price.substring(1);
 		float pricefloat = Float.parseFloat(price);
 		if (pricefloat == 0.00)
@@ -72,7 +72,7 @@ public class SmokePDPPageValidation extends BaseClass {
 		CompareExactText(pDPage.ProductAddToCartCTA, "Add to cart");
 		isElementDisplayed(pDPage.ProductGalleryDownloadIcon, true);
 		isElementDisplayed(pDPage.CDOProductStartingatLabel, true);
-		String price = getText(pDPage.ProductPrice);
+		String price = getText(pDPage.productPrice);
 		price = price.substring(1);
 		float pricefloat = Float.parseFloat(price);
 		if (pricefloat == 0.00)

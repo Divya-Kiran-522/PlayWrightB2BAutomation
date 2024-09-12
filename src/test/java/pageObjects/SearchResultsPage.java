@@ -1,7 +1,6 @@
 package pageObjects;
 
-import java.time.Duration;
-
+import baseClass.BaseClass;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,7 +8,7 @@ import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import baseClass.BaseClass;
+import java.time.Duration;
 
 public class SearchResultsPage extends BaseClass{
 	
@@ -37,7 +36,7 @@ public class SearchResultsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]")
 	public WebElement FacetPriceLabel;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id=\"search\"]/div[2]/atomic-result-list//div/div/div[1]/atomic-result")
+	@FindBy(how = How.XPATH, using = "//*[@id='search']/div[2]/atomic-result-list//div/div/div[1]/atomic-result")
 	public WebElement FirstProduct;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[1]")

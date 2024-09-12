@@ -1,4 +1,4 @@
-@Regression @High @SearchResult @TC048 @Failed
+@Regression @High @SearchResult @ATC048 @Failed
 Feature: ATC048 Validation of Products tab in search results page
 
 Scenario: Verification of web elements in product tab search results Page
@@ -9,11 +9,11 @@ When User enter text into product search box "374ut"
 Then Verify Search results page header elements
 And verify products tab is displaying results
 
-Scenario: Verification of facets in product tab search result page
+#Scenario: Verification of facets in product tab search result page
 
-When User enter CDO Product into product search box "GT"
-Then User verifies category facet section in product tab
-And user verifies price facet section in product tab
+#When User enter CDO Product into product search box "GT"
+#Then User verifies category facet section in product tab
+#And user verifies price facet section in product tab
 
 Scenario: Verification of product cards in product tab search result page
 

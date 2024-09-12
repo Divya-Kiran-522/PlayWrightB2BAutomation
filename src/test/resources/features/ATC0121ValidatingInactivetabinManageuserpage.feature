@@ -1,5 +1,5 @@
 @Smoke @Regression @ATC039-4 @UserFiltering @inActiveTab
-Feature: ATC039 Manage user Form Validation
+Feature: ATC0121 Validating Inactive tab in Manage user page
 
   Scenario: Verification User Filtering
 
