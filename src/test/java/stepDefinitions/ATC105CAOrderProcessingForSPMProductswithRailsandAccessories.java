@@ -30,6 +30,7 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
     public void user_clicks_on_Add_to_Cart_CTA_for_Rails_product() throws Throwable {
         Thread.sleep(3000);
         jsClick(pdpPage.HeadandRailsAddToCartCTA);
+        Thread.sleep(3000);
     }
 
     @Then("^User Validates SPMRails Product on cart page$")

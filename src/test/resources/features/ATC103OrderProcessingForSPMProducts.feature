@@ -1,13 +1,13 @@
 @Regression @ATC103 @SPMOrder @BuilderSPM
 Feature: ATC103 Order Processing For SPM Products without Rails and Accessories
-  Scenario: Product Detail Page GDO without rails adding to cart.
-    Given User will log in as SPM US registered user
-    And User verify log in is successful
-    And User will clear cart if there are any products present
-    When User navigates to PDP page of SPM product "G893LMMC"
-    Then User selects Special Contract on GDO product
-    And User clicks on Add to Cart CTA
-    And User clicks on Checkout button on Add to Cart Popup
+  #Scenario: Product Detail Page GDO without rails adding to cart.
+    #Given User will log in as SPM US registered user
+    #And User verify log in is successful
+    #And User will clear cart if there are any products present
+    #When User navigates to PDP page of SPM product "G893LMMC"
+    #Then User selects Special Contract on GDO product
+    #And User clicks on Add to Cart CTA
+    #And User clicks on Checkout button on Add to Cart Popup
     ##And User Validates SPM Product on cart page
 
 

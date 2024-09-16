@@ -35,7 +35,7 @@ public class ATC101ValidationOfSpanishSite extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		driver.navigate().to("https://es-liftmaster-partner-uat.onelink-translations.com/login");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
+	   sendKeys(loginpage.userNameSpanish, "automationuseruscc@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeaderesp);
 	   jsClick(loginpage.signinButton);	 	    

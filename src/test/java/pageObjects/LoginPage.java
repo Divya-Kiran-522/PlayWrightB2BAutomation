@@ -230,10 +230,10 @@ public class LoginPage extends BaseClass{
 				
 	@FindBy(how = How.NAME, using = "cellPhone")
 	public WebElement GuestSecondaryPhnTB;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/form/div[3]/div[1]/input")
+	public WebElement userNameSpanish;
 	/*
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
 	@FindBy(how = How.XPATH, using = "")
 	public WebElement ;
 	

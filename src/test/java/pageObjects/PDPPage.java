@@ -491,7 +491,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
 	public WebElement RailsQTY;
 
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__rails-container p3-pdp-spm__rails']//div[1]//div[4]//input[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div/div[5]/div/div[3]/div/div[2]/div[2]/div[1]/div[5]/input")
 	public WebElement SPMRailsQTY;
 
 
