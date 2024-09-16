@@ -14,6 +14,7 @@ public class ATC038AddNewShiptToAddressValidation extends BaseClass {
 
 	@Given("^user clicks on add ship to address button$")
 	public void user_clicks_on_add_ship_to_address_button() throws Throwable {
+		Thread.sleep(2000);
 		ScrollToElement(profilePage.ShipToHeading);
 	    jsClick(profilePage.AddNewShipToButton);
 	}

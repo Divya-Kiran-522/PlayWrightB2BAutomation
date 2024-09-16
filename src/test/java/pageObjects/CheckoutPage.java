@@ -69,6 +69,8 @@ public class CheckoutPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Checkout')]")
 	public WebElement CheckoutPageHeader;
+
+
 	
 	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Caisse')]")
 	public WebElement frCheckoutPageHeader;

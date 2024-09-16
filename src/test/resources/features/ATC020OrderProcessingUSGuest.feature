@@ -1,4 +1,4 @@
-@Regression @High @PlaceOrder @ATC020
+@Regression @High @PlaceOrder @ATC020 @GuestUser
 Feature: ATC020 Placing an order using US guest user
 
 Scenario: Placing an order using US Guest user  

@@ -20,14 +20,16 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 	Actions action = new Actions(driver);
 	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
 	DashBoardPage dashBoardPage = PageFactory.initElements(driver, DashBoardPage.class);
+	Actions actions = new Actions(driver);
 
 	@Given("^User will log in as Partner Connect Dashboard Term user$")
 	public void user_will_log_in_as_Partner_Connect_Dashboard_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
 		sendKeys(loginpage.password, "12341234");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 
@@ -72,9 +74,10 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 	public void user_will_log_in_as_Free_Freight_Dashboard_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
 		sendKeys(loginpage.password, "12341234");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 
@@ -93,9 +96,10 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 	public void user_will_log_in_as_Volume_Discount_Dashboard_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
 		sendKeys(loginpage.password, "12341234");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 
@@ -114,9 +118,10 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 	public void user_will_log_in_as_Myq_Rewards_Dashboard_Term_user() throws Throwable {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
 		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
 		sendKeys(loginpage.password, "12341234");
-		click(loginpage.PartnerAccountSignInHeader);
 		jsClick(loginpage.signinButton);
 	}
 

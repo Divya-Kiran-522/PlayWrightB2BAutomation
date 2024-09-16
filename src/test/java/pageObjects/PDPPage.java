@@ -1,7 +1,6 @@
 package pageObjects;
 
-import java.time.Duration;
-
+import baseClass.BaseClass;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,7 +8,7 @@ import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import baseClass.BaseClass;
+import java.time.Duration;
 
 public class PDPPage extends BaseClass{
 	
@@ -43,10 +42,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-carousel__slider']//div)[1]")
 	public WebElement ProductHeroImage;
 	
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop js-qty']")
+	@FindBy(how = How.XPATH, using = "//*[@class='qty-discount-section ']")
 	public WebElement ProductQTYBox;
 
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty']")
+	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
 	public WebElement SPMProductQTYBox;
 
 	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
@@ -207,10 +206,17 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "")
 	public WebElement RailLengthSelectDD;
-	
+
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Templates')]//parent::div[@class='p3-single-sku-pdp__overview-product-configurable-templates']")
 	public WebElement TemplatesHeading;
-	
+
+
+	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]")
+	public WebElement TemplateDropdown;
+
+	//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]
+
+
 	@FindBy(how = How.XPATH, using = "(//div[@data-group-dropdown='template']//div)[2]")
 	public WebElement TemplatesDD;
 	
@@ -226,17 +232,20 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Voltage, phase & frequency')]")
 	public WebElement TVoltagePhaseLabel;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'575VAC, 3PH, 60Hz')]")
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='575VAC, 3PH, 60Hz']")
 	public WebElement TVoltagePhaseLabel3;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Horse Power')]")
 	public WebElement THorsePowerLabel;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'1/2 H.P.')]")
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='1/2 H.P.']")
 	public WebElement THorsePowerLabel3;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Special Modification')]")
 	public WebElement SpecialModificationLabel;
+
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='Damp Environment']")
+	public WebElement DampEnvironment;
 
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Left')]")
 	public WebElement HostHanding;
@@ -281,10 +290,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
 	public WebElement HDoorHeightLabel;
 
-	@FindBy(how = How.XPATH, using = "//div[@id='H_DOOR_HEIGHT']")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div")
 	public WebElement HDoorHeightLabelSelect;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
 	public WebElement HDoorHeightLabel1;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Field Installed Modifications')]")
@@ -311,10 +320,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Rail Selection')]")
 	public WebElement GDOProductRailLength;
 	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__pricing-container--price']")
-	public WebElement ProductPrice;
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[2]/div[1]/div[2]/div[2]/div")
+	public static WebElement productPrice;
 	
-	@FindBy(how = How.XPATH, using = "//div[@class='qty-discount-section']")
+	@FindBy(how = How.XPATH, using = "//div[@id='configure_accordion_item-divdatagroupconfigure']")
 	public WebElement ProductPriceDisclaimer;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@id='DOOR_TYPE']//label)[1]")
@@ -326,13 +335,13 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
 	public WebElement CDODoorHeightDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_KEYWAY_SIZE']")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div")
 	public WebElement CDOKeywaySizeDD;
 
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]")
 	public WebElement CDOKeywaySizeDDSelect;
 
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_KEYWAY_SIZE']//ul//li)[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/ul/li[2]/label/span/span")
 	public WebElement CDOKeywaySizeDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_SHAFT_SIZE']")
@@ -344,14 +353,16 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]")
 	public WebElement CDOShaftSizeDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']")
+	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_N4']")
 	public WebElement CDOSafetyDeiceDD;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']//ul//li)[1]")
+	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-RPEN4 1-SIDE N4 MON PH EYE')])[1]")
 	public WebElement CDOSafetyDeiceDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='addToCartLayer']/div[2]/a")
+	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
 	public WebElement CDOPopUPNOButton;
+
+	//a[contains(@class,'add-to-cart__checkout checkout_button')]
 	
 	@FindBy(how = How.ID, using = "saveToTemplateButton")
 	public WebElement TemplateSaveButton;
@@ -380,38 +391,51 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Template Saved')]")
 	public WebElement TemplateToastMsg;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'List Price')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'List Price')]")
 	public WebElement ListPrice;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Special Contract')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Your Price')]")
+	public WebElement YourPrice;
+
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Special Contract')]")
 	public WebElement SpecialContract;
 
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--unit-price list-price']")
-	public WebElement UnitPrice;
+	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[1]/div[2]/div[2]")
+	public WebElement YourPriceVal;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--flex-column p3-referenced-section__discount-price scale-qty-box-0 active']")
+	public WebElement QtyDisc;
+
+	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[3]/div[2]")
+	public WebElement QtyDisc1;
+
 
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--total-price']")
 	public WebElement TotalPrice;
 
-	@FindBy(how = How.XPATH, using = "//input[@id='qtyInput']")
+	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
 	public WebElement qtyInput;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[2]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
+	public WebElement SPMqtyInput;
+
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='end-user']")
 	public WebElement EndUser;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[3]")
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='date']")
 	public WebElement ExpirationDate;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[4]")
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='approved-qty']")
 	public WebElement ApporvedQTY;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[5]")
-	public WebElement RemainingQTY;
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='unit-price']")
+	public WebElement UnitPrice;
 
-	@FindBy(how = How.XPATH, using = "//thead/tr/th[6]")
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='ordered-qty']")
 	public WebElement OrderedQTY;
 
-	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[6]/input[1]")
-	public WebElement OrderedQTY1;
+	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='total-price']")
+	public WebElement SPMPriceTotal;
 
 	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
 	public WebElement SPMOrderedQTY;
@@ -419,13 +443,13 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[2]/td[6]/input[1]")
 	public WebElement DiscountOrderedQTY2;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Subtotal QTY')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Subtotal QTY')]")
 	public WebElement SubtotalQTY;
 
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__subtotal--qty subtotal-qty--operators']")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--subtotal-qty p3-pdp-spm__subtotal--qty subtotal-qty--operators']")
 	public WebElement SubtotalQTYTotal;
 
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Item Total')]")
+	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Total Price')]")
 	public WebElement ItemTotal;
 
 	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__total-and-checkout--total-price item-total']")
@@ -437,7 +461,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
 	public WebElement SPMAddToCartCTA;
 
-	@FindBy(how = How.XPATH, using = "//a[@class='p3-button__primary add-to-cart__checkout checkout_button']")
+	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
 	public WebElement SPMCheckoutPopupCTA;
 
 	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")
@@ -467,7 +491,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
 	public WebElement RailsQTY;
 
-	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[2]/div[2]/div[1]/div[5]/input[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div/div[5]/div/div[3]/div/div[2]/div[2]/div[1]/div[5]/input")
 	public WebElement SPMRailsQTY;
 
 

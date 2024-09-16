@@ -1,4 +1,4 @@
-@Regression @High @PlaceOrder @ATC016
+@Regression @High @PlaceOrder @ATC016 @Failed
 Feature: ATC016 Placing an order using CA registered Payment Terms user
 
 Scenario: Placing an order using CA registered Payment Terms user  

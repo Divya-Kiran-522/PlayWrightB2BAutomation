@@ -72,7 +72,7 @@ public class ATC100ValidationOfFrenchSite extends BaseClass {
 	    ScrollToElement(pdpPage.ProductTitle);
 		isElementDisplayed(pdpPage.ProductTitle, true);
 	    isElementDisplayed(pdpPage.ProductSummary, true);
-	    isElementDisplayed(pdpPage.ProductPrice, true);
+	    isElementDisplayed(pdpPage.productPrice, true);
 	    isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);
 	    isElementDisplayed(pdpPage.ProductQTYBox, true);
 	    isElementDisplayed(pdpPage.ProductAddToCartCTA, true);

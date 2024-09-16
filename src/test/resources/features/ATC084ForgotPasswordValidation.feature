@@ -1,4 +1,4 @@
-@Regression @High @TC084
+@Regression @High @ATC084 @Failed
 Feature: ATC084 Forgot password functionality validation
 
 Scenario: Validation of web elements in forgot password POPUP

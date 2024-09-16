@@ -36,13 +36,12 @@ public class ATC044OrderManagementPagelinkValidations extends BaseClass {
 		isElementDisplayed(orderManagementPage.ReturnHistoryCustCareDesc, true);
 		isElementDisplayed(orderManagementPage.ReturnItemsLink, true);
 		isElementDisplayed(orderManagementPage.ReturnHistoryLink, true);
-		ScrollToElement(orderManagementPage.ReturnItemsLink);
 		isElementDisplayed(orderManagementPage.WarrantyClaimsHeaderText, true);
 		isElementDisplayed(orderManagementPage.WarrantyClaimLink, true);
 		isElementDisplayed(orderManagementPage.SavedCartLink, true);
 		isElementDisplayed(orderManagementPage.SavedCartDesc, true);
 		isElementDisplayed(orderManagementPage.MyTemplatesLink, true);
-		isElementDisplayed(orderManagementPage.MyTemplatesDesc, true);		
+		isElementDisplayed(orderManagementPage.MyTemplatesDesc, true);
 	}
 
 	@Then("^User verifies Order history link and naviagation$")
@@ -66,7 +65,7 @@ public class ATC044OrderManagementPagelinkValidations extends BaseClass {
 
 	@Then("^user verifies Submit claim link and navigation$")
 	public void user_verifies_Submit_claim_link_and_navigation() throws Throwable {
-		jsClick(orderManagementPage.OrderManagementSubmitClaimLink);	
+		jsClick(orderManagementPage.WarrantyClaimLink);
 		Thread.sleep(3000);
 		scrollBottom();
 	    jsClick(warrantyClaimPage.WarrantyClaimCheckMark);

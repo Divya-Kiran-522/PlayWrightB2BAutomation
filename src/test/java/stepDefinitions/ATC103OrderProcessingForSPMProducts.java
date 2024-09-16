@@ -14,43 +14,49 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
 
     @Then("^User selects Special Contract on GDO product$")
     public void user_selects_Special_Contract_on_GDO_product() throws Throwable {
+        /*Thread.sleep(3000);
         isElementDisplayed(pdpPage.SPMProductQTYBox,true);
         clear(pdpPage.SPMProductQTYBox);
-        Thread.sleep(2000);
-        sendKeys(pdpPage.SPMProductQTYBox,"1");
+        Thread.sleep(5000);
+        sendKeys(pdpPage.SPMProductQTYBox,"1");*/
         isElementDisplayed(pdpPage.SPMOrderedQTY, true);
         clear(pdpPage.SPMOrderedQTY);
-        Thread.sleep(2000);
-        sendKeys(pdpPage.SPMOrderedQTY,"1");
-        Thread.sleep(2000);
+        Thread.sleep(5000);
+        sendKeys(pdpPage.SPMOrderedQTY,"2");
+        Thread.sleep(5000);
     }
 
     @Then("^User selects Rails Special Contract on GDO product$")
     public void user_selects_Rails_Special_Contract_on_GDO_product() throws Throwable {
         isElementDisplayed(pdpPage.RailsSPMProductQTYBox,true);
         clear(pdpPage.RailsSPMProductQTYBox);
-        Thread.sleep(2000);
+        Thread.sleep(5000);
         sendKeys(pdpPage.RailsSPMProductQTYBox,"1");
         isElementDisplayed(pdpPage.SPMOrderedQTY, true);
         clear(pdpPage.SPMOrderedQTY);
-        Thread.sleep(2000);
+        Thread.sleep(5000);
         sendKeys(pdpPage.SPMOrderedQTY,"1");
-        Thread.sleep(2000);
+        Thread.sleep(5000);
 
     }
 
     @Then("^User clicks on Add to Cart CTA$")
     public void user_clicks_on_Add_to_Cart_CTA() throws Throwable {
-        Thread.sleep(5000);
+
         ScrollToElement(pdpPage.SPMAddToCartCTA);
-        click(pdpPage.SPMAddToCartCTA);
+        Thread.sleep(5000);
+        jsClick(pdpPage.SPMAddToCartCTA);
+
 
     }
 
     @Then("^User clicks on Checkout button on Add to Cart Popup$")
     public void user_clicks_on_Checkout_button_on_Add_to_Cart_Popup() throws Throwable {
-      Thread.sleep(4000);
-      click(pdpPage.SPMCheckoutPopupCTA);
+        Thread.sleep(4000);
+        ScrollToElement(pdpPage.SPMCheckoutPopupCTA);
+        Thread.sleep(4000);
+        jsClick(pdpPage.SPMCheckoutPopupCTA);
+
 
     }
 
@@ -69,10 +75,10 @@ public class ATC103OrderProcessingForSPMProducts extends BaseClass {
         clear(pdpPage.ProductQTYBox);
         Thread.sleep(2000);
         sendKeys(pdpPage.ProductQTYBox,"1");
-        isElementDisplayed(pdpPage.DiscountOrderedQTY2, true);
-        clear(pdpPage.DiscountOrderedQTY2);
+        isElementDisplayed(pdpPage.SPMOrderedQTY, true);
+        clear(pdpPage.SPMOrderedQTY);
         Thread.sleep(2000);
-        sendKeys(pdpPage.DiscountOrderedQTY2,"1");
+        sendKeys(pdpPage.SPMOrderedQTY,"1");
         Thread.sleep(4000);
         ScrollToElement(pdpPage.SPMAddToCartCTA);
         jsClick(pdpPage.SPMAddToCartCTA);

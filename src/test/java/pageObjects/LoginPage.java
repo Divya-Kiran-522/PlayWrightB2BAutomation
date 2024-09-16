@@ -1,7 +1,6 @@
 package pageObjects;
 
-import java.time.Duration;
-
+import baseClass.BaseClass;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,26 +8,31 @@ import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import baseClass.BaseClass;
+import java.time.Duration;
 
 public class LoginPage extends BaseClass{
 	
 	WebDriver driver;
 	WebDriverWait wait;
+
+
+
+	@FindBy(how = How.XPATH, using = "//div[@id='loginForm1']")
+	public WebElement loginform;
 	
-	@FindBy(how = How.NAME, using = "j_username")
+	@FindBy(how = How.XPATH, using = "//input[@id='signInName']")
 	public WebElement userName;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Do not show again')]")
 	public WebElement acceptBrowser;
 	
-	@FindBy(how = How.NAME, using = "j_password")
+	@FindBy(how = How.XPATH, using = "//input[@id='password']")
 	public WebElement password;
 	
-	@FindBy(how = How.ID, using = "loginFormSave")
+	@FindBy(how = How.XPATH, using = "//button[@id='next']")
 	public WebElement signinButton;
 	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Account Sign In')]")
+	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Partner Account Sign In')]")
 	public WebElement PartnerAccountSignInHeader;
 	
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Connexion au compte partenaire')]")
@@ -52,28 +56,41 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Remember me')]")
 	public WebElement RememberMeCheckBox;
 	
-	@FindBy(how = How.ID, using = "openForgotPasswordDialogBtn")
+	@FindBy(how = How.ID, using = "forgotPassword")
 	public WebElement ForgotPasswordButton;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Forgot password?')]")
+
+	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']")
+	public WebElement ForgotPasswordPopUp;
+
+	@FindBy(how = How.XPATH, using = "//form[@id='forgottenPwdForm']")
+	public WebElement ForgotPasswordPopUp1;
+
+	//div[@id='dialog-body__forgot-password']
+
+	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
 	public WebElement ForgotPwdPopupHeader;
 	
-	@FindBy(how = How.XPATH, using = "//span[@class = 'p3-dialog__label form-required-label']")
+	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
 	public WebElement ForgotPwdPopupReqLabel;
 	
-	@FindBy(how = How.XPATH, using = "//p[@class='p3-dialog__message']")
+	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
 	public WebElement ForgotPwdPopupText;
 	
-	@FindBy(how = How.ID, using = "forgottenPwdEmail")
+	@FindBy(how = How.XPATH, using = "//*[@id='forgottenPwdEmail']")
 	public WebElement EmailAdd;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='forgottenPwdEmail']")
+	public WebElement EmailLabel;
+
+	//label[@for='forgottenPwdEmail']
 	
-	@FindBy(how = How.ID, using = "forgottenPwdFormSave")
+	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
 	public WebElement ForgotPwdSendEmailBtn;
 	
-	@FindBy(how = How.ID, using = "forgottenPwdFormClose")
+	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
 	public WebElement ForgotPwdCancelBtn;
 	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Don’t have an account?')]")
+	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Don’t have an account?')]")
 	public WebElement DontHaveAccountLabel;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Sign up now')]")
@@ -213,10 +230,10 @@ public class LoginPage extends BaseClass{
 				
 	@FindBy(how = How.NAME, using = "cellPhone")
 	public WebElement GuestSecondaryPhnTB;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/form/div[3]/div[1]/input")
+	public WebElement userNameSpanish;
 	/*
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
 	@FindBy(how = How.XPATH, using = "")
 	public WebElement ;
 	

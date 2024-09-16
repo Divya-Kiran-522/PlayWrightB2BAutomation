@@ -1,11 +1,9 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
 import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
+import org.openqa.selenium.support.PageFactory;
 import pageObjects.ProfilePage;
 
 public class ATC040InviteUservalidation extends BaseClass {
@@ -20,6 +18,7 @@ public class ATC040InviteUservalidation extends BaseClass {
 
 	@Then("^Verify Web elements of Invite user account card$")
 	public void verify_Web_elements_of_Invite_user_account_card() throws Throwable {
+		click(profilePage.InviteButton);
 		isElementDisplayed(profilePage.Invitationcard1, true);
 		isElementDisplayed(profilePage.InvitationcardEmail, true);
 		isElementDisplayed(profilePage.InvitationcardRole, true); 
@@ -53,11 +52,11 @@ public class ATC040InviteUservalidation extends BaseClass {
 	    jsClick(profilePage.InviteUserRoleDD);
 	    isElementDisplayed(profilePage.InviteUserRoleDDCompAdmin, true);
 	    isElementDisplayed(profilePage.InviteUserRoleDDCompEmp, true);
-	    isElementDisplayed(profilePage.InviteUserRoleDDDiag, true);
+	    // isElementDisplayed(profilePage.InviteUserRoleDDDiag, true); As diagonistic dealer is no more available
 	}
 
-	@Then("^verifies access rights drop down elememnts in invite user form$")
-	public void verifies_access_rights_drop_down_elememnts_in_invite_user_form() throws Throwable {
+	@Then("^verifies access rights drop down elements in invite user form$")
+	public void verifies_access_rights_drop_down_elements_in_invite_user_form() throws Throwable {
 		isElementDisplayed(profilePage.InviteUserAccessRights, true);
 	    jsClick(profilePage.InviteUserAccessRightsDD);
 	    isElementDisplayed(profilePage.InviteUserAccessRightsFullaccess, true);

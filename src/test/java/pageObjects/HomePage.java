@@ -18,6 +18,11 @@ public class HomePage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'My Account')]")
 	public WebElement MyAccountLink;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='threeA']")
+	public WebElement HeroBanner;
+
+
 	
 	@FindBy(how = How.ID, using = "onetrust-accept-btn-handler")
 	public WebElement acceptCookies;

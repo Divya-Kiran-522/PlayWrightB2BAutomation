@@ -2,6 +2,7 @@ package stepDefinitions;
 
 import java.util.Properties;
 
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -21,6 +22,8 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
 	OrderHistoryPage orderHistoryPage = PageFactory.initElements(driver, OrderHistoryPage.class);
 	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
+
+	Actions actions = new Actions(driver);
 	
 	@Given("^User clicks on Order Status link in Homepage$")
 	public void user_clicks_on_Order_Status_link_in_Homepage() throws Throwable {
@@ -95,14 +98,15 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 
 	@Given("^User will log in as user having ship to accounts$")
 	public void user_will_log_in_as_user_having_ship_to_accounts() throws Throwable {
-		boolean flag = isElementNotDisplayed("//img[contains(@alt,'My Account')]", true);
-		if(!flag){
-			driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
-		}
-	   sendKeys(loginpage.userName, "automationusershipto@mailinator.com");
-	   sendKeys(loginpage.password, "12341234");
-	   click(loginpage.PartnerAccountSignInHeader);
-	   jsClick(loginpage.signinButton);	   
+		Thread.sleep(3000);
+		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
+		sendKeys(loginpage.userName, "automationusershipto@mailinator.com");
+		sendKeys(loginpage.password, "12341234");
+		jsClick(loginpage.signinButton);
+		Thread.sleep(2000);
 	}
 
 	@Then("^User clicks on shipto filter option$")

@@ -1,11 +1,9 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.support.PageFactory;
 import pageObjects.PDPPage;
 
 public class ATC061SingleSKUPDPOverviewSection extends BaseClass {
@@ -34,7 +32,7 @@ public class ATC061SingleSKUPDPOverviewSection extends BaseClass {
 		 ScrollToElement(pdpPage.ProductTitle);
 		isElementDisplayed(pdpPage.ProductTitle, true);
 	    isElementDisplayed(pdpPage.ProductSummary, true);
-	    isElementDisplayed(pdpPage.ProductPrice, true);
+	    isElementDisplayed(pdpPage.productPrice, true);
 	    isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);
 	    isElementDisplayed(pdpPage.ProductQTYBox, true);
 	    isElementDisplayed(pdpPage.ProductAddToCartCTA, true);

@@ -30,16 +30,16 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
     public void user_clicks_on_Add_to_Cart_CTA_for_Rails_product() throws Throwable {
         Thread.sleep(3000);
         jsClick(pdpPage.HeadandRailsAddToCartCTA);
+        Thread.sleep(3000);
     }
 
     @Then("^User Validates SPMRails Product on cart page$")
     public void user_Validates_SPMRails_Product_on_cart_page() throws Throwable {
         isElementDisplayed(cartPage.SPMContractMessage, true);
-        isElementDisplayed(cartPage.SPMRailContractPriceText, true);
-        isElementDisplayed(cartPage.SPMRailsContractPrice, true);
-        isElementDisplayed(cartPage.SPMRailsMyPriceText, true);
-        isElementDisplayed(cartPage.SPMRailsMYPrice, true);
-        isElementDisplayed(cartPage.SPMRailsHeader, true);
+        isElementDisplayed(cartPage.SPMContractPrice, true);
+        isElementDisplayed(cartPage.SPMYourPrice, true);
+        jsClick(cartPage.CartPageCheckoutButton);
+
         /*isElementDisplayed("//body/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");
         By mySelector = By.xpath("//body/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");
         List<WebElement> myElements = driver.findElements(mySelector);

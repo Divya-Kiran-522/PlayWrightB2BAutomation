@@ -1,5 +1,4 @@
 package runners;
-
 import baseClass.BaseClass;
 import baseClass.FileReaderManager;
 import com.cucumber.listener.Reporter;
@@ -17,9 +16,10 @@ import java.io.IOException;
         features = "src/test/resources/features",
         glue = {"stepDefinitions"},
         plugin = {"com.cucumber.listener.ExtentCucumberFormatter:target/cucumber-reports/report.html"},
-        tags = {"@TC098"},
+        tags = {"@ATC093"},
         monochrome = true
 )
+
 public class TestRunner {
 
     public static String globaldate = "";
