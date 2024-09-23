@@ -35,7 +35,7 @@ public class ATC101ValidationOfSpanishSite extends BaseClass {
 		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
 		driver.navigate().to("https://es-liftmaster-partner-uat.onelink-translations.com/login");
 		pageLoadTimeout();
-	   sendKeys(loginpage.userName, "automationuseruscc@mailinator.com");
+	   sendKeys(loginpage.userNameSpanish, "automationuseruscc@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeaderesp);
 	   jsClick(loginpage.signinButton);	 	    
@@ -72,7 +72,7 @@ public class ATC101ValidationOfSpanishSite extends BaseClass {
 	    ScrollToElement(pdpPage.ProductTitle);
 		isElementDisplayed(pdpPage.ProductTitle, true);
 	    isElementDisplayed(pdpPage.ProductSummary, true);
-	    isElementDisplayed(pdpPage.ProductPrice, true);
+	    isElementDisplayed(pdpPage.productPrice, true);
 	    isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);
 	    isElementDisplayed(pdpPage.ProductQTYBox, true);
 	    isElementDisplayed(pdpPage.ProductAddToCartCTA, true);	    

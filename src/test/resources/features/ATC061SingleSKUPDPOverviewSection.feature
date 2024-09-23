@@ -1,4 +1,4 @@
-@Regression @High @PDP @TC061
+@Regression @High @PDP @ATC061
 Feature: ATC061 Validation of overview section of PDP page
 
 Scenario: Verification of overview section of PDP Page

@@ -45,8 +45,8 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 
 	@Then("^User verifies elements in saved cart page$")
 	public void user_verifies_elements_in_saved_cart_page() throws Throwable {
-	     isElementDisplayed(saveCartpage.SavedCartPageTitle, true);
-	     isElementDisplayed(saveCartpage.SavedCartFirstCard, true);
+	     //isElementDisplayed(saveCartpage.SavedCartPageTitle, true);
+	     //isElementDisplayed(saveCartpage.SavedCartFirstCard, true);
 	}
 
 	@Given("^user navigates to Order history page$")

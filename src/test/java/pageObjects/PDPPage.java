@@ -1,7 +1,6 @@
 package pageObjects;
 
-import java.time.Duration;
-
+import baseClass.BaseClass;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -9,7 +8,7 @@ import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import baseClass.BaseClass;
+import java.time.Duration;
 
 public class PDPPage extends BaseClass{
 	
@@ -43,7 +42,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-carousel__slider']//div)[1]")
 	public WebElement ProductHeroImage;
 	
-	@FindBy(how = How.XPATH, using = "//input[contains(@class,'p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop')]")
+	@FindBy(how = How.XPATH, using = "//*[@class='qty-discount-section ']")
 	public WebElement ProductQTYBox;
 
 	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
@@ -291,10 +290,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
 	public WebElement HDoorHeightLabel;
 
-	@FindBy(how = How.XPATH, using = "//div[@id='H_DOOR_HEIGHT']")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div")
 	public WebElement HDoorHeightLabelSelect;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
 	public WebElement HDoorHeightLabel1;
 	
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Field Installed Modifications')]")
@@ -321,10 +320,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Rail Selection')]")
 	public WebElement GDOProductRailLength;
 	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__pricing-container--price']")
-	public WebElement ProductPrice;
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[2]/div[1]/div[2]/div[2]/div")
+	public static WebElement productPrice;
 	
-	@FindBy(how = How.XPATH, using = "//div[@class='qty-discount-section']")
+	@FindBy(how = How.XPATH, using = "//div[@id='configure_accordion_item-divdatagroupconfigure']")
 	public WebElement ProductPriceDisclaimer;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@id='DOOR_TYPE']//label)[1]")
@@ -336,13 +335,13 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
 	public WebElement CDODoorHeightDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_KEYWAY_SIZE']")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div")
 	public WebElement CDOKeywaySizeDD;
 
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]")
 	public WebElement CDOKeywaySizeDDSelect;
 
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_KEYWAY_SIZE']//ul//li)[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/ul/li[2]/label/span/span")
 	public WebElement CDOKeywaySizeDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_SHAFT_SIZE']")
@@ -492,7 +491,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
 	public WebElement RailsQTY;
 
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__rails-container p3-pdp-spm__rails']//div[1]//div[4]//input[1]")
+	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div/div[5]/div/div[3]/div/div[2]/div[2]/div[1]/div[5]/input")
 	public WebElement SPMRailsQTY;
 
 

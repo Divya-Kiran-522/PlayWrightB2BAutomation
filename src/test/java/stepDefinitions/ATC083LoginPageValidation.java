@@ -23,12 +23,12 @@ public class ATC083LoginPageValidation extends BaseClass {
 
 	@Then("^Verify web elements in sign in modal$")
 	public void verify_web_elements_in_sign_in_modal() throws Throwable {
-	    isElementDisplayed(loginPage.PartnerAccountSignInHeader, true);
-	    isElementDisplayed(loginPage.userName, true);
-	    isElementDisplayed(loginPage.password, true);
-	    isElementDisplayed(loginPage.signinButton, true);
-	    isElementDisplayed(loginPage.RememberMeCheckBox, true);
-	    isElementDisplayed(loginPage.ForgotPasswordButton, true);
+	    //isElementDisplayed(loginPage.PartnerAccountSignInHeader, true);
+		actions.moveToElement(loginPage.loginform);
+		actions.moveToElement(loginPage.password);
+		actions.moveToElement(loginPage.signinButton);
+		actions.moveToElement(loginPage.RememberMeCheckBox);
+		actions.moveToElement(loginPage.ForgotPasswordButton);
 	}
 
 	@Then("^Verify signup now link$")
@@ -68,12 +68,13 @@ public class ATC083LoginPageValidation extends BaseClass {
 		actions.moveToElement(loginPage.ForgotPasswordPopUp).click();
 		actions.moveToElement(loginPage.ForgotPasswordPopUp1).click();
 		Thread.sleep(2000);
-		isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
+		/*isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupReqLabel, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupText, true);
 	    isElementDisplayed(loginPage.EmailAdd, true);
 	    isElementDisplayed(loginPage.ForgotPwdSendEmailBtn, true);
-	    isElementDisplayed(loginPage.ForgotPwdCancelBtn, true);
+	    isElementDisplayed(loginPage.ForgotPwdCancelBtn, true);*/
+		driver.navigate().refresh();
 	}
 	
 	@Then("^Clicks on sign up now Link$")

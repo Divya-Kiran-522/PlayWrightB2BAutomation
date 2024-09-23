@@ -6,11 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Fixes for failed test cases">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/pageObjects/PDPPage.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/runners/TestRunner.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/B2BALLUsers.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSCC.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSCC.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSPTDropship.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/stepDefinitions/OrderProcessingUSPTDropship.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,13 +51,10 @@
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="MavenImportPreferences">
-    <option name="generalSettings">
-      <MavenGeneralSettings>
-        <option name="useMavenConfig" value="true" />
-      </MavenGeneralSettings>
-    </option>
-  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="2NVRodkt7nBJP7hsL5JdLGdStYX" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -431,44 +423,6 @@
       <updated>1713354005354</updated>
     </task>
     <task id="LOCAL-00025" summary="Modifed test data">
-      <created>1715017680314</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1715017680314</updated>
-    </task>
-    <task id="LOCAL-00026" summary="Modifed test data">
-      <created>1715064427006</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1715064427006</updated>
-    </task>
-    <task id="LOCAL-00027" summary="Created SSO logins">
-      <option name="closed" value="true" />
-      <created>1717507224417</created>
-      <option name="number" value="00027" />
-      <option name="presentableId" value="LOCAL-00027" />
-      <option name="project" value="LOCAL" />
-      <updated>1717507224417</updated>
-    </task>
-    <task id="LOCAL-00028" summary="Created SSO logins">
-      <option name="closed" value="true" />
-      <created>1718284490021</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1718284490021</updated>
-    </task>
-    <task id="LOCAL-00029" summary="Fixes for failed test cases">
-      <option name="closed" value="true" />
-      <created>1721253447450</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1721253447450</updated>
-    </task>
-    <option name="localTasksCounter" value="30" />
     <servers />
   </component>
   <component name="UnknownFeatures">

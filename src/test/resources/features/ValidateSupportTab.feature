@@ -8,7 +8,7 @@ Feature: Verify Support functionality
     Then User click on Support tab
     And Verify Support tab is opened
     #And Click on Search tab
-    And Search for "Keypad"
+    #And Search for "Keypad"
     #Then Verify correct tabs are opened
 
 

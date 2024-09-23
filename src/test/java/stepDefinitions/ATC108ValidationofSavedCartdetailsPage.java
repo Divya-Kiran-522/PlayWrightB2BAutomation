@@ -30,7 +30,7 @@ public class ATC108ValidationofSavedCartdetailsPage extends BaseClass {
         isElementDisplayed(savecartdetailsPage.SavedCartDeleteCTA, true);
         isElementDisplayed(savecartdetailsPage.SavedCartEditCTA, true);
         isElementDisplayed(savecartdetailsPage.SavedCartRestoreCTA, true);
-        jsClick(savecartdetailsPage.SavedCartDeleteCTA);
+        //jsClick(savecartdetailsPage.SavedCartDeleteCTA);
     }
 
 }

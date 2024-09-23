@@ -1,12 +1,9 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
+import org.openqa.selenium.support.PageFactory;
 import pageObjects.SearchResultsPage;
 
 public class ATC048SearchresultsProductTabValidation extends BaseClass {
@@ -89,7 +86,7 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 
 	@Then("^user verifies the first product card resulted in search$")
 	public void user_verifies_the_first_product_card_resulted_in_search() throws Throwable {
-	    searchProductCard("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a");
+		 searchProductCard("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1)");
 	}
 
 	@Then("^User verifies product name summary price image qty box and CTA for the resultant CDO product$")

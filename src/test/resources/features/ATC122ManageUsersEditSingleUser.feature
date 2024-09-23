@@ -1,5 +1,5 @@
 @Smoke @Regression @ATC039-3 @UserFiltering @ManageUsersEditSingleUser
-Feature: ATC039 Manage user Form Validation
+Feature: ATC122 Manage Users Edit Single User
 
   Scenario: Verification User Filtering
 

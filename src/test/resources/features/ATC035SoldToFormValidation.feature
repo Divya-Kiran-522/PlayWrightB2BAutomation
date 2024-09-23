@@ -1,4 +1,4 @@
-@Regression @High @TC035 @MyAccount
+@Regression @High @ATC035 @MyAccount
 Feature: ATC035 Sold To form validation
 
 Scenario: Verifying web elements in Sold To form

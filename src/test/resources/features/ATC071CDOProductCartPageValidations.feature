@@ -1,4 +1,4 @@
-@Regression @High @TC071 @Cart @Failed
+@Regression @High @ATC071 @Cart @Failed
 Feature: ATC071 Cart page validations for a CDO product
 
 Scenario: Validation of Cart Page web elements for a CDO product

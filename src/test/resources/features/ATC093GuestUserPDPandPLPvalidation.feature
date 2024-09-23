@@ -1,4 +1,4 @@
-@Regression @High @TC093 @GuestUser @Failed
+@Regression @High @ATC093 @GuestUser @Failed
 Feature: ATC093 Validation PDP and PLP pages for guest user
 
 Scenario: Verification PLP page for guest user
