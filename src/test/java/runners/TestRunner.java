@@ -17,6 +17,7 @@ import java.io.IOException;
         glue = {"stepDefinitions"},
         plugin = {"com.cucumber.listener.ExtentCucumberFormatter:target/cucumber-reports/report.html"},
         tags = {"@Regression"},
+
         monochrome = true
 )
 
