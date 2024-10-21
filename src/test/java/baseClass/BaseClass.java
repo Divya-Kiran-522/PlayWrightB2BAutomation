@@ -25,36 +25,10 @@ import java.util.concurrent.TimeUnit;
 public class BaseClass {
 
 	public static WebDriver driver;
-
-	//public static Properties properties = new Properties();
 	
 	 static Properties p=new Properties();  
 	 public static ConfigFileReader configFileReader = new ConfigFileReader();  
-	/*File file = new File(System.getProperty("user.dir") + "/src/main/resources/config.properties");
-	public Properties Config = new Properties();
-	FileInputStream fileInput  ;
-	{ 
-		try {
-			fileInput = new FileInputStream(file);
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		}
 
-		//load properties file
-		try {
-			Config.load(fileInput);
-		} catch (IOException e) {
-			e.printStackTrace();}
-	}*/
-
-	/*public static ConfigFileReader configFileReader = new ConfigFileReader();
-
-	public String appURL = configFileReader.getApplicationUrl();
-	public String browser = configFileReader.getBrowser();
-	public String uName = configFileReader.getUserName();
-	public String pwd = configFileReader.getPassword();*/
-
-	//WebDriverWait wait = new WebDriverWait(driver, 60);
 	 public static String globaldate;
 	 public static void createfolder(){
 		 Date dNow = new Date( );
@@ -86,26 +60,6 @@ public class BaseClass {
 
 	public static WebDriver initChromeDriver(String appURL) {
 		System.out.println("Launching google chrome with new profile..");
-		/*System.setProperty("webdriver.chrome.driver", "/usr/bin/chromedriver");
-		ChromeOptions chromeOptions = new ChromeOptions();
-		chromeOptions.addArguments("--headless");
-		chromeOptions.addArguments("--no-sandbox");
-		chromeOptions.addArguments("--proxy-server='direct://'");
-		chromeOptions.addArguments("--proxy-bypass-list=*");
-		chromeOptions.addArguments("--window-size=1920,1080");
-		chromeOptions.addArguments("--start-maximised");*/
-
-		/*String downloadFilepath = System.getProperty("user.dir") + "/src/main/resources/";
-		HashMap<String, Object> chromePrefs = new HashMap<String, Object>();
-		chromePrefs.put("profile.default_content_settings.popups", 0);
-		chromePrefs.put("download.default_directory", downloadFilepath);
-		ChromeOptions options = new ChromeOptions();
-		options.setExperimentalOption("prefs", chromePrefs);
-		DesiredCapabilities cap = DesiredCapabilities.chrome();
-		cap.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
-		cap.setCapability(ChromeOptions.CAPABILITY, options);
-		driver = new ChromeDriver(cap);*/
-
 		System.setProperty("webdriver.chrome.driver", "src\\test\\resources\\Browserdriver\\chromedriver.exe");
         ChromeOptions option = new ChromeOptions();
         option.addArguments("--remote-allow-origins=*");
