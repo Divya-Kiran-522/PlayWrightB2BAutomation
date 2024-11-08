@@ -14,31 +14,25 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "//a[contains(text(),'Manage Users')]")
     public static WebElement Manageuser;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[1]/span")
+    @FindBy(how = How.XPATH, using = "//*[@class='p3-account__nav-item p3-nav_item-active']")
     public static WebElement verifyTitleMU;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[2]")
+    @FindBy(how = How.XPATH, using = "//*[@class='manage-users__text-total-records']")
     public static WebElement verifyNoOfrecords;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[1]/div[3]/span")
+    @FindBy(how = How.XPATH, using = "//*[@class='manage-users__header-search-results manage-users__utils-align-center js-manage-users-counter-active-text']")
     public static WebElement verifyNoOfrecordsDisplayingPerPage;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[2]/div/span[1]")
+    @FindBy(how = How.XPATH, using = "//*[@id='manage-users__tab-active']")
     public static WebElement verifyActiveTab;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[2]/div/span[2]")
+    @FindBy(how = How.XPATH, using = "//*[@id='manage-users__tab-inactive']")
     public static WebElement verifyInactiveTab;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]")
     public static WebElement totalRecords;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[2]/div[1]")
-    public static WebElement elementLocation;
-
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[1]/div[2]")
-    public static WebElement verifyNumberOfrecords;
-
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[2]/div[2]/div/div[1]/div[4]/div[1]/div[1]/p[2]")
+    @FindBy(how = How.XPATH, using = "//*[@id='account-form__email']")
     public static WebElement loggedInUserAccNo;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[2]/img")
@@ -50,16 +44,16 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "//*[@data-id-key='manageUserForm_account']")
     public static WebElement registeredAccountDetails;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[1]/span")
+    @FindBy(how = How.XPATH, using = "//*[@class='manage-users__utils-align-center manage-users__user-table-name-cell']")
     public static WebElement firstColumnName;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[2]/span")
+    @FindBy(how = How.XPATH, using = "//*[@class='manage-users__utils-align-center manage-users__user-table-role-cell']")
     public static WebElement secondColumnName;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[3]/span")
+    @FindBy(how = How.XPATH, using = "//*[@class='manage-users__utils-align-center manage-users__user-table-rights-cell']")
     public static WebElement thirdColumnName;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[1]/div[3]/div[2]/div/div[4]/span")
+    @FindBy(how = How.XPATH, using = "//*[@class='manage-users__utils-align-center manage-users__user-table-dhr-cell']")
     public static WebElement fourthColumnName;
 
     @FindBy(how = How.XPATH, using = "/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]/div[1]/div[1]/div[1]/span[2]")
