@@ -22,40 +22,94 @@ public class ATC039ManageUsersSearch_ManageUserFormValidation extends BaseClass 
         }
     }
 
-    @Then("^Search user with Fname \"([^\"]*)\"$")
-    public void Search_user_with_Fname(String FirstName) throws Throwable {
+    @Then("^Search user with Fname$")
+    public void Search_user_with_Fname() throws Throwable {
         click(UserFilteringPage.searchField);
-        sendKeys(UserFilteringPage.searchField, FirstName);
+        sendKeys(UserFilteringPage.searchField, "Aayush");
         click(UserFilteringPage.applyButton);
         String value = getText(UserFilteringPage.totalRecords);
         //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
-        if (value.contains(FirstName)) ;
+        if (value.contains("Aayush")) ;
+        {
+            Assert.assertTrue(true);
+        }
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "Divya");
+        click(UserFilteringPage.applyButton);
+        String value1 = getText(UserFilteringPage.totalRecords);
+        //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
+        if (value1.contains("Divya")) ;
+        {
+            Assert.assertTrue(true);
+        }
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "Mark");
+        click(UserFilteringPage.applyButton);
+        String value2 = getText(UserFilteringPage.totalRecords);
+        //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
+        if (value2.contains("Mark")) ;
         {
             Assert.assertTrue(true);
         }
     }
 
-    @Then("^Search user with Lname \"([^\"]*)\"$")
-    public void Search_user_with_Lname(String LastName) throws Throwable {
+    @Then("^Search user with Lname$")
+    public void Search_user_with_Lname() throws Throwable {
         click(UserFilteringPage.searchField);
-        sendKeys(UserFilteringPage.searchField, LastName);
+        sendKeys(UserFilteringPage.searchField, "Fasano");
         click(UserFilteringPage.applyButton);
         String value = getText(UserFilteringPage.totalRecords);
         //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
-        if (value.contains(LastName)) ;
+        if (value.contains("Fasano")) ;
+        {
+            Assert.assertTrue(true);
+        }
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "Simpson");
+        click(UserFilteringPage.applyButton);
+        String value1 = getText(UserFilteringPage.totalRecords);
+        //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
+        if (value1.contains("Simpson")) ;
+        {
+            Assert.assertTrue(true);
+        }
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "USPT");
+        click(UserFilteringPage.applyButton);
+        String value2 = getText(UserFilteringPage.totalRecords);
+        //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
+        if (value2.contains("USPT")) ;
         {
             Assert.assertTrue(true);
         }
     }
 
-    @Then("^Search user with Email \"([^\"]*)\"$")
-    public void Search_user_with_Email(String Email) throws Throwable {
+    @Then("^Search user with Email$")
+    public void Search_user_with_Email() throws Throwable {
         click(UserFilteringPage.searchField);
-        sendKeys(UserFilteringPage.searchField, Email);
+        sendKeys(UserFilteringPage.searchField, "adhandha@chamberlain.com");
         click(UserFilteringPage.applyButton);
         String value = getText(UserFilteringPage.totalRecords);
         //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
-        if (value.contains(Email)) ;
+        if (value.contains("adhandha@chamberlain.com")) ;
+        {
+            Assert.assertTrue(true);
+        }
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "aleksandr.zaretskiy@chamberlain.com");
+        click(UserFilteringPage.applyButton);
+        String value1 = getText(UserFilteringPage.totalRecords);
+        //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
+        if (value.contains("aleksandr.zaretskiy@chamberlain.com")) ;
+        {
+            Assert.assertTrue(true);
+        }
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "uat-usnoncalidealer@uat-gmail.com");
+        click(UserFilteringPage.applyButton);
+        String value2 = getText(UserFilteringPage.totalRecords);
+        //String NoOfRecords = getText(UserFilteringPage.verifyNoOfrecords);
+        if (value.contains("uat-usnoncalidealer@uat-gmail.com")) ;
         {
             Assert.assertTrue(true);
         }
@@ -71,13 +125,23 @@ public class ATC039ManageUsersSearch_ManageUserFormValidation extends BaseClass 
         driver.navigate().refresh();
     }
 
-    @Then("^Verify error message diplayed when entered account number does not belong to the logged in user \"([^\"]*)\"$")
-    public void Verify_error_message_diplayed_when_entered_account_number_does_not_belong_to_the_logged_in_user(String accountNumber) throws Throwable{
+    @Then("^Verify error message diplayed when entered account number does not belong to the logged in user$")
+    public void Verify_error_message_diplayed_when_entered_account_number_does_not_belong_to_the_logged_in_user() throws Throwable{
         String expectedMessage = "There are no users matching the search request.";
         click(UserFilteringPage.searchField);
-        sendKeys(UserFilteringPage.searchField, accountNumber);
+        sendKeys(UserFilteringPage.searchField, "102967");
         click(UserFilteringPage.applyButton);
         verifywebelementcontents(UserFilteringPage.expectedText,expectedMessage,true);
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "115749");
+        click(UserFilteringPage.applyButton);
+        verifywebelementcontents(UserFilteringPage.expectedText,expectedMessage,true);
+        click(UserFilteringPage.searchField);
+        sendKeys(UserFilteringPage.searchField, "720195");
+        click(UserFilteringPage.applyButton);
+        verifywebelementcontents(UserFilteringPage.expectedText,expectedMessage,true);
+
+
 
     }
 
