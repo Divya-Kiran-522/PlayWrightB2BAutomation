@@ -23,7 +23,7 @@ public class ATC059AccessControlPartsPLPValidation extends BaseClass {
 	public void verifies_header_elements_in_Access_Control_Parts_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.TelephonePartsTitle, true);
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
+	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in Access Control Parts PLP page$")

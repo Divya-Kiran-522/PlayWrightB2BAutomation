@@ -59,6 +59,11 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.ID, using = "forgotPassword")
 	public WebElement ForgotPasswordButton;
 
+
+	@FindBy(how = How.XPATH, using = "//div[@id='cboxLoadedContent']")
+	public WebElement ForgotPasswordDialougebox;
+
+
 	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']")
 	public WebElement ForgotPasswordPopUp;
 
@@ -76,7 +81,7 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
 	public WebElement ForgotPwdPopupText;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='forgottenPwdEmail']")
+	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']//form[@id='forgottenPwdForm']//input[@id='forgottenPwdEmail']")
 	public WebElement EmailAdd;
 
 	@FindBy(how = How.XPATH, using = "//label[@for='forgottenPwdEmail']")

@@ -563,6 +563,7 @@ public class BaseClass {
 			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
 			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
 			shadowContent1.isDisplayed();
+			shadowContent.isDisplayed();
 			pageLoadTimeout();
 		} catch (Exception e) {
 			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);

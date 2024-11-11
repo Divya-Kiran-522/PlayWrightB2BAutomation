@@ -233,7 +233,7 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div[3]")
     public static WebElement activatePopUp;
 
-    @FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]")
+    @FindBy(how = How.XPATH, using = "//div[@id='cboxLoadedContent']//div[@id='dialog-body__activate-user-m']")
     public static WebElement activatePopUpThruBtn;
 
 }

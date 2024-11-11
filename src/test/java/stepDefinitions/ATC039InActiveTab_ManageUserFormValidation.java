@@ -42,6 +42,7 @@ public class ATC039InActiveTab_ManageUserFormValidation extends BaseClass {
         click(pageObjects.UserFilteringPage.verifyInactiveTab);
         click(UserFilteringPage.firstThreeDot);
         click(UserFilteringPage.activateBtn);
+        Thread.sleep(3000);
         String activatePopUpThruBtn = getText(UserFilteringPage.activatePopUpThruBtn);
         if(activateCTA.contains(activatePopUpThruBtn))
         {

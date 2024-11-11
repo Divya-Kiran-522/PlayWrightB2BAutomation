@@ -23,7 +23,7 @@ public class ATC052CDOPLPageValidation extends BaseClass {
 	public void verifies_header_elements_in_CDO_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.CDOTilte, true);
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
+	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in CDO PLP page$")

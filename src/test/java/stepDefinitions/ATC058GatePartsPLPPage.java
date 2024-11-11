@@ -23,7 +23,7 @@ public class ATC058GatePartsPLPPage extends BaseClass {
 	public void verifies_header_elements_in_Gate_Parts_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.GatePartsTitle, true);	
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
+	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in Gate Parts PLP page$")

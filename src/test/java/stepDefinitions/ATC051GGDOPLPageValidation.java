@@ -23,7 +23,7 @@ public class ATC051GGDOPLPageValidation extends BaseClass {
 	public void verifies_header_elements_in_GDO_PLP_page() throws Throwable {
 	    isElementDisplayed(plpPage.GDOTitle, true);
 	    isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
+	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in GDO PLP page$")

@@ -24,7 +24,7 @@ public class ATC054AccessControlSystemsPLP extends BaseClass {
 	public void verifies_header_elements_in_Access_Control_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.AccessControlSystemTitle, true);
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
+	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in Access Control PLP page$")

@@ -1,5 +1,6 @@
 package stepDefinitions;
 
+import org.eclipse.jetty.util.security.Password;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.interactions.Actions;
@@ -68,12 +69,12 @@ public class ATC083LoginPageValidation extends BaseClass {
 		actions.moveToElement(loginPage.ForgotPasswordPopUp).click();
 		actions.moveToElement(loginPage.ForgotPasswordPopUp1).click();
 		Thread.sleep(2000);
-		/*isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
+		isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupReqLabel, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupText, true);
 	    isElementDisplayed(loginPage.EmailAdd, true);
 	    isElementDisplayed(loginPage.ForgotPwdSendEmailBtn, true);
-	    isElementDisplayed(loginPage.ForgotPwdCancelBtn, true);*/
+	    isElementDisplayed(loginPage.ForgotPwdCancelBtn, true);
 		driver.navigate().refresh();
 	}
 	
@@ -94,10 +95,14 @@ public class ATC083LoginPageValidation extends BaseClass {
 	
 	@Then("^user enters email address in forgot password text box$")
 	public void user_enters_email_address_in_forgot_password_text_box() throws Throwable {
-		actions.moveToElement(loginPage.ForgotPasswordPopUp).click();
+		actions.moveToElement(loginPage.ForgotPasswordDialougebox).click();
+		isElementDisplayed(loginPage.ForgotPasswordDialougebox,true);
 		Thread.sleep(2000);
+		isElementDisplayed(loginPage.EmailAdd,true);
 		actions.moveToElement(loginPage.EmailAdd).click();
+		Thread.sleep(2000);
 		sendKeys(loginPage.EmailAdd, "automationusercacc@mailinator.com");
+		Thread.sleep(2000);
 		jsClick(loginPage.ForgotPwdPopupHeader);
 	}
 

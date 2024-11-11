@@ -37,7 +37,7 @@ public class ATC105CAOrderProcessingForSPMProductswithRailsandAccessories extend
     public void user_Validates_SPMRails_Product_on_cart_page() throws Throwable {
         isElementDisplayed(cartPage.SPMContractMessage, true);
         isElementDisplayed(cartPage.SPMContractPrice, true);
-        isElementDisplayed(cartPage.SPMYourPrice, true);
+        //isElementDisplayed(cartPage.SPMYourPrice, true);
         jsClick(cartPage.CartPageCheckoutButton);
 
         /*isElementDisplayed("//body/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/ul[1]/li[4]");

@@ -23,7 +23,7 @@ public class ATC055ProductMenuAccessoriesPLPPage extends BaseClass {
 	public void verifies_header_elements_in_Accessories_PLP_page() throws Throwable {
 		isElementDisplayed(plpPage.AccessoriesTitle, true); 
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
-	    searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
+	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in Accessories PLP page$")

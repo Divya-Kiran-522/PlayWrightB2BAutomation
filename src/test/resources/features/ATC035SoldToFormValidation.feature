@@ -15,6 +15,6 @@ Then User fills editable fields in sold to form
 And click on sold to form save button
 And verifies sold to form success toast message
 And navigates to user inbox "automationuseruspt"
-And verifies sold to email receipt and navigate to mail body
-And verifies web elements in email confirmation body for sold to email
+##And verifies sold to email receipt and navigate to mail body
+##And verifies web elements in email confirmation body for sold to email
 

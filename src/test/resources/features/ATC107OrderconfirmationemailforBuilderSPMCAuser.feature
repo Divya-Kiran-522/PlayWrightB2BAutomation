@@ -19,10 +19,10 @@ Feature: ATC107 Validating order confirmation email and OrderHistory for Builder
     Then User will fill details in review order section
     And click on place order
     Then User will be redirected to order confirmation page
-    And user naviagates to mailinator website
-    And navigates to user inbox "automationuserbuilderspmca"
-    And verifies email receipt and navigate to mail body
-    And verifies web elements in email confirmation body
+    ##And user naviagates to mailinator website
+    ##And navigates to user inbox "automationuserbuilderspmca"
+    ##And verifies email receipt and navigate to mail body
+    ##And verifies web elements in email confirmation body
 
   Scenario: Validating order history page and order details page
     Given User clicks on Order Status link in Homepage

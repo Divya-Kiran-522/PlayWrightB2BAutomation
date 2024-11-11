@@ -16,7 +16,7 @@ When User navigates to PDP page of product "CSL24ULMC"
 Then Verify become a partner link in PDP page
 And Scroll to bottom for sticky navigation
 Then user verifies Become a partner link in sticky navigation of PDP page
-When User navigates to PDP page of product "8500WMC"
+When User navigates to PDP page of product "JHDC"
 Then User scroll down for sticky navigation
 And User clicks on description in sticky navigation
 And verifies web elements in description section
