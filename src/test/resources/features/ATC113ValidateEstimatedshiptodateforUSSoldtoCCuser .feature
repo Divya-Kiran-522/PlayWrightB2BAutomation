@@ -1,4 +1,4 @@
-@Regression @ESTShipDate @ATC113
+@ESTShipDate @ATC113
 Feature: ATC113 Validate Estimated ship date for US Multiple Sold to CC user
   Scenario: Validate Delivery option toggle on Cart page
     Given User will log in as Multiple Sold to US CC user

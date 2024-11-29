@@ -1,4 +1,4 @@
-@Regression @High @EmailValidation @TC027 @TestWed
+@Regression @High @EmailValidation @ATC027 @TestWed
 Feature: ATC027 Validating order confirmation email for US registered Payment terms user
 
 Scenario: Validating order confirmation email for US registered Payment terms user  

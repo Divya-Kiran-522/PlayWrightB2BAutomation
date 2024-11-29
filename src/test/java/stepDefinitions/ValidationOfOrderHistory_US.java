@@ -27,7 +27,19 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 	
 	@Given("^User clicks on Order Status link in Homepage$")
 	public void user_clicks_on_Order_Status_link_in_Homepage() throws Throwable {
-	  jsClick(homePage.OrderstatuslinkNew); 
+	  elementHover(homePage.ProfileMenu);
+	  Thread.sleep(3000);
+	  actions.moveToElement(homePage.Orderstatuslink).build().perform();
+	  Thread.sleep(2000);
+	  jsClick(homePage.Orderstatuslink);
+	  Thread.sleep(3000);
+
+	}
+
+	@Given("^User clicks on Shipto Order Status link in Homepage$")
+	public void user_clicks_on_Shipto_Order_Status_link_in_Homepage() throws Throwable {
+		driver.navigate().to(configFileReader.getApplicationUrl()+"/my-account/orders");
+		pageLoadTimeout();
 	}
 	@Then("^Verfies order history heading$")
 	public void verfies_order_history_heading() throws Throwable {
@@ -106,7 +118,7 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 		sendKeys(loginpage.userName, "automationusershipto@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
-		Thread.sleep(2000);
+		Thread.sleep(5000);
 	}
 
 	@Then("^User clicks on shipto filter option$")

@@ -1,4 +1,4 @@
-@Smoke @Regression @ATC012 @PlaceOrder
+@Smoke @ATC012 @PlaceOrder
 Feature: ATC012 Placing an order using CA registered Credit card user
 
 Scenario: Placing an order using CA registered Credit card user  

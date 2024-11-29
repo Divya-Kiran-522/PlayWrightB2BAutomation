@@ -23,11 +23,12 @@ And Verifies filter by status menu
 And Verifies filter by orders within Menu
 And Verifies filter GO button operations
 
+
 Scenario: Validation of Ship To Filter option in order history page
 
 Given User will log in as user having ship to accounts
 And User verify log in is successful
-Given User clicks on Order Status link in Homepage
-Then User clicks on shipto filter option
-And Verifies shipto accounts menu
-And Verifies ShipTo GO button operations
+  And User clicks on Shipto Order Status link in Homepage
+  Then User clicks on shipto filter option
+  And Verifies shipto accounts menu
+  And Verifies ShipTo GO button operations

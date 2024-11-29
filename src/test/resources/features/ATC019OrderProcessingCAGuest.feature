@@ -1,4 +1,4 @@
-@Regression @High @PlaceOrder @ATC019
+@High @PlaceOrder @ATC019
 Feature: ATC019 Placing an order using CA guest user
 
 Scenario: Placing an order using CA Guest user  

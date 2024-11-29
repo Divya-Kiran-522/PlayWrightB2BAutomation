@@ -1,4 +1,4 @@
-@Regression @High @EmailValidation @TC031
+@High @EmailValidation @TC031
 Feature: ATC031 Validating order confirmation email for US guest user
 
 Scenario: Validating order confirmation email for US Guest user  

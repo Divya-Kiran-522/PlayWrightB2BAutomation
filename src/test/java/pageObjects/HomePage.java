@@ -99,12 +99,20 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[text()='Resources']")
 	public WebElement ResourcesMenu;
 	
-	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item visible-lg']//a[@class='p3-header__navigation-secondary-btn p3-button__text']")
+	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']//div//div//a[normalize-space()='Order History']")
 	public WebElement Orderstatuslink;
-	
+
+	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']")
+	public WebElement ProfileMenu;
+
+	//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']
+
 	@FindBy(how = How.XPATH, using = "//img[@alt='Order Status']//parent::a")
 	public WebElement OrderstatuslinkNew;
-	
+
+	@FindBy(how = How.CSS, using = "body > div:nth-child(3) > div:nth-child(4) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) > a:nth-child(1)")
+	public WebElement OrderlinkNew;
+
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Door Opener Systems')]//parent::li")
 	public WebElement HeaderGarageDoorOpenerSystemsLink;
 	

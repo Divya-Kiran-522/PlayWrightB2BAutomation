@@ -1,4 +1,4 @@
-@Regression @High @PlaceOrder @ATC015
+@High @PlaceOrder @ATC015
 Feature: ATC015 Placing an drop ship order using US registered Credit card user
 
 Scenario: Placing an drop ship order using US registered Credit card user  

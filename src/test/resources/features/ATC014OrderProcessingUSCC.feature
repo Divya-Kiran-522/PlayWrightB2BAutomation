@@ -1,4 +1,4 @@
-@Regression @High @PlaceOrder @ATC014
+@High @PlaceOrder @ATC014
 Feature: ATC014 Placing an order using US registered Credit card user
 
 Scenario: Placing an order using US registered Credit card user  

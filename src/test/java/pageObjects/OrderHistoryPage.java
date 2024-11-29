@@ -27,6 +27,10 @@ public class OrderHistoryPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__ship-to-name']")
 	public WebElement OrderHistoryShipToDD;
+
+
+	@FindBy(how = How.XPATH, using = "//span[@data-dropdown-label='Ship-To']//span[@class='ship-to-company-name'][normalize-space()='ENTRY AUTOMATION INC']")
+	public WebElement OrderHistoryShipToDDValue;
 	
 	@FindBy(how = How.CLASS_NAME, using = "p3-page-order-history__filter-toggle")
 	public WebElement OrderHistoryFilterOption;

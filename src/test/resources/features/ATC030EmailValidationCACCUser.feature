@@ -1,4 +1,4 @@
-@Regression @High @TC030 @EmailValidation
+@High @TC030 @EmailValidation
 Feature: ATC030 Validating order confirmation email for CA registered Credit card user
 
 Scenario: Validating order confirmation email for CA registered Credit card user  
