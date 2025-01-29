@@ -1,4 +1,4 @@
-@Regression @High @PDP @TC062
+@Regression @High @PDP @ATC062
 Feature: ATC062 Validation of sticky navigation section of PDP page
 
 Scenario: Verification of sticky navigation section of PDP Page

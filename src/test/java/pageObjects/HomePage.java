@@ -99,10 +99,10 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[text()='Resources']")
 	public WebElement ResourcesMenu;
 	
-	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']//div//div//a[normalize-space()='Order History']")
+	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[@id='p3-header-navigation-secondary-container']/div[2]/ul[1]/li[1]/ul[1]/div[1]/div[3]/div[1]/li[2]/a[1]")
 	public WebElement Orderstatuslink;
 
-	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']")
+	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[@id='p3-header-navigation-secondary-container']/div[2]/ul[1]/li[1]/button[1]")
 	public WebElement ProfileMenu;
 
 	//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']

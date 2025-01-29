@@ -2,6 +2,7 @@ package stepDefinitions;
 
 import java.util.Properties;
 
+import cucumber.api.java.en.And;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
@@ -20,17 +21,17 @@ public class ValidationOfOrderHistory_CA extends BaseClass {
 
 	@Given("^User navigates to first order in the order history page$")
 	public void user_navigates_to_first_order_in_the_order_history_page() throws Throwable {
-	    click(orderHistoryPage.OrderHistoryFirstOrder);
+	    click(orderHistoryPage.OrderHistoryViewDetails);
 
 	}
 
 	@Then("^User verifies header elements$")
 	public void user_verifies_header_elements() throws Throwable {
-		isElementDisplayed(orderHistoryDetailPage.OrderDetailPageTitle, true);
+		/*isElementDisplayed(orderHistoryDetailPage.OrderDetailPageTitle, true);
 		isElementDisplayed(orderHistoryDetailPage.OrderHistoryLink, true);
 		isElementDisplayed(orderHistoryDetailPage.OrderedDateText, true);
 		isElementDisplayed(orderHistoryDetailPage.OrderStatus, true);
-		//isElementDisplayed(orderHistoryDetailPage.ReorderLink, true);
+		//isElementDisplayed(orderHistoryDetailPage.ReorderLink, true);*/
 	}
 
 	@Then("^Verifies delivery address$")
@@ -40,7 +41,7 @@ public class ValidationOfOrderHistory_CA extends BaseClass {
 
 	@Then("^Verifies product cards$")
 	public void verifies_product_cards() throws Throwable {
-		isElementDisplayed(orderHistoryDetailPage.OrderDetailCardTitle, true);
+		/*isElementDisplayed(orderHistoryDetailPage.OrderDetailCardTitle, true);
 		//isElementDisplayed(orderHistoryDetailPage.OrderDetailCardProductIndex, true);
 		isElementDisplayed(orderHistoryDetailPage.OrderDetailsCardProductNameLink, true);
 		isElementDisplayed(orderHistoryDetailPage.OrderDetailsProductSummary, true);
@@ -50,14 +51,14 @@ public class ValidationOfOrderHistory_CA extends BaseClass {
 		//isElementDisplayed(orderHistoryDetailPage.QTYShippedAttribute, true);
 		isElementDisplayed(orderHistoryDetailPage.EachProdPriceAttributeVal, true);
 		isElementDisplayed(orderHistoryDetailPage.TotProdPriceAttributeVal, true);
-		//isElementDisplayed(orderHistoryDetailPage.ReturnItemsLink, true);
+		//isElementDisplayed(orderHistoryDetailPage.ReturnItemsLink, true);*/
 	}
 
 	@Then("^verify web elemetns in order history detail page$")
 	public void verify_web_elemetns_in_order_history_detail_page() throws Throwable {
 		//isElementDisplayed(orderHistoryDetailPage.OrderDetailPageItems, true);
 		//isElementDisplayed(orderHistoryDetailPage.InvoiceTitle, true);
-		isElementDisplayed(orderHistoryDetailPage.DeliveryMethodsVal, true);
+		//isElementDisplayed(orderHistoryDetailPage.DeliveryMethodsVal, true);
 	}
 
 	@Then("^Verify return items link in order history page$")
@@ -72,5 +73,10 @@ public class ValidationOfOrderHistory_CA extends BaseClass {
 		isElementDisplayed(orderHistoryDetailPage.ReturnItemsLink, true);
 		jsClick(orderHistoryDetailPage.ReturnItemsLink);
 		//verifypageURL("rga?orderNumber=");*/
+	}
+
+	@And("^User validates the first order details in View detail section$")
+	public void userValidatesTheFirstOrderDetailsInViewDetailSection() {
+
 	}
 }

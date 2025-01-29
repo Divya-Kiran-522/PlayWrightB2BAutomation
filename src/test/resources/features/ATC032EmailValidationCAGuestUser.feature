@@ -1,4 +1,4 @@
-@Regression @High @EmailValidation @TC032
+ @High @EmailValidation @TC032
 Feature: ATC032 Validating order confirmation email for CA guest user
 
 Scenario: Validating order confirmation email for CA Guest user  

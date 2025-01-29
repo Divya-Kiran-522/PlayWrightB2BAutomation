@@ -1,4 +1,4 @@
-@Regression @High @TC092 @StickyHeader @Failed
+@Regression @High @ATC092 @StickyHeader @Failed
 Feature: ATC092 Validation Sticky header in Partner Portal site 2
 
 Scenario: Verification of Order history sticky header

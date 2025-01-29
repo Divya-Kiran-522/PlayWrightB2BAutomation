@@ -1,4 +1,4 @@
-@Regression @High @TC072 @Cart
+@Regression @High @ATC072 @Cart
 Feature: ATC072 Saved Cart page validation
 
 Scenario: Validation of Saved cart page web elements

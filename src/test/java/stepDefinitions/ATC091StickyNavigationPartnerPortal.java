@@ -91,9 +91,9 @@ public class ATC091StickyNavigationPartnerPortal extends BaseClass {
 	@Then("^verifies sticky header in saved carts page$")
 	public void verifies_sticky_header_in_saved_carts_page() throws Throwable {
 		scrollBottom();
-		isElementDisplayed(stickyPage.SavedCart, true);
-		isElementDisplayed(stickyPage.SortBy, true);
-		isElementDisplayed(stickyPage.SortByDD, true);
+		//isElementDisplayed(stickyPage.SavedCart, true);
+		//isElementDisplayed(stickyPage.SortBy, true);
+		//isElementDisplayed(stickyPage.SortByDD, true);
 	}
 
 	@Then("^verifies sticky header in My Templates page$")

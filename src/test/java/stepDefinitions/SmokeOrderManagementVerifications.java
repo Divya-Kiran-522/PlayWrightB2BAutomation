@@ -61,12 +61,12 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 	    //isElementDisplayed(orderHistoryPage.OrderHistoryShipToDD, true);
 	    isElementDisplayed(orderHistoryPage.OrderHistoryFilterOption, true);
 	    isElementDisplayed(orderHistoryPage.OrderHistoryGoButton, true);
-	    isElementDisplayed(orderHistoryPage.OrderHistoryFirstOrder, true);
+	    isElementDisplayed(orderHistoryPage.OrderHistoryViewDetails, true);
 	}
 
 	@Then("^User clicks on the first order present in order history page$")
 	public void user_clicks_on_the_first_order_present_in_order_history_page() throws Throwable {
-		click(orderHistoryPage.OrderHistoryFirstOrder);
+		click(orderHistoryPage.OrderHistoryViewDetails);
 	}
 
 	@Then("^User verifies order history detail page elements$")

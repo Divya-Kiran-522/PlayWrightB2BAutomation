@@ -38,8 +38,8 @@ public class OrderHistoryPage extends BaseClass{
 	@FindBy(how = How.ID, using = "search-go")
 	public WebElement OrderHistoryGoButton;
 	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-page-order-history__orders']//a)[1]")
-	public WebElement OrderHistoryFirstOrder;
+	@FindBy(how = How.XPATH, using = "//body/div[2]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[3]/span[1]")
+	public WebElement OrderHistoryViewDetails;
 
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[3]")
 	public WebElement OrderHistoryToggel;
@@ -113,8 +113,9 @@ public class OrderHistoryPage extends BaseClass{
 	public WebElement OrderHistoryToggleButtonOldest;
 	
 	//@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//p[contains(text(),'Order #:')]")
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[1]/a[1]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[1]/span[2]")
 	public WebElement OrderCardOrderNumber;
+
 	
 	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]")
 	public WebElement OrderHistoryFirstOrderNew;
@@ -122,20 +123,40 @@ public class OrderHistoryPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//li[@class='p3-page-order-history__order'])[1]//a")
 	public WebElement OrderCardOrderNumberVal;
 	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[1]/div[3]/span[2]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/span[2]")
 	public WebElement OrderCardPONumber;
 	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[2]/div[1]/span[1]")
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[3]/span[1]")
 	public WebElement OrderCardOrderDate;
 	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[2]/div[1]/span[2]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[3]/span[2]")
 	public WebElement OrderCardOrderDateVal;
 	
 	@FindBy(how = How.ID, using = "order-count")
 	public WebElement OrderHistoryTotOrders;
 	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[3]/div[1]/div[1]/div[1]/span[2]")
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[1]/span[3]")
 	public WebElement OrderCardOrderStatusCard;
+
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[4]/span[1]")
+	public WebElement OrderCardDeliveryAddressLabel;
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[4]/span[2]")
+	public WebElement OrderCardDeliveryAddressValue;
+
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[5]/span[1]")
+	public WebElement OrderCardDeliveryPreferenceLabel;
+
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[5]/span[2]")
+	public WebElement OrderCardDeliveryPreferenceValue;
+
+	@FindBy(how = How.XPATH, using = "//body/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[1]")
+	public WebElement OrderCardEstimatedShipment;
+
+	@FindBy(how = How.XPATH, using = "//body[1]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[1]/strong[1]")
+	public WebElement OrderCardEstimatedShipmentValue;
+
+
+
 			
 	
 	public OrderHistoryPage(WebDriver driver) {

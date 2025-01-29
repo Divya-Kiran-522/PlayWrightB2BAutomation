@@ -1,5 +1,6 @@
 package stepDefinitions;
 
+import gherkin.lexer.Th;
 import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -50,8 +51,9 @@ public class ATC097NoOrderLimitedPricingUserValidation extends BaseClass {
 
 	@Then("^User will navigate to PDP page and verify add to cart is disabled$")
 	public void user_will_navigate_to_PDP_page_and_verify_add_to_cart_is_disabled() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"p/012B0393");
-		isElementdisabled(pdpPage.ProductAddToCartCTAXPATH, false);
+		Thread.sleep(4000);
+		driver.navigate().to(configFileReader.getApplicationUrl()+"p/G893LMMC");
+		isElementdisabled(pdpPage.ProductAddToCartCTAXPATH1, false);
 		
 	}
 

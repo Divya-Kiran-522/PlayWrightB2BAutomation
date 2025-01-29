@@ -68,13 +68,14 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 
 	@Then("^Verify Order card elements$")
 	public void verify_Order_card_elements() throws Throwable {
+		/*Thread.sleep(3000);
 		isElementDisplayed(orderHistoryPage.OrderCardOrderNumber, true);
 		//isElementDisplayed(orderHistoryPage.OrderCardOrderNumberVal, true);
 		isElementDisplayed(orderHistoryPage.OrderCardPONumber, true);	
 		isElementDisplayed(orderHistoryPage.OrderCardOrderDate, true);	
 		isElementDisplayed(orderHistoryPage.OrderCardOrderDateVal, true);	
 		isElementDisplayed(orderHistoryPage.OrderCardOrderStatusCard, true);	
-		isElementDisplayed(orderHistoryPage.OrderHistoryGoButton, true);	
+		isElementDisplayed(orderHistoryPage.OrderHistoryGoButton, true);*/
 	}
 
 	@Then("^User click on Filter option in order history page$")

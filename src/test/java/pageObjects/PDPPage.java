@@ -29,6 +29,11 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Add to cart')]")
 	public WebElement ProductAddToCartCTAXPATH;
+
+	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[2]/div[1]/button[1]")
+	public WebElement ProductAddToCartCTAXPATH1;
+
+
 	
 	@FindBy(how = How.CLASS_NAME, using = "p3-single-sku-pdp__overview-product-title")
 	public WebElement ProductTitle;
@@ -320,10 +325,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Rail Selection')]")
 	public WebElement GDOProductRailLength;
 	
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[2]/div[1]/div[2]/div[2]/div")
+	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[2]")
 	public static WebElement productPrice;
 	
-	@FindBy(how = How.XPATH, using = "//div[@id='configure_accordion_item-divdatagroupconfigure']")
+	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[1]/div[2]")
 	public WebElement ProductPriceDisclaimer;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@id='DOOR_TYPE']//label)[1]")

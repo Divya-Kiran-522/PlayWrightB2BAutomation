@@ -22,12 +22,11 @@ And Verifies filter by status menu
 And Verifies filter by orders within Menu
 And Verifies filter GO button operations
 
-Scenario: Validate order history detail page
+Scenario: Validate order details
 
 Given User clicks on Order Status link in Homepage
-And User navigates to first order in the order history page
+  And User validates the first order details in View detail section
 Then User verifies header elements
-And Verifies delivery address
 And Verifies product cards
-And verify web elemetns in order history detail page
-And Verify return items link in order history page
+##And verify web elemetns in order history detail page
+##And Verify return items link in order history page

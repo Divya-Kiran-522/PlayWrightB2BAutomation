@@ -1,4 +1,4 @@
-@Smoke  @ATC039-1 @UserFiltering @ManageUsersFilter  @Regression
+@Smoke  @ATC119 @UserFiltering @ManageUsersFilter  @Regression
 
 Feature: ATC119  Validation of User filters on  Manage users Page
 

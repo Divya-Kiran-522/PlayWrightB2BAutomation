@@ -2,6 +2,8 @@ package stepDefinitions;
 
 import java.util.Properties;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -26,6 +28,7 @@ public class SmokeHeaderMenuVerifications extends BaseClass {
 	   CartPage cartPage = PageFactory.initElements(driver, CartPage.class);
 	   CheckoutPage checkoutPage = PageFactory.initElements(driver, CheckoutPage.class);
 	   OrderConfirmationPage orderConfirmationPage = PageFactory.initElements(driver, OrderConfirmationPage.class);
+	   Actions action = new Actions(driver);
 	   
 	   @Then("^User verifies LiftMaster Logo$")
 	   public void user_verifies_LiftMaster_Logo() throws Throwable {
@@ -49,7 +52,9 @@ public class SmokeHeaderMenuVerifications extends BaseClass {
 
 	   @Then("^User verifies order status link$")
 	   public void user_verifies_order_status_link() throws Throwable {
-	       isElementDisplayed(homepage.Orderstatuslink, true);
+	       elementHover(homepage.ProfileMenu);
+		   action.moveToElement(homepage.Orderstatuslink).build().perform();
+		   isElementDisplayed(homepage.Orderstatuslink, true);
 	   }
 
 	   @Then("^User verifies Mini Cart icon$")

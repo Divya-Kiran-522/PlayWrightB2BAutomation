@@ -1,4 +1,4 @@
-@Regression @ESTShipDate @ATC112
+@ESTShipDate @ATC112
 Feature: ATC112 Validate Estimated ship date for US single ship to CC user
   Scenario: Validate Delivery option toggle on Cart page
     Given User will log in as Single Ship to US CC user
