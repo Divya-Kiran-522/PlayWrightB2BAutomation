@@ -36,10 +36,10 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 	
 	@And("^Click on CheckoutCTA on Pop Up$")
 	public void Click_on_CheckoutCTA_on_Pop_Up() throws Throwable {
-		Thread.sleep(2000);
+		Thread.sleep(4000);
 		ScrollToElement(pdpPage.CDOPopUPNOButton);
-		Thread.sleep(2000);
-		jsClick(pdpPage.CDOPopUPNOButton);
+		Thread.sleep(4000);
+		click(pdpPage.CDOPopUPNOButton);
 		driver.navigate().refresh();
 	}
 

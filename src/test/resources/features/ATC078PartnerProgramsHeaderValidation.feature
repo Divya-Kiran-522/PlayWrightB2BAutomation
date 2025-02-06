@@ -1,4 +1,4 @@
-@Regression @High @TC078
+@Regression @High @ATC078 @HeaderValidation
 Feature: ATC078 Partner program header validation
 
 Scenario: Partner Connect validation

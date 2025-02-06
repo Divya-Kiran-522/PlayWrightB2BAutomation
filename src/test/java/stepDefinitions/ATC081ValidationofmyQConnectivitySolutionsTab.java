@@ -12,6 +12,7 @@ public class ATC081ValidationofmyQConnectivitySolutionsTab extends BaseClass {
 
 	@Then("^Hover on parts tab and verify myq Smart Home header link$")
 	public void hover_on_parts_tab_and_verify_myq_Smart_Home_header_link() throws Throwable {
+		explicitWaitVisible(homePage.myQConnectivitySolutionTab);
 		elementHover(homePage.myQConnectivitySolutionTab);
 		Thread.sleep(1000);
 	    jsClick(homePage.myQSmartHomeLink); 

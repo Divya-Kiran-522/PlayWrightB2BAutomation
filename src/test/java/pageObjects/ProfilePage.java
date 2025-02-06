@@ -367,13 +367,16 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.ID, using = "addShipToAddressFormSave")
 	public WebElement addShipToAddButton;
 	
-	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')])[1]")
+	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/main[@class='p3-account__main']/section[@class='container p3-account']/section[@id='p3-all__manage-users']/div[@class='manage-users__flex-container']/div[@class='manage-users__flex-right-section']/div[@class='pageable-items-list manage-users__flex-container-users-tablet']/div[1]")
 	public WebElement ManageUser1;
 
-	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//p[contains(text(),'Email')])[1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='manage-users__flex-right-section']//div[2]//div[1]//div[1]")
 	public WebElement ManageUserEmail;
 	
-	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//p[contains(text(),'Access Rights')])[1]")
+	@FindBy(how = How.XPATH, using = "(//div[@class='manage-users__user-table-cell manage-users__user-table-role-cell'])[1]")
+	public WebElement ManageUserRole1;
+
+	@FindBy(how = How.XPATH, using = "(//div[@class='manage-users__user-table-cell manage-users__user-table-rights-cell'])[1]")
 	public WebElement ManageUserAccessRights;
 
 	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//p[contains(text(),'Status')])[1]")
@@ -484,10 +487,10 @@ public class ProfilePage extends BaseClass{
 	@FindBy(how = How.ID, using = "manageUserFormSave")
 	public WebElement ManageUserSaveButton;
 	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Deactivate User?')]")
+	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__deactivate-user-m']//h1[@class='p3-account__heading-3 p3-mb-10'][normalize-space()='Deactivate User?']")
 	public WebElement ManageUserDeactiveUserHeading;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Doing this will prevent customer')]")
+	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Doing this will prevent customer aayush123@mailina')]")
 	public WebElement ManageUserDeactiveUserText;
 	
 	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__deactivate-user']//button[contains(text(),'Deactivate')]")

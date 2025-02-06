@@ -1,4 +1,4 @@
-@Smoke @Regression @ATC039-3 @UserFiltering @ManageUsersEditSingleUser
+@Smoke @Regression @ATC0122 @UserFiltering @ManageUsersEditSingleUser
 Feature: ATC122 Manage Users Edit Single User
 
   Scenario: Verification User Filtering

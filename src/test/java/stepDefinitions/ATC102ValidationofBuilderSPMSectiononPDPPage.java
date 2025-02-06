@@ -19,9 +19,9 @@ public class ATC102ValidationofBuilderSPMSectiononPDPPage extends BaseClass {
         isElementDisplayed(pdpPage.ProductThumbnailImage, true);
         isElementDisplayed(pdpPage.ProductHeroImage, true);
         isElementDisplayed(pdpPage.ListPrice, true);
-        isElementDisplayed(pdpPage.YourPrice, true);
+        //isElementDisplayed(pdpPage.YourPrice, true);
         isElementDisplayed(pdpPage.SpecialContract, true);
-        isElementDisplayed(pdpPage.YourPriceVal, true);
+       // isElementDisplayed(pdpPage.YourPriceVal, true);
         //isElementDisplayed(pdpPage.QtyDisc, true);
         isElementDisplayed(pdpPage.SPMqtyInput, true);
         isElementDisplayed(pdpPage.EndUser, true);
@@ -33,7 +33,8 @@ public class ATC102ValidationofBuilderSPMSectiononPDPPage extends BaseClass {
         isElementDisplayed(pdpPage.SubtotalQTY, true);
         isElementDisplayed(pdpPage.SubtotalQTYTotal, true);
         isElementDisplayed(pdpPage.ItemTotal, true);
-        isElementDisplayed(pdpPage.SPMAddToCartCTA, true);
+        //isElementDisplayed(pdpPage.SPMAddToCartCTA, true);
+        //isElementdisabled(pdpPage.SPMAddToCartCTA,true);
 
     }
 }

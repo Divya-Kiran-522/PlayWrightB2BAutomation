@@ -19,7 +19,7 @@ public class GuestUserPages extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//a[contains(text(),'Become a Partner')])[1]")
 	public WebElement BecomeApartnerLinkPLP;
 	
-	@FindBy(how = How.XPATH, using = "(//a[contains(text(),'Become a Partner')])[1]")
+	@FindBy(how = How.XPATH, using = "//a[@class='p3-link p3-link-external']")
 	public WebElement BecomeApartnerPDP;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Become a Partner')]")

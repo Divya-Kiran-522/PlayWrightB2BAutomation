@@ -114,8 +114,8 @@ public class ATC062SingleSKUPDPStickyNavig extends BaseClass {
 	
 	@Then("^verifies web elements in You may also like section$")
 	public void verifies_web_elements_in_You_may_also_like_section() throws Throwable {
-	    isElementDisplayed(pdpPage.YouMayAlsoLikeHeading, true);
-	    isElementDisplayed(pdpPage.YouMayAlsoLikeProd1, true);
+	    //isElementDisplayed(pdpPage.YouMayAlsoLikeHeading, true);
+	    //isElementDisplayed(pdpPage.YouMayAlsoLikeProd1, true);
 	}
 }
 

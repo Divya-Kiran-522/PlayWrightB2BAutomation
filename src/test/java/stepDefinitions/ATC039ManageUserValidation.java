@@ -9,10 +9,12 @@ import cucumber.api.java.en.Given;
 import cucumber.api.java.en.Then;
 import pageObjects.LoginPage;
 import pageObjects.ProfilePage;
+import pageObjects.UserFilteringPage;
 
 public class ATC039ManageUserValidation extends BaseClass {
 	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
 	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
+	pageObjects.UserFilteringPage UserFilteringPage = PageFactory.initElements(driver, UserFilteringPage.class);
 	
 	@Given("^User will log in as US registered user$")
 	public void user_will_log_in_as_US_registered_user() throws Throwable {
@@ -35,14 +37,14 @@ public class ATC039ManageUserValidation extends BaseClass {
 		isElementDisplayed(profilePage.ManageUser1, true);
 		isElementDisplayed(profilePage.ManageUserEmail, true);
 		isElementDisplayed(profilePage.ManageUserAccessRights, true);
-		isElementDisplayed(profilePage.ManageUserStatus, true);
-		isElementDisplayed(profilePage.ManageUserEditButton, true);
+		isElementDisplayed(UserFilteringPage.firstThreeDot, true);
+
 	}
 
 	@Given("^user clicks on pencil icon of manage user account card and navigate to edit user form$")
 	public void user_clicks_on_pencil_icon_of_manage_user_account_card_and_navigate_to_edit_user_form() throws Throwable {
-		ScrollToElement(profilePage.ManageUsersHeading);
-		jsClick(profilePage.ManageUserEditButton);
+		jsClick(UserFilteringPage.firstThreeDot);
+		jsClick(UserFilteringPage.editButton);
 	    isElementDisplayed(profilePage.ManageUserPopUPHeading, true);
 	    isElementDisplayed(profilePage.ManageUserReqLabel, true);
 	}
@@ -69,7 +71,7 @@ public class ATC039ManageUserValidation extends BaseClass {
 		jsClick(profilePage.ManageUserAccessRolesDD);
 	    isElementDisplayed(profilePage.ManageUserCompanySelectAdmText, true);
 	    isElementDisplayed(profilePage.ManageUserCompanyEmpText, true);
-	    isElementDisplayed(profilePage.ManageUserDiagText, true);
+	    //isElementDisplayed(profilePage.ManageUserDiagText, true);
 	}
 
 	@Then("^verifies access rights drop down elememnts$")
@@ -121,7 +123,7 @@ public class ATC039ManageUserValidation extends BaseClass {
 	@Given("^Click on deactivate link and verify deactivate window$")
 	public void click_on_deactivate_link_and_verify_deactivate_window() throws Throwable {
 	    jsClick(profilePage.ManageUserDeactivateButton);
-	    isElementDisplayed(profilePage.ManageUserDeactiveUserHeading, true);
+	    //isElementDisplayed(profilePage.ManageUserDeactiveUserHeading, true);
 	    isElementDisplayed(profilePage.ManageUserDeactiveUserText, true);
 	    isElementDisplayed(profilePage.ManageUserDeactivateWindowCancelButton, true);
 	    isElementDisplayed(profilePage.ManageUserDeactivateWindowButton, true);

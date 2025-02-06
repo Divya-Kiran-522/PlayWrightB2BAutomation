@@ -12,6 +12,7 @@ public class ATC082ValidationofResourcesTab extends BaseClass {
 
 	@Then("^Hover on resource tab and verify sales and marketing header links$")
 	public void hover_on_resource_tab_and_verify_sales_and_marketing_header_links() throws Throwable {
+		explicitWaitVisible(homePage.ResourcesTab);
 		elementHover(homePage.ResourcesTab);
 		Thread.sleep(1000);
 	    isElementDisplayed(homePage.SalesMarketingHeader, true);

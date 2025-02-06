@@ -1,4 +1,4 @@
-@Regression @High @TC081
+@Regression @High @ATC081 @HeaderValidation
 Feature: ATC081 myQ Connectivity Solutions header tab validation
 
 Scenario: myq Smart Home header link validation

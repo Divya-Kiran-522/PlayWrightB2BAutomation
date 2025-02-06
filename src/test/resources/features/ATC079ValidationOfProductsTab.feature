@@ -1,4 +1,4 @@
-@Regression @High @TC079
+@Regression @High @ATC079 @HeaderValidation
 Feature: ATC079 Products Tab header validation
 
 Scenario: GDO header link validation

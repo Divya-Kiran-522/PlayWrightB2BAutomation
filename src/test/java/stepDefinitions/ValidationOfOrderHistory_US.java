@@ -27,12 +27,12 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 	
 	@Given("^User clicks on Order Status link in Homepage$")
 	public void user_clicks_on_Order_Status_link_in_Homepage() throws Throwable {
-	  elementHover(homePage.ProfileMenu);
-	  Thread.sleep(3000);
-	  actions.moveToElement(homePage.Orderstatuslink).build().perform();
-	  Thread.sleep(2000);
-	  jsClick(homePage.Orderstatuslink);
-	  Thread.sleep(3000);
+		Thread.sleep(3000);
+		//isElementDisplayed(homePage.HeaderbannerOrderstatus,true);
+		actions.moveToElement(homePage.HeaderbannerOrderstatus).build().perform();
+		explicitWaitClick(homePage.HeaderbannerOrderstatus);
+		Thread.sleep(2000);
+		jsClick(homePage.HeaderbannerOrderstatus);
 
 	}
 

@@ -255,13 +255,13 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Left')]")
 	public WebElement HostHanding;
 	
-	@FindBy(how = How.XPATH, using = "//div[@id='modifications1']")
+	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='configure']/div[@id='configure_accordion_item-divdatagroupconfigure']/div[@id='divdatagroupconfigure']/div[@id='modifications1']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__open']/div[@class='p3-dropdown__button']/span[1]")
 	public WebElement Modification1;
 
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]")
 	public WebElement ModificationDD;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='modifications1']/div/ul/li[1]")
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'SOLENOID BRAKE MOD, DAMP ENV')]")
 	public WebElement Option1;
 
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'AUX. OPEN/CLOSE LIMITS W/WIRE')]")
@@ -271,10 +271,10 @@ public class PDPPage extends BaseClass{
 	public WebElement Option3;
 
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='modifications2']/div/div")
+	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='configure']/div[@id='configure_accordion_item-divdatagroupconfigure']/div[@id='divdatagroupconfigure']/div[@id='modifications2']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight ']/div[1]")
 	public WebElement Modification2;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='modifications2']/div/ul/li/label")
+	@FindBy(how = How.XPATH, using = "//label[@for='modifications2-65-12729']//span[@class='variant-config-content p3-dropdown__item-content--container']")
 	public WebElement Modification2Option1;
 	
 	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Damp Environment')]")
@@ -286,10 +286,10 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_N4']//div)[1]")
 	public WebElement TSafetyDeviceN4DD;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_N4']//li)[1]")
+	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-UN4 N4 MONITORED PHOTO EYE')]")
 	public WebElement TSafetyDeviceN4Label1;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Door Height')]")
+	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Up to 8 Ft')]")
 	public WebElement TDoorHeight;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
@@ -396,7 +396,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Template Saved')]")
 	public WebElement TemplateToastMsg;
 
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'List Price')]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--flex-row p3-referenced-section__pricing-container--prices']")
 	public WebElement ListPrice;
 
 	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Your Price')]")
@@ -463,7 +463,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'List price: add to cart to see your price.')]")
 	public WebElement SPMListPriceText;
 
-	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
+	@FindBy(how = How.XPATH, using = "//button[@id='addGroupToCartButton']")
 	public WebElement SPMAddToCartCTA;
 
 	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")

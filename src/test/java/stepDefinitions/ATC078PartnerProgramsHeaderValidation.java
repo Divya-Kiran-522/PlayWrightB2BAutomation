@@ -12,7 +12,8 @@ public class ATC078PartnerProgramsHeaderValidation extends BaseClass {
 
 	@Then("^verify Partner connect header$")
 	public void verify_Partner_connect_header() throws Throwable {
-	    elementHover(homePage.PartnerProgramsTab);
+	    explicitWaitVisible(homePage.PartnerProgramsTab);
+		elementHover(homePage.PartnerProgramsTab);
 	    isElementDisplayed(homePage.AboutPconnectLink, true);
 	    jsClick(homePage.AboutPconnectLink);
 	    verifypageURL("/partnerconnect");
@@ -20,6 +21,7 @@ public class ATC078PartnerProgramsHeaderValidation extends BaseClass {
 
 	@Then("^click on About Partner Connect link and verify page$")
 	public void click_on_About_Partner_Connect_link_and_verify_page() throws Throwable {
+		isElementDisplayed(homePage.PartnerCnctHeading,true);
 	    
 	}
 

@@ -12,7 +12,8 @@ public class ATC079ValidationOfProductsTab extends BaseClass {
 
 	@Then("^Hover on product tab and verify GDO header link$")
 	public void hover_on_product_tab_and_verify_GDO_header_link() throws Throwable {
-	    elementHover(homePage.ProductTab);
+	    explicitWaitVisible(homePage.ProductTab);
+		elementHover(homePage.ProductTab);
 	    jsClick(homePage.GDOLink);
 	}
 

@@ -1,4 +1,4 @@
-@Regression @High @TC080
+@Regression @High @ATC080 @HeaderValidation
 Feature: ATC080 Parts Tab header validation
 
 Scenario: GDO Parts header link validation

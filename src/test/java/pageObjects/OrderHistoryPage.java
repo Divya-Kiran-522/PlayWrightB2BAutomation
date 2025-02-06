@@ -38,11 +38,11 @@ public class OrderHistoryPage extends BaseClass{
 	@FindBy(how = How.ID, using = "search-go")
 	public WebElement OrderHistoryGoButton;
 	
-	@FindBy(how = How.XPATH, using = "//body/div[2]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[3]/span[1]")
+	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'View Details')])[1]")
 	public WebElement OrderHistoryViewDetails;
 
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/div[1]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[3]")
-	public WebElement OrderHistoryToggel;
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/section[1]/main[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[3]/div[1]")
+	public WebElement OrderHistoryViewDetailsToggel;
 
 
 	@FindBy(how = How.XPATH, using = "//li[@data-status='CREATED' and @class='p3-page-order-history__filter-item']")

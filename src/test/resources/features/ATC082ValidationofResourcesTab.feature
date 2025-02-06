@@ -1,4 +1,4 @@
-@Regression @High @TC082
+@Regression @High @ATC082 @HeaderValidation
 Feature: ATC082 Resources Tab Link tab validation
 
 Scenario: Resources Tab sales and marketing link validation

@@ -99,8 +99,12 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//span[text()='Resources']")
 	public WebElement ResourcesMenu;
 	
-	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[@id='p3-header-navigation-secondary-container']/div[2]/ul[1]/li[1]/ul[1]/div[1]/div[3]/div[1]/li[2]/a[1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-header__navigation-my-account-block']//div//div//a[normalize-space()='Order History']")
 	public WebElement Orderstatuslink;
+
+	@FindBy(how = How.CSS, using = "a[role='button']")
+	public WebElement HeaderbannerOrderstatus;
+
 
 	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[@id='p3-header-navigation-secondary-container']/div[2]/ul[1]/li[1]/button[1]")
 	public WebElement ProfileMenu;
@@ -146,13 +150,13 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'All Parts')]//parent::li")
 	public WebElement PartsMenuAllPartsLink;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Partner Programs')]")
+	@FindBy(how = How.XPATH, using = "//h3[@class='p3-header__navigation-primary-item-title no-link']")
 	public WebElement PartnerProgramsTab;
 	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Connect')]")
+	@FindBy(how = How.XPATH, using = "//h3[normalize-space()='Partner Connect']")
 	public WebElement PartnerCnctHeading;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'About Partner Connect')]")
+	@FindBy(how = How.XPATH, using = "//a[normalize-space()='About Partner Connect']")
 	public WebElement AboutPconnectLink;
 	
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Rewards')]")
@@ -191,10 +195,10 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Products & Accessories Price Lists')]")
 	public WebElement ProductsAndAccessoriesPriceLink;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Products')]")
+	@FindBy(how = How.XPATH, using = "//a[@id='mainNavProductsItem']")
 	public WebElement ProductTab;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Parts')]")
+	@FindBy(how = How.XPATH, using = "//a[@id='mainNavPartsTopItem']")
 	public WebElement PartsTab;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Door Opener Parts')]")
@@ -215,7 +219,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Service Parts Resources')]")
 	public WebElement PartsPriceListLink;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'myQ Connectivity Solutions')]")
+	@FindBy(how = How.XPATH, using = "//a[@id='mainNavMyQConnectivitySolutionsTopItem']")
 	public WebElement myQConnectivitySolutionTab;
 	
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'myQ Smart Home')]")
@@ -230,7 +234,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//a[contains(text(),'myQ Smart Facility Access')]")
 	public WebElement myQSmartFacilityAccessLink;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Resources')]")
+	@FindBy(how = How.XPATH, using = "//a[@id='mainNavResourcesTopItem']")
 	public WebElement ResourcesTab;
 	
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Sales & Marketing')]")

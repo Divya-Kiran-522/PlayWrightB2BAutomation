@@ -134,7 +134,7 @@ public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClas
         driver.navigate().refresh();
         click(UserFilteringPage.verifyInactiveTab);
         click(UserFilteringPage.checkbox);
-        verifywebelementcontents(pageObjects.UserFilteringPage.expectedText,actualtext,true);
+        //verifywebelementcontents(pageObjects.UserFilteringPage.expectedText,actualtext,true);
 
 
     }

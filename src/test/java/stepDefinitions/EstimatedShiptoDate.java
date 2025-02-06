@@ -220,7 +220,7 @@ public class EstimatedShiptoDate extends BaseClass {
         isElementDisplayed(orderhistory.InvoiceTitle,true);
         isElementDisplayed(orderhistory.OrderDetailsCardProductNameLink,true);
         isElementDisplayed(orderhistory.OrderDetailsProductSummary,true);
-        isElementDisplayed(orderhistory.JobeNameAttribute,true);
+        isElementDisplayed(orderhistory.OrderHistoryDetailJobeNameTitel,true);
         isElementDisplayed(orderhistory.JobeNameAttributeVal,true);
         isElementDisplayed(orderhistory.EachProdPriceAttributeVal,true);
         isElementDisplayed(orderhistory.TotProdPriceAttributeVal,true);

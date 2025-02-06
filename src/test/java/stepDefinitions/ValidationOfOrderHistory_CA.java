@@ -21,7 +21,9 @@ public class ValidationOfOrderHistory_CA extends BaseClass {
 
 	@Given("^User navigates to first order in the order history page$")
 	public void user_navigates_to_first_order_in_the_order_history_page() throws Throwable {
-	    click(orderHistoryPage.OrderHistoryViewDetails);
+	    isElementDisplayed(orderHistoryPage.OrderHistoryViewDetails,true);
+		//action.moveToElement(orderHistoryPage.OrderHistoryViewDetails).click();
+		jsClick(orderHistoryPage.OrderHistoryViewDetails);
 
 	}
 

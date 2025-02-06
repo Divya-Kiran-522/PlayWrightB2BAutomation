@@ -32,7 +32,8 @@ public class SmokeHeaderMenuVerifications extends BaseClass {
 	   
 	   @Then("^User verifies LiftMaster Logo$")
 	   public void user_verifies_LiftMaster_Logo() throws Throwable {
-	       isElementDisplayed(homepage.LiftMasterLogo, true);
+	       explicitWaitVisible(homepage.LiftMasterLogo);
+		   isElementDisplayed(homepage.LiftMasterLogo, true);
 	   }
 
 	   @Then("^User verifies Search TextBox$")

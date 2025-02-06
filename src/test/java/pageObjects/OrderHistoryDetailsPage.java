@@ -40,11 +40,13 @@ public class OrderHistoryDetailsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[1]/div[3]/div[1]/div[4]/div[1]")
 	public WebElement DeliveryMethodsVal;
 	
-	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/section[1]/div[3]")
-	public WebElement OrderDetailCardTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-order-details__items-list'][1]//h4")
-	public WebElement OrderDetailCardProductIndex;
+	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-history__order-item'][normalize-space()='Product'])[1]")
+	public WebElement OrderDetailProductCardTitle;
+
+	//div[@id='expanded-wrapper-55882516']//div[@class='p3-page-order-history__order-row--header p3-page-order-history__text-bold p3-page-order-history__view-mode--all']//div[@class='p3-page-order-history__order-item center']
+
+	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-history__order-item center'])[1]")
+	public WebElement OrderDetailOrShippedQTYTitle;
 	
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/div[4]/div[1]/section[1]/div[3]/div[2]/a[1]")
 	public WebElement OrderDetailsCardProductNameLink;
@@ -52,8 +54,11 @@ public class OrderHistoryDetailsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/div[4]/div[1]/section[1]/div[3]/div[2]/div[1]/div[1]")
 	public WebElement OrderDetailsProductSummary;
 	
-	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/section[1]/div[3]/div[2]/div[5]")
-	public WebElement QTYRequestedAttribute;
+	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-history__order-item'][normalize-space()='Price'])[1]")
+	public WebElement OrderDetailsPriceTitle;
+
+	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-history__order-item'][normalize-space()='Price'])[1]")
+	public WebElement NoOrderDetailsPriceTitle;
 	
 	@FindBy(how = How.XPATH, using = "((//ul[@class='p3-page-order-details__items-list'])[1]//span[contains(text(),'QTY Requested:')]//following-sibling::span)[1]")
 	public WebElement QTYRequestedAttributeVal;
@@ -70,8 +75,8 @@ public class OrderHistoryDetailsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/section[1]/div[3]/div[4]/div[2]")
 	public WebElement EachProdPriceAttributeVal;
 	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-details__items-list'][1]//span[contains(text(),'Job Name:')][1])")
-	public WebElement JobeNameAttribute;
+	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-history__order-item'])[2]")
+	public WebElement OrderHistoryDetailJobeNameTitel;
 	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-order-details__items-list'][1]//span[@class='p3-page-order-details__items-item-col p3-page-order-details__text-normal p3-text__neutral-4'][2][1])")
 	public WebElement JobeNameAttributeVal;
 	
@@ -84,7 +89,7 @@ public class OrderHistoryDetailsPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Items')]")
 	public WebElement OrderDetailPageItems;
 	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Order #')]")
+	@FindBy(how = How.XPATH, using = "//ul[@class='p3-page-order-history__orders']//li[1]")
 	public WebElement OrderDetailPageTitle;
 
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-order-details__est_ship'][1]")

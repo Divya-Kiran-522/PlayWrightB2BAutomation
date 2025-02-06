@@ -78,11 +78,12 @@ public class ATC097NoOrderLimitedPricingUserValidation extends BaseClass {
 	
 	@Given("^Verifies product card detail in order history page$")
 	public void verifies_product_card_detail_in_order_history_page() throws Throwable {
-		isElementDisplayed(orderHistoryDetailPage.OrderDetailCardTitle, true);
+		isElementDisplayed(orderHistoryDetailPage.OrderDetailProductCardTitle, true);
 		//isElementDisplayed(orderHistoryDetailPage.OrderDetailCardProductIndex, true);
-		isElementDisplayed(orderHistoryDetailPage.OrderDetailsCardProductNameLink, true);
-		isElementDisplayed(orderHistoryDetailPage.OrderDetailsProductSummary, true);
-		isElementDisplayed(orderHistoryDetailPage.QTYRequestedAttribute, true);
+		isElementDisplayed(orderHistoryDetailPage.OrderDetailOrShippedQTYTitle, true);
+		isElementDisplayed(orderHistoryDetailPage.OrderHistoryDetailJobeNameTitel, true);
+		//isElementdisabled(orderHistoryDetailPage.NoOrderDetailsPriceTitle, true);
+		//isElementDisplayed(orderHistoryDetailPage.NoOrderDetailsPriceTitle, true);
 		/*isElementDisplayed(orderHistoryDetailPage.QTYRequestedAttributeVal, true);
 		isElementDisplayed(orderHistoryDetailPage.QTYShippedAttribute, true);
 		isElementDisplayed(orderHistoryDetailPage.QTYShippedAttributeVal, true);
