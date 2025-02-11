@@ -5,7 +5,7 @@ Scenario: Validating order history page
 
 Given User will log in as US registered Payment Term user
 And User verify log in is successful
-Given User clicks on Order Status link in Homepage
+And User clicks on Order Status link in Homepage
 And Verify page by URL "my-account/orders"
 And Verify Page by title "LiftMaster Partner Portal"
 And Verfies order history heading

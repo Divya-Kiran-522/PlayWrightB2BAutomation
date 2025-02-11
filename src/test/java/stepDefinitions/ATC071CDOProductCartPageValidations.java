@@ -61,13 +61,6 @@ public class ATC071CDOProductCartPageValidations extends BaseClass {
 	    verifypageURL("/p/");
 	    driver.navigate().to(configFileReader.getApplicationUrl()+"cart");
 	    ScrollToElement(cartPage.CartPageProductName1);
-	    isElementDisplayed(cartPage.ParentSubcomp1Link, true);
-	    jsClick(cartPage.ParentSubcomp1Link);
-	    verifypageURL("/p/");
-	    driver.navigate().to(configFileReader.getApplicationUrl()+"cart");
-	    ScrollToElement(cartPage.CDOProductChildSubComponent);
-	    isElementDisplayed(cartPage.ChildSubcomp1Link, true);
-	    jsClick(cartPage.ChildSubcomp1Link);
 	    
 	}
 

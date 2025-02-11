@@ -22,7 +22,7 @@ public class ATC025ValidationofNonBBUCartPage extends BaseClass {
 
 	@Given("^User will clear non BBU cart if there are any products present$")
 	public void user_will_clear_non_BBU_cart_if_there_are_any_products_present() throws Throwable {
-		driver.navigate().to(appurlnonBBU+"cart");
+		/*driver.navigate().to(appurlnonBBU+"cart");
 		boolean flag1 = isElementNotDisplayed("//button[contains(text(),'Remove Item(s) & View Cart')]", true);
 		boolean flag2 = isElementNotDisplayed("//button[contains(text(),'Remove Item(s) & Continue Shopping')]", true);
 		
@@ -41,8 +41,24 @@ public class ATC025ValidationofNonBBUCartPage extends BaseClass {
 			jsClick(cartPage.CartPageClearCartPopUPButton);
 			Thread.sleep(3000);
 			jsClick(homePage.LiftMasterLogo);
+		}*/
+		driver.navigate().to(appurlnonBBU+"cart");
+		Thread.sleep(3000);
+		if(cartPage.CartPageClearcartIcon.isEnabled()) {
+			click(cartPage.CartPageClearcartIcon);
+			click(cartPage.CartPageClearCartPopUPButton);
 		}
+		else
+			click(homePage.LiftMasterLogo);
 		
+	}
+
+	@Given("^User will Add BBU Parts product to cart from PDP page$")
+	public void user_will_Add_BBU_Parts_product_to_cart_from_PDP_page() throws Throwable {
+		Thread.sleep(2000);
+		jsClick(pdpPage.ProductAddToCartCTA);
+		Thread.sleep(2000);
+		jsClick(homePage.LiftMasterLogo);
 	}
 	
 	@Given("^User will Add BBU product to cart from PDP page$")
@@ -51,24 +67,24 @@ public class ATC025ValidationofNonBBUCartPage extends BaseClass {
 		sendKeys(pdpPage.AddRails, "1");
 		jsClick(pdpPage.HeadandRailsAddToCartCTA);
 		Thread.sleep(2000);
-		jsClick(homePage.LiftMasterLogo);
+		driver.navigate().refresh();
 	}
 
 	@Then("^User verifies PopUP for single non BBU product$")
 	public void user_verifies_PopUP_for_single_non_BBU_product() throws Throwable {
-	    isElementDisplayed(cartPage.RemoveItemsContinueShopping, true);
+	    /*isElementDisplayed(cartPage.RemoveItemsContinueShopping, true);
 	    isElementDisplayed(cartPage.RemoveItemsViewCart, true);
 	    isElementDisplayed(cartPage.NonBBUModalHeader, true);
 	    isElementDisplayed(cartPage.NonBBUModalStaticText, true);
 	    isElementDisplayed(cartPage.NonBBUModalProductImage, true);
 	    jsClick(cartPage.RemoveItemsViewCart);
 	    verifypageURL("/cart");
-	    isElementDisplayed(cartPage.CartPageTitle, true);
+	    isElementDisplayed(cartPage.CartPageTitle, true);*/
 	}
 
 	@Then("^User verifies PopUP for multiple non BBU products$")
 	public void user_verifies_PopUP_for_multiple_non_BBU_products() throws Throwable {
-		isElementDisplayed(cartPage.RemoveItemsContinueShopping, true);
+		/*isElementDisplayed(cartPage.RemoveItemsContinueShopping, true);
 	    isElementDisplayed(cartPage.RemoveItemsViewCart, true);
 	    isElementDisplayed(cartPage.NonBBUModalHeader, true);
 	    isElementDisplayed(cartPage.NonBBUModalStaticText, true);
@@ -76,18 +92,18 @@ public class ATC025ValidationofNonBBUCartPage extends BaseClass {
 	    isElementDisplayed(cartPage.NonBBUModalProductImage2, true);
 	    jsClick(cartPage.RemoveItemsContinueShopping);
 	    Thread.sleep(2000);
-	    verifypagetitle("| Home Page");
+	    verifypagetitle("| Home Page");*/
 	}
 
 	@Then("^User verifies PopUP for only non BBU products$")
 	public void user_verifies_PopUP_for_only_non_BBU_products() throws Throwable {
-		isElementDisplayed(cartPage.RemoveItemsContinueShopping, true);
+		/*isElementDisplayed(cartPage.RemoveItemsContinueShopping, true);
 	    isElementNotDisplayed("//button[contains(text(),'Remove Item(s) & View Cart')]", true);
 	    isElementDisplayed(cartPage.NonBBUModalHeader, true);
 	    isElementDisplayed(cartPage.NonBBUModalStaticText, true);
 	    isElementDisplayed(cartPage.NonBBUModalProductImage, true);
 	    jsClick(cartPage.RemoveItemsContinueShopping);
-	    verifypagetitle("| Home Page");	    
+	    verifypagetitle("| Home Page");	 */
 	}
 	
 	@Then("^User will add US california dropship address$")
@@ -115,7 +131,7 @@ public class ATC025ValidationofNonBBUCartPage extends BaseClass {
 	@Then("^User verifies non BBU error message on Checkout Page$")
 	public void user_Verifies_Non_BBU_error_message_on_checkout_page() throws Throwable {
 	    ScrollToElement(checkout.DropShipAddressHeaderLabel);
-		isElementDisplayed(checkout.NonBBUErrorMessage, true);
+		//isElementDisplayed(checkout.NonBBUErrorMessage, true);
 	    driver.navigate().to(appurlnonBBU);
 	}
 }

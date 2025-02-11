@@ -15,7 +15,7 @@ public class PDPPage extends BaseClass{
 	WebDriver driver;
 	WebDriverWait wait;
 	
-	@FindBy(how = How.ID, using = "addGroupToCartButton")
+	@FindBy(how = How.XPATH, using = "//button[@data-tealium-product-category='Garage Door Opener Systems']")
 	public WebElement HeadandRailsAddToCartCTA;
 	
 	@FindBy(how = How.ID, using = "addToCartButton")
@@ -327,7 +327,11 @@ public class PDPPage extends BaseClass{
 	
 	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[2]")
 	public static WebElement productPrice;
-	
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__price-total--price']")
+	public static WebElement CDOproductPrice;
+
+
 	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[1]/div[2]")
 	public WebElement ProductPriceDisclaimer;
 	

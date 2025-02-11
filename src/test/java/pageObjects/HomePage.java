@@ -78,7 +78,7 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[@class='p3-footer__copyright col-xs-12 col-lg-6']")
 	public WebElement FooterCopyright;
 	
-	@FindBy(how = How.XPATH, using = "//img[@alt='LiftMaster']")
+	@FindBy(how = How.XPATH, using = "//img[@class='p3-header__navigation-logo']")
 	public WebElement LiftMasterLogo;
 	
 	@FindBy(how = How.TAG_NAME, using = "atomic-search-box")

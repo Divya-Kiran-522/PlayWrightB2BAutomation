@@ -25,14 +25,10 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 
 	Actions actions = new Actions(driver);
 	
-	@Given("^User clicks on Order Status link in Homepage$")
+	@Then("^User clicks on Order Status link in Homepage$")
 	public void user_clicks_on_Order_Status_link_in_Homepage() throws Throwable {
-		Thread.sleep(3000);
-		//isElementDisplayed(homePage.HeaderbannerOrderstatus,true);
-		actions.moveToElement(homePage.HeaderbannerOrderstatus).build().perform();
-		explicitWaitClick(homePage.HeaderbannerOrderstatus);
-		Thread.sleep(2000);
-		jsClick(homePage.HeaderbannerOrderstatus);
+
+		driver.navigate().to(configFileReader.getApplicationUrl()+"/my-account/orders");
 
 	}
 

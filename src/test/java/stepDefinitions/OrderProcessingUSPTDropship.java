@@ -2,6 +2,7 @@ package stepDefinitions;
 
 import java.util.Properties;
 
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -36,10 +37,11 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 	
 	@And("^Click on CheckoutCTA on Pop Up$")
 	public void Click_on_CheckoutCTA_on_Pop_Up() throws Throwable {
+		JavascriptExecutor jse = (JavascriptExecutor) driver;
+		jse.executeScript("document.body.style.zoom='95%'");
 		Thread.sleep(4000);
-		ScrollToElement(pdpPage.CDOPopUPNOButton);
+		jsClick(pdpPage.CDOPopUPNOButton);
 		Thread.sleep(4000);
-		click(pdpPage.CDOPopUPNOButton);
 		driver.navigate().refresh();
 	}
 

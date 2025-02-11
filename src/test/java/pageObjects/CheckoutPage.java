@@ -49,7 +49,7 @@ public class CheckoutPage extends BaseClass{
 	@FindBy(how = How.ID, using = "paymentDetailsFormSave")
 	public WebElement PaymentSectionSaveButton;
 	
-	@FindBy(how = How.ID, using = "checkoutPlaceOrder")
+	@FindBy(how = How.XPATH, using = "//button[@id='summaryStepPlaceOrderBtn']")
 	public WebElement CheckoutStickyPlaceOrderButton;
 	
 	@FindBy(how = How.NAME, using = "JobName")

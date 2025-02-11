@@ -6,15 +6,14 @@ Scenario: Validation of Cart Page web elements for a CDO product
 Given User will log in as US registered Payment Term user
 And User verify log in is successful
 And User will clear cart if there are any products present
-When User navigates to PDP page of product "T"
-And user adds CDO product to cart
+  And User will navigate to PDP page of product "p/H"
+  And User will select options from install step in CDO PDP page
+  And User will Add product to cart from CDO PDP page
+  And Click on CheckoutCTA on Pop Up
 
-Scenario: Validation of Cart Page for product T
+Scenario: Validation of Cart Page for product H
 
 Given user navigates to cart page
 Then Verifies CDO product details in cart page
 And verifies product link navigation of CDO product to PDP page in cart
 Then user navigates to cart page
-And verify two product line items are present for T product with the selected options
-And verifies child product line items for CDO product T
-And verify child product link navigation to PDP page

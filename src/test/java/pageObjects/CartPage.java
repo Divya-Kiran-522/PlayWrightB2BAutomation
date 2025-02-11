@@ -19,7 +19,7 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.CLASS_NAME, using = "p3-page-cart__heading-title")
 	public WebElement CartPageTitle;
 	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Remove Item(s) & Continue Shopping')]")
+	@FindBy(how = How.XPATH, using = "//a[normalize-space()='Continue shopping']")
 	public WebElement RemoveItemsContinueShopping;
 	
 	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Remove Item(s) & View Cart')]")

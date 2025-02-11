@@ -1,4 +1,4 @@
-@Regression @High @TC044
+@Regression @High @ATC044
 Feature: ATC044 OrderManagement Page validations
 
 Scenario: Verifying web elements in order management page

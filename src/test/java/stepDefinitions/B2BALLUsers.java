@@ -198,8 +198,8 @@ public class B2BALLUsers extends BaseClass {
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
 		driver.switchTo().frame("loginForm");
-	   sendKeys(loginpage.userName, "Divya.kiran@yahoo.com");
-	   sendKeys(loginpage.password, "Test@123");
+	   sendKeys(loginpage.userName, "automationusernonbbu@mailinator.com");
+	   sendKeys(loginpage.password, "12341234");
 	   jsClick(loginpage.signinButton);
 		Thread.sleep(2000);
 	

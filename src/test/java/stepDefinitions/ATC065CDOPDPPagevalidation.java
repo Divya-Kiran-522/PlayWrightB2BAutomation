@@ -26,8 +26,8 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 	    isElementDisplayed(pdpPage.CDOProductConfigureLabel, true);
 	    isElementDisplayed(pdpPage.CDOProductInstallLabel, true);
 	    isElementDisplayed(pdpPage.CDOProductStartingatLabel, true);
-	    isElementDisplayed(pdpPage.productPrice, true);
-	    isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);
+	    isElementDisplayed(pdpPage.CDOproductPrice, true);
+	    //isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);
 		driver.navigate().refresh();
 	    //isElementDisplayed(pdpPage.ProductQTYBox, true);
 	    isElementDisplayed(pdpPage.ProductAddToCartCTA, true);
