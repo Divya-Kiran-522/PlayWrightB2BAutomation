@@ -396,6 +396,25 @@ public class BaseClass {
 			//Reporter.log("Element Not Found" + element + "| Error - " + e);
 		} 
 	}
+
+	public static void B2BsearchElementDisplayed() throws ClassNotFoundException, SQLException, IOException {
+		try {
+			/*WebElement shadowHost = driver.findElement(By.cssSelector(arg1));
+			SearchContext shadowRoot = shadowHost.getShadowRoot();
+			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(arg2));
+			shadowContent.isDisplayed();
+			pageLoadTimeout();*/
+			String cssSelectorForHost1 = ".search-box-item.hydrated";
+			Thread.sleep(1000);
+			SearchContext shadow = driver.findElement(By.cssSelector(".search-box-item.hydrated")).getShadowRoot();
+			Thread.sleep(1000);
+			shadow.findElement(By.cssSelector("input[placeholder='Search']"));
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
+			//Reporter.log("Element Not Found" + element + "| Error - " + e);
+		}
+	}
+
 	
 	public static void searchElementCTA(String val1, String val2, String val3, String val4) throws ClassNotFoundException, SQLException, IOException {
 		try {			

@@ -50,7 +50,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//*[@class='qty-discount-section ']")
 	public WebElement ProductQTYBox;
 
-	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
 	public WebElement SPMProductQTYBox;
 
 	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
@@ -447,7 +447,7 @@ public class PDPPage extends BaseClass{
 	public WebElement SPMPriceTotal;
 
 	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
-	public WebElement SPMOrderedQTY;
+	public WebElement SPMSpecialCTOrderedQTY;
 
 	@FindBy(how = How.XPATH, using = "//tbody/tr[2]/td[6]/input[1]")
 	public WebElement DiscountOrderedQTY2;
@@ -467,7 +467,7 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[contains(text(),'List price: add to cart to see your price.')]")
 	public WebElement SPMListPriceText;
 
-	@FindBy(how = How.XPATH, using = "//button[@id='addGroupToCartButton']")
+	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
 	public WebElement SPMAddToCartCTA;
 
 	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")

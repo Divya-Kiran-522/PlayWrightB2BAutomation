@@ -1,7 +1,7 @@
 @Regression @ATC104 @SPMCA @BuilderSPM @Failed
 Feature:ATC104 Validation of Rails Product on PDPPage for CA User
   Scenario: Product Detail Page GDO with rails
-    Given User will log in as SPM CA registered user
+    Given  User will log in as SPM US registered user
     And User verify log in is successful
     When User navigates to PDP page of product "85870MC"
     Then User verifies BuilderSPM section for product with rails

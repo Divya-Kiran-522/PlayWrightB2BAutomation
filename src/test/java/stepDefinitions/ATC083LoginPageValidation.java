@@ -24,26 +24,41 @@ public class ATC083LoginPageValidation extends BaseClass {
 
 	@Then("^Verify web elements in sign in modal$")
 	public void verify_web_elements_in_sign_in_modal() throws Throwable {
-	    //isElementDisplayed(loginPage.PartnerAccountSignInHeader, true);
-		actions.moveToElement(loginPage.loginform);
+		Thread.sleep(3000);
+		actions.moveToElement(loginPage.loginform).click();
+		driver.switchTo().frame("loginForm");
+		Thread.sleep(2000);
+		actions.moveToElement(loginPage.PartnerAccountSignInHeader);
+		isElementDisplayed(loginPage.PartnerAccountSignInHeader, true);
+		actions.moveToElement(loginPage.userName);
+		isElementDisplayed(loginPage.userName,true);
 		actions.moveToElement(loginPage.password);
+		isElementDisplayed(loginPage.password,true);
 		actions.moveToElement(loginPage.signinButton);
+		isElementDisplayed(loginPage.signinButton,true);
 		actions.moveToElement(loginPage.RememberMeCheckBox);
+		isElementDisplayed(loginPage.RememberMeCheckBox,true);
 		actions.moveToElement(loginPage.ForgotPasswordButton);
+		isElementDisplayed(loginPage.ForgotPasswordButton,true);
+		Thread.sleep(2000);
+		driver.navigate().refresh();
 	}
 
 	@Then("^Verify signup now link$")
 	public void verify_signup_now_link() throws Throwable {
-		ScrollToElement(loginPage.DontHaveAccountLabel);
-		isElementDisplayed(loginPage.SignUpLink, true);
-		isElementDisplayed(loginPage.DontHaveAccountLabel, true);
+		Thread.sleep(2000);
+		ScrollToElement(loginPage.SignUpLabel);
+		isElementDisplayed(loginPage.SignUpLabel, true);
+		isElementDisplayed(loginPage.LMAccountNumberFeild, true);
+		isElementDisplayed(loginPage.StartSignUpBtn, true);
+		isElementDisplayed(loginPage.AuthorizedLMPartnerBtn, true);
+		isElementDisplayed(loginPage.IamonlyinterestedBtn, true);
+
+
 	}
 
 	@Then("^Verify header and footer is displayed in login page$")
 	public void verify_header_and_footer_is_displayed_in_login_page() throws Throwable {
-		ScrollToElement(loginPage.LanguageSelector);
-		isElementDisplayed(homePage.LiftMasterLogo, true);
-	    isElementDisplayed(loginPage.LanguageSelector, true);
 	    ScrollToElement(homePage.PrivacyPolicyFooterLink);
 	    isElementDisplayed(homePage.PrivacyPolicyFooterLink, true);
 	    isElementDisplayed(homePage.PartnerSupportFooterLink, true);
@@ -61,13 +76,13 @@ public class ATC083LoginPageValidation extends BaseClass {
 		driver.switchTo().frame("loginForm");
 		isElementDisplayed(loginPage.ForgotPasswordButton, true);
 		jsClick(loginPage.ForgotPasswordButton);
-		Thread.sleep(2000);
+		Thread.sleep(6000);
 	}
 
 	@Then("^Verify web elements of forgot password PopUP$")
 	public void verify_web_elements_of_forgot_password_PopUP() throws Throwable {
-		actions.moveToElement(loginPage.ForgotPasswordPopUp).click();
-		actions.moveToElement(loginPage.ForgotPasswordPopUp1).click();
+		actions.moveToElement(loginPage.ForgotPasswordDialougebox).contextClick().click();
+		actions.moveToElement(loginPage.ForgotPasswordPopUp1).contextClick().click();
 		Thread.sleep(2000);
 		isElementDisplayed(loginPage.ForgotPwdPopupHeader, true);
 	    isElementDisplayed(loginPage.ForgotPwdPopupReqLabel, true);
@@ -80,17 +95,55 @@ public class ATC083LoginPageValidation extends BaseClass {
 	
 	@Then("^Clicks on sign up now Link$")
 	public void clicks_on_sign_up_now_Link() throws Throwable {
-		jsClick(loginPage.SignUpLink);
-		verifypageURL("/registersplash");
+		click(loginPage.acceptBrowser);
+		Thread.sleep(3000);
+		isElementDisplayed(loginPage.LMAccountNumberFeild, true);
+		sendKeys(loginPage.LMAccountNumberFeild,"111003");
+		Thread.sleep(3000);
+		click(loginPage.StartSignUpActiveBtn);
 	}
 
-	@Then("^Verify web elements in Register spalsh Page$")
-	public void verify_web_elements_in_Register_spalsh_Page() throws Throwable {
+	@Then("^User clicks on interested ordering parts accessories Link$")
+	public void User_clicks_on_interested_ordering_parts_accessories_Link() throws Throwable {
+		click(loginPage.acceptBrowser);
+		Thread.sleep(3000);
+		isElementDisplayed(loginPage.IamonlyinterestedBtn, true);
+		Thread.sleep(3000);
+		click(loginPage.IamonlyinterestedBtn);
+	}
+
+	@Then("^Verify web elements in Registration Page$")
+	public void verify_web_elements_in_Registration_Page() throws Throwable {
 		isElementDisplayed(loginPage.RegisterSplashPageHeading, true);
-	    isElementDisplayed(loginPage.RegisterSplashPageLabel, true);
-	    isElementDisplayed(loginPage.IKnowbtn, true);
-	    isElementDisplayed(loginPage.IdontKnowbtn, true);
-	    isElementDisplayed(loginPage.GuestRegBtn, true);
+	}
+
+	@Then("^user fills all mandatory fields in partner registration page$")
+	public void user_fills_all_mandatory_fields_in_partner_registration_page() throws Throwable {
+		sendKeys(loginPage.PostalCodeTB, "60523");
+		sendKeys(loginPage.FNameandLName, "Automation User");
+		jsClick(loginPage.PositionDD);
+		isElementDisplayed(loginPage.PositionDDOwnerVal, true);
+		isElementDisplayed(loginPage.PositionDDPurchasingVal, true);
+		isElementDisplayed(loginPage.PositionDDSalesVal, true);
+		isElementDisplayed(loginPage.PositionDDBranchVal, true);
+		isElementDisplayed(loginPage.PositionDDMarketingVal, true);
+		isElementDisplayed(loginPage.PositionDDServiceVal, true);
+		isElementDisplayed(loginPage.PositionDDTechVal, true);
+		jsClick(loginPage.PositionDDOwnerVal);
+		jsClick(loginPage.CountryDD);
+		jsClick(loginPage.CountryDDUSVal);
+		sendKeys(loginPage.PrimaryPhoneTB, "1234567890");
+		sendKeys(loginPage.SecondaryPhnTB, "1234567890");
+		sendKeys(loginPage.EmailAddTB, "Automation12345@mailinator.com");
+		sendKeys(loginPage.EmailConfTB, "Automation12345@mailinator.com");
+		sendKeys(loginPage.PasswordTB, "Test@123");
+		sendKeys(loginPage.ConfirmPwbTB, "Test@123");
+		ScrollToElement(loginPage.FNameandLName);
+		// isElementDisplayed(loginPage.ReCaptcha, true);
+		click(loginPage.PrimaryPhoneTB);
+		isElementDisplayed(loginPage.RegFormCancelBtn, true);
+		isElementDisplayed(loginPage.RegFormSignUPBtn, true);
+		loginPage.RegFormSignUPBtn.isEnabled();
 	}
 	
 	@Then("^user enters email address in forgot password text box$")

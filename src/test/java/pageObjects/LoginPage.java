@@ -23,7 +23,7 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//input[@id='signInName']")
 	public WebElement userName;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Do not show again')]")
+	@FindBy(how = How.XPATH, using = "//*[@id=\"onetrust-accept-btn-handler\"]")
 	public WebElement acceptBrowser;
 	
 	@FindBy(how = How.XPATH, using = "//input[@id='password']")
@@ -32,7 +32,7 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//button[@id='next']")
 	public WebElement signinButton;
 	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Partner Account Sign In')]")
+	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Sign Into Your Partner Account')]")
 	public WebElement PartnerAccountSignInHeader;
 	
 	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Connexion au compte partenaire')]")
@@ -53,7 +53,7 @@ public class LoginPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//input[@id='lang-selection-text-es']//parent::label")
 	public WebElement SpanishLang;
 	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Remember me')]")
+	@FindBy(how = How.XPATH, using = "//div[@class = 'rememberme-frame']")
 	public WebElement RememberMeCheckBox;
 	
 	@FindBy(how = How.ID, using = "forgotPassword")
@@ -72,13 +72,13 @@ public class LoginPage extends BaseClass{
 
 	//div[@id='dialog-body__forgot-password']
 
-	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
+	@FindBy(how = How.XPATH, using = "//h4[normalize-space()='Forgot password?']")
 	public WebElement ForgotPwdPopupHeader;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
+	@FindBy(how = How.XPATH, using = "//span[@class='p3-dialog__label form-required-label']")
 	public WebElement ForgotPwdPopupReqLabel;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
+	@FindBy(how = How.XPATH, using = "//p[@class='p3-dialog__message']")
 	public WebElement ForgotPwdPopupText;
 	
 	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']//form[@id='forgottenPwdForm']//input[@id='forgottenPwdEmail']")
@@ -89,19 +89,32 @@ public class LoginPage extends BaseClass{
 
 	//label[@for='forgottenPwdEmail']
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
+	@FindBy(how = How.XPATH, using = "//button[@id='forgottenPwdFormSave']")
 	public WebElement ForgotPwdSendEmailBtn;
 	
-	@FindBy(how = How.XPATH, using = "//*[@id='cboxLoadedContent']")
+	@FindBy(how = How.XPATH, using = "//button[@id='forgottenPwdFormClose']")
 	public WebElement ForgotPwdCancelBtn;
 	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Don’t have an account?')]")
-	public WebElement DontHaveAccountLabel;
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-authentication__signup-inputs-title']")
+	public WebElement SignUpLabel;
 	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Sign up now')]")
-	public WebElement SignUpLink;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Sign up for the LiftMaster Partner Portal')]")
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-authentication__signup-inputs-acc-number-submit']")
+	public WebElement StartSignUpBtn;
+
+	@FindBy(how = How.XPATH, using = "//div[@class='p3-authentication__signup-inputs-acc-number-submit active']")
+	public WebElement StartSignUpActiveBtn;
+
+
+	@FindBy(how = How.XPATH, using = "//input[@id='secureportal.customerNumber']")
+	public WebElement LMAccountNumberFeild;
+
+	@FindBy(how = How.XPATH, using = "//a[normalize-space()='I want to become an authorized LiftMaster partner']")
+	public WebElement AuthorizedLMPartnerBtn;
+
+	@FindBy(how = How.XPATH, using = "//a[contains(text(),'I am only interested in ordering parts and accesso')]")
+	public WebElement IamonlyinterestedBtn;
+
+	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Account Sign up')]")
 	public WebElement RegisterSplashPageHeading;
 	
 	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Does your company already have a LiftMaster partner account')]")

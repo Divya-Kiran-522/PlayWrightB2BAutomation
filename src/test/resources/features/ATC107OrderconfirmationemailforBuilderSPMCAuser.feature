@@ -1,12 +1,12 @@
 @Regression @EmailValidation @ATC107 @BuilderSPM
 Feature: ATC107 Validating order confirmation email and OrderHistory for BuilderSPM CA registered Payment terms user
 
-  Scenario: Validating order confirmation email for BuilderSPM CA registered Payment terms user
+  Scenario: Validating order confirmation email for BuilderSPM US registered Payment terms user
 
-    Given User will log in as SPM CA registered user
+    Given User will log in as SPM US registered user
     And User verify log in is successful
     And User will clear cart if there are any products present
-    When User navigates to PDP page of product "87504R-267MC"
+    When User navigates to PDP page of product "85870MC"
     Then User selects Special Contract on GDO product
     Then User selects rails on GDO product
     And User clicks on Add to Cart CTA for Rails product
@@ -19,10 +19,7 @@ Feature: ATC107 Validating order confirmation email and OrderHistory for Builder
     Then User will fill details in review order section
     And click on place order
     Then User will be redirected to order confirmation page
-    ##And user naviagates to mailinator website
-    ##And navigates to user inbox "automationuserbuilderspmca"
-    ##And verifies email receipt and navigate to mail body
-    ##And verifies web elements in email confirmation body
+
 
   Scenario: Validating order history page and order details page
     Given User clicks on Order Status link in Homepage

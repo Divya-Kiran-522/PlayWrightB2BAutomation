@@ -1,17 +1,17 @@
 @Regression @EmailValidation @ATC106 @BuilderSPM
 Feature: ATC106 Validating order confirmation email and OrderHistory for BuilderSPM US registered Payment terms user
 
-  Scenario: Validating order confirmation email for BuilderSPM US registered Payment terms user
+  Scenario: Validating order confirmation email for BuilderSPM CA registered Payment terms user
 
-    Given User will log in as SPM US registered user
+    Given User will log in as SPM CA registered user
     And User verify log in is successful
-    And User will clear cart if there are any products present
-    And User will navigate to PDP page of product "p/041D9042"
-    And User will Add product to cart from PDP page
-    And User will click on Mini cart flyer
-    And User will proceed to cart page from mini cart flyer
-    When User click on Checkout button in cart page
+    When User navigates to PDP page of product "G893LMMC"
+    Then User selects Special Contract on Accessories product
+    And User clicks on Add to Cart CTA
+    And User clicks on Checkout button on Add to Cart Popup
+    And User click on Checkout button in cart page
     Then User Navigates to Checkout page
+    And I will select ship to delivery address
     And User will select shipping method
     And User will Click on shipping delivery Save button
     Then User will fill details in review order section

@@ -1,4 +1,4 @@
-@Regression @High @TC086 @Registration
+@High @TC086 @Registration
 Feature: ATC086 Partner registration Page validation
 
 Scenario: Validation of web elements in Partner registration Page

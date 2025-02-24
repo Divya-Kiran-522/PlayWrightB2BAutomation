@@ -1,6 +1,6 @@
 @Regression @ATC102 @SPM @BuilderSPM
 Feature: ATC102 Validation of BuilderSPM Section on PDP Page
-  Scenario: Product Detail Page GDO without rails
+  Scenario: Product Detail Page GDO with rails
     Given User will log in as SPM US registered user
     And User verify log in is successful
     When User navigates to PDP page of product "85870MC"
