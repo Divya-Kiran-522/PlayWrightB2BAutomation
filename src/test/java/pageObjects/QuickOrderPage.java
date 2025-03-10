@@ -28,8 +28,12 @@ public class QuickOrderPage extends BaseClass{
 	@FindBy(how = How.CLASS_NAME, using = "current-lang")
 	public WebElement currentCountry;
 	
-	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'Quick Order')]//parent::button")
+	@FindBy(how = How.XPATH, using = "//button[@data-tealium-eyebrow-label= 'Quick Order']")
 	public WebElement QuickOrderPopUP;
+
+	@FindBy(how = How.XPATH, using = "//ul[@class='p3-header__navigation-secondary']//button[@data-tealium-eyebrow-label= 'Quick Order']")
+	public WebElement QuickOrderPopUP1;
+
 	
 	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'QUICK ORDER')]")
 	public WebElement QuickOrderWidgetTitle;

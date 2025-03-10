@@ -344,13 +344,13 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
 	public WebElement CDODoorHeightDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]/span[1]")
 	public WebElement CDOKeywaySizeDD;
 
 	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]")
 	public WebElement CDOKeywaySizeDDSelect;
 
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/ul/li[2]/label/span/span")
+	@FindBy(how = How.XPATH, using = "//label[@for='H_KEYWAY_SIZE-H_KEYWAY_SIZE_1_4']//span[@class='variant-config-content p3-dropdown__item-content--container'][contains(text(),'Standard')]")
 	public WebElement CDOKeywaySizeDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_SHAFT_SIZE']")

@@ -42,6 +42,7 @@ public class SmokeHeaderMenuVerifications extends BaseClass {
 
 	   @Then("^User verifies My Account Navigation menu$")
 	   public void user_verifies_My_Account_Navigation_menu() throws Throwable {
+		   Thread.sleep(3000);
 		   isElementDisplayed(homepage.MyAccountLink, true);
 	   }
 

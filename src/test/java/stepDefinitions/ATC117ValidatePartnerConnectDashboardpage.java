@@ -28,7 +28,7 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
 		driver.switchTo().frame("loginForm");
-		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
+		sendKeys(loginpage.userName, "uat-dkidd@uat-re-sourceind.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
 	}
@@ -40,8 +40,8 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Then("^user verifies web elements of Dashboard Page$")
 	public void user_verifies_web_elements_of_Dashboard_Page() throws Throwable {
-		Thread.sleep(5000);
-		jsClick(dashBoardPage.DashboardClosepopup);
+		Thread.sleep(7000);
+		//jsClick(dashBoardPage.DashboardClosepopup);
 
 	}
 
@@ -76,7 +76,7 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 		pageLoadTimeout();
 		actions.moveToElement(loginpage.loginform).click();
 		driver.switchTo().frame("loginForm");
-		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
+		sendKeys(loginpage.userName, "uat-dkidd@uat-re-sourceind.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
 	}

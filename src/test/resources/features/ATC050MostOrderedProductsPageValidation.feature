@@ -3,7 +3,7 @@ Feature: ATC050 Validation of Most ordered products page
 
 Scenario: Verification of Most ordered products Page
 
-Given User will log in as US registered Credit card user
+Given User will log in as Most ordered products user
 And User verify log in is successful
 Then User navigates to Most ordered products page
 And verify web elements in most ordered products page

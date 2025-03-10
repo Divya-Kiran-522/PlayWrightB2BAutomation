@@ -177,6 +177,19 @@ public class B2BALLUsers extends BaseClass {
 	   jsClick(loginpage.signinButton);
 		Thread.sleep(2000);
 	}
+
+	@Given("^User will log in as Most ordered products user$")
+	public void user_will_log_in_as_Most_ordered_products_user() throws Throwable {
+		Thread.sleep(3000);
+		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		pageLoadTimeout();
+		actions.moveToElement(loginpage.loginform).click();
+		driver.switchTo().frame("loginForm");
+		sendKeys(loginpage.userName, "uat-dkidd@uat-re-sourceind.com");
+		sendKeys(loginpage.password, "12341234");
+		jsClick(loginpage.signinButton);
+		Thread.sleep(2000);
+	}
 	
 	@Given("^User will log in as US Guest user$")
 	public void user_will_log_in_as_US_Guest_user() throws Throwable {
@@ -258,8 +271,13 @@ public class B2BALLUsers extends BaseClass {
 
 	@Then("^User will Add products to cart using quick order \"([^\"]*)\"$")
 	public void i_will_Add_products_to_cart_using_quick_order(String arg1) throws Throwable {
-	    jsClick(quickorderPage.QuickOrderPopUP);
+		//isElementDisplayed(quickorderPage.QuickOrderPopUP,true);
+		actions.moveToElement(quickorderPage.QuickOrderPopUP).click();
+		Thread.sleep(2000);
+		jsClick(quickorderPage.QuickOrderPopUP);
+		Thread.sleep(2000);
 	    sendKeys(quickorderPage.QuickOrderTextBox, arg1);
+		Thread.sleep(2000);
 	    jsClick(quickorderPage.QuickOrderAddToCart);
 	    Thread.sleep(2000);
 	}

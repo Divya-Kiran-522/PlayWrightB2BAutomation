@@ -33,7 +33,7 @@ public class OrderProcessingUSCC extends BaseClass {
 	    ScrollToElement(pdpPage.CDODoorHeightDD);
 	    click(pdpPage.CDODoorHeightDD);
 	    jsClick(pdpPage.CDODoorHeightDDVal1);
-	    Thread.sleep(1000);
+	    Thread.sleep(2000);
 	    click(pdpPage.CDOKeywaySizeDD);
 	    jsClick(pdpPage.CDOKeywaySizeDDVal1);
 	    Thread.sleep(1000);

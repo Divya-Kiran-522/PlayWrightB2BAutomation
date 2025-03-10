@@ -216,7 +216,7 @@ public class UserFilteringPage extends BaseClass {
     @FindBy(how = How.XPATH, using = "//div[@id='cboxLoadedContent']//button[@type='button'][normalize-space()='Deactivate']")
     public static WebElement deactivateConfirmBtn;
 
-    @FindBy(how = How.XPATH, using = "(//button[@data-user-uid='adhandha@chamberlain.com'])[1]")
+    @FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/main[1]/section[1]/section[3]/div[2]/div[2]/div[1]/div[1]/div[2]/div[1]/button[1]")
     public static WebElement activateBtn;
 
     @FindBy(how = How.XPATH, using = "//body/div[@id='colorbox']/div[@id='cboxWrapper']/div[2]/div[2]/div[1]/div[1]/div[3]/button[2]")

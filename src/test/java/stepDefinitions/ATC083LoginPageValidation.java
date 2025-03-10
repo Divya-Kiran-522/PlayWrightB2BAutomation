@@ -95,7 +95,7 @@ public class ATC083LoginPageValidation extends BaseClass {
 	
 	@Then("^Clicks on sign up now Link$")
 	public void clicks_on_sign_up_now_Link() throws Throwable {
-		click(loginPage.acceptBrowser);
+		//click(loginPage.acceptBrowser);
 		Thread.sleep(3000);
 		isElementDisplayed(loginPage.LMAccountNumberFeild, true);
 		sendKeys(loginPage.LMAccountNumberFeild,"111003");
@@ -105,7 +105,7 @@ public class ATC083LoginPageValidation extends BaseClass {
 
 	@Then("^User clicks on interested ordering parts accessories Link$")
 	public void User_clicks_on_interested_ordering_parts_accessories_Link() throws Throwable {
-		click(loginPage.acceptBrowser);
+		//click(loginPage.acceptBrowser);
 		Thread.sleep(3000);
 		isElementDisplayed(loginPage.IamonlyinterestedBtn, true);
 		Thread.sleep(3000);

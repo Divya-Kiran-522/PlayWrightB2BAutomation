@@ -2,6 +2,7 @@ package stepDefinitions;
 
 import java.util.Properties;
 
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
@@ -11,12 +12,17 @@ import cucumber.api.java.en.When;
 import pageObjects.HomePage;
 import pageObjects.QuickOrderPage;
 
+import javax.swing.*;
+
 
 public class SmokeQuickOrderVerifications extends BaseClass {
 	QuickOrderPage quickOrderPage = PageFactory.initElements(driver, QuickOrderPage.class);
+	Actions action = new Actions(driver);
 	@Then("^User clicks on Quick order icon$")
 	public void user_clicks_on_Quick_order_icon() throws Throwable {
-	    jsClick(quickOrderPage.QuickOrderPopUP);
+	    Thread.sleep(3000);
+		action.moveToElement(quickOrderPage.QuickOrderPopUP1).build().perform();
+		jsClick(quickOrderPage.QuickOrderPopUP1);
 	}
 
 	@Then("^User Verifies quick order widget title$")

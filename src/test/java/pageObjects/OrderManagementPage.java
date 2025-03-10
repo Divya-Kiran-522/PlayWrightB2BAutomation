@@ -27,7 +27,7 @@ public class OrderManagementPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//*[@id=\"headerNavSection\"]/div/div[2]/ul/li[1]/ul/div/div[3]/div/li[6]/a")
 	public WebElement OrderManagementSubmitClaimLink1;
 
-	@FindBy(how = How.XPATH, using = "//body/div[2]/div[4]/div[1]/div[2]/div[1]/div[1]/div[2]/div[1]/p[1]/a[1]")
+	@FindBy(how = How.XPATH, using = "//div[@class='col-md-6 col-xs-12 border marright']//a[normalize-space()='Order History']")
 	public WebElement OrderManagementOrderHistoryLink;
 	
 	@FindBy(how = How.XPATH, using = "//*[@id=\"p3-content-section\"]/div/div[2]/div/div/div[2]/div[2]/div/div[2]/a")
