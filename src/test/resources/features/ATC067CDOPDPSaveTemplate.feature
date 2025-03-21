@@ -1,4 +1,4 @@
-@Regression @High @PDP @ATC067
+@Regression @High @PDP @ATC067 @CDO
 Feature: ATC067 creation and deletion of CDO template
 
 Scenario: Creation and deletion of CDO template

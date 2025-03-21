@@ -1,4 +1,4 @@
-@Regression @High @PDP @ATC065 @Failed
+@Regression @High @PDP @ATC065 @Failed @CDO
 Feature: ATC065 Validation of CDO PDP page
 
 Scenario: Verification of web elements in CDO PDP Page

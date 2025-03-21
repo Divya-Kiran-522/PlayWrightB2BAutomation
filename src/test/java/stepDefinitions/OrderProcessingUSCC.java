@@ -24,8 +24,8 @@ public class OrderProcessingUSCC extends BaseClass {
 		Thread.sleep(2000);
 		jsClick(pdpPage.THorsePowerLabel3);
 		Thread.sleep(2000);
-		jsClick(pdpPage.DampEnvironment);
-		Thread.sleep(2000);
+		//jsClick(pdpPage.DampEnvironment);
+		//Thread.sleep(2000);
 		jsClick(pdpPage.HostHanding);
 		Thread.sleep(2000);
 		jsClick(pdpPage.CDORollingButton);

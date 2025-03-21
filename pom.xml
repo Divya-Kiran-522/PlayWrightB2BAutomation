@@ -102,13 +102,31 @@
 			<version>0.1.3</version>
 
 		</dependency>
+		<dependency>
+			<groupId>io.cucumber</groupId>
+			<artifactId>cucumber-junit</artifactId>
+			<version>6.10.2</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>info.cukes</groupId>
+			<artifactId>cucumber-core</artifactId>
+			<version>1.2.5</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.cucumber</groupId>
+			<artifactId>cucumber-core</artifactId>
+			<version>7.12.0</version>
+			<scope>test</scope>
+		</dependency>
 
 
 	</dependencies>
 
 
 		<properties>
-		<envname>UAT</envname>
+		<envname>QA1</envname>
 		<browsername>CHROME</browsername>
 		</properties>
 	

@@ -50,7 +50,9 @@ public class OrderProcessingUSPTDropship extends BaseClass {
 		Thread.sleep(2000);
 		jsClick(pdpPage.ProductAddToCartCTA);
 		Thread.sleep(2000);
-		jsClick(homePage.LiftMasterLogo);
+		jsClick(pdpPage.ChecoutCTAPOPUP);
+		Thread.sleep(2000);
+		driver.navigate().refresh();
 	}
 	@Then("^User will click on CA address link$")
 	public void user_will_click_on_CA_address_link() throws Throwable {

@@ -14,7 +14,10 @@ public class PDPPage extends BaseClass{
 	
 	WebDriver driver;
 	WebDriverWait wait;
-	
+
+	@FindBy(how = How.XPATH, using = "//a[contains(@class,'add-to-cart__checkout checkout_button')]")
+	public WebElement ChecoutCTAPOPUP;
+
 	@FindBy(how = How.XPATH, using = "//button[@data-tealium-product-category='Garage Door Opener Systems']")
 	public WebElement HeadandRailsAddToCartCTA;
 	
@@ -502,6 +505,48 @@ public class PDPPage extends BaseClass{
 
 	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__rails-container p3-pdp-spm__rails']//div[1]//div[5]//input[1]")
 	public WebElement SPMRailsQTY;
+
+
+
+	//MAXUM Products Page Objects
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_VOLTAGE_PHASE-YETI_VOLTAGE_PHASE_120/240']")
+	public WebElement MAXUMVOltage;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DUTY-YETI_DUTY_S']")
+	public WebElement MAXUMDuty;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_WEIGHT-YETI_DOOR_WEIGHT_700']")
+	public WebElement MAXUMDoorWeight;
+
+	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='installComponents']/div[@id='configure_accordion_item-divdatagroupinstallComponents']/div[@id='divdatagroupinstallComponents']/div[@id='YETI_DOOR_HEIGHT']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight']/div[1]")
+	public WebElement MAXUMDoorHeightDD;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_HEIGHT-YETI_DOOR_HEIGHT_8']")
+	public WebElement MAXUMDoorHeight;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_SHAFT_LENGTH-YETI_SHAFT_LENGTH_E']")
+	public WebElement MAXUMJDCDriveShaftLength;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_TYPE-YETI_DOOR_TYPE_R']")
+	public WebElement MAXUMJDCDoorType;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_SUBTYPE_ROLLING-YETI_DOOR_SUBTYPE_ROLLING_I']")
+	public WebElement MAXUMJDCDoorSUBType;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -10,6 +10,7 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
 	Actions action = new Actions(driver);
 
+
 	@Then("^user verifies web elements in CDO PDP page$")
 	public void user_verifies_web_elements_in_CDO_PDP_page() throws Throwable {
 		isElementDisplayed(pdpPage.ProductTitle, true);
