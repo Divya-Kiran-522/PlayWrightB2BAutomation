@@ -1,4 +1,4 @@
-@Regression @High @PlaceOrder @ATC123 @CDO
+@Regression @High @PlaceOrder @ATC123 @CDO @CDO1
 Feature: ATC123 Validation of Maxum products and order processing
 
   Scenario: Validation of Maxum products and order processing

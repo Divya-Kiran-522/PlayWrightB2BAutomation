@@ -1,4 +1,4 @@
-@Regression @High @Templates @TC068
+@Regression @High @Templates @TC068 @CDO
 Feature: ATC068 Validation of My templates page
 
 Scenario: Validation of my templates page

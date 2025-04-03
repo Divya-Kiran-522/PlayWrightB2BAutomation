@@ -359,16 +359,25 @@ public class PDPPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_SHAFT_SIZE']")
 	public WebElement CDOShaftSizeDD;
 
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/span[1]")
 	public WebElement CDOShaftSizeDDSelect;
 	
 	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]")
+	public WebElement CDOShaftSizeDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/ul[1]/li[1]/label[1]/span[1]/span[1]")
 	public WebElement CDOShaftSizeDDVal1;
 	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_N4']")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/div[1]/span[1]")
 	public WebElement CDOSafetyDeiceDD;
+
+	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_N4']")
+	public WebElement CDOSafetyDeiceDD1;
 	
 	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-RPEN4 1-SIDE N4 MON PH EYE')])[1]")
+	public WebElement CDOSafetyDeiceDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/ul[1]/li[1]/label[1]/span[1]/span[1]")
 	public WebElement CDOSafetyDeiceDDVal1;
 	
 	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
@@ -533,6 +542,61 @@ public class PDPPage extends BaseClass{
 
 	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_SUBTYPE_ROLLING-YETI_DOOR_SUBTYPE_ROLLING_I']")
 	public WebElement MAXUMJDCDoorSUBType;
+
+	@FindBy(how = How.XPATH, using = "//label[@for='T-VOLTAGE-PHASE-FREQUENCY-T-VOLTAGE-PHASE-FREQUENCY_575VAC-3PH-60HZ']")
+	public WebElement TProductVoltage;
+
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='3/4 H.P.']")
+	public WebElement THorsePower;
+
+	@FindBy(how = How.XPATH, using = "//span[normalize-space()='Damp Environment']")
+	public WebElement TDampEnv;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[1]/div/div/span")
+	public WebElement TSafteyDeviceDD;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[1]/div/ul/li[1]/label/span/span")
+	public WebElement TSafteyDeviceDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/div/span")
+	public WebElement TDoorHeightDD;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
+	public WebElement TDoorHeightDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/div/span")
+	public WebElement JDoorHeightDD;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
+	public WebElement JDoorHeightDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[5]/div/div/span")
+	public WebElement JShaftSizeDD;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[5]/div/ul/li[1]/label/span/span")
+	public WebElement JShaftSizeDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/div/span")
+	public WebElement JKeywaySizeDD;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/ul/li[1]/label/span/span")
+	public WebElement JKeywaySizeDDVal;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[6]/div/div/span")
+	public WebElement JSafteyDeviceDD;
+
+	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[6]/div/ul/li[1]/label/span/span")
+	public WebElement JSafteyDeviceDDVal;
+
+
+
+
+
+
+	//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']
+
+
+
 
 
 

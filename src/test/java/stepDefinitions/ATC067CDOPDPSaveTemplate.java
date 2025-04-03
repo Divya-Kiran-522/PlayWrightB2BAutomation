@@ -17,7 +17,11 @@ public class ATC067CDOPDPSaveTemplate extends BaseClass {
 	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
 	Random rnd = new Random();
     int templatenumber = rnd.nextInt(999999);
-    String MyTemplateName = "MyTemplate"+templatenumber; 
+
+	String MyTemplateName = "HProducttemplate"+templatenumber;
+    String HMyTemplateName = "HProducttemplate"+templatenumber;
+	String JMyTemplateName = "JProducttemplate"+templatenumber;
+	String TMyTemplateName = "TProducttemplate"+templatenumber;
     
 	@Given("^Click on Save template in CDO PDP page$")
 	public void click_on_Save_template_in_CDO_PDP_page() throws Throwable {
@@ -29,11 +33,42 @@ public class ATC067CDOPDPSaveTemplate extends BaseClass {
 	public void fill_details_in_Save_template_form_and_click_on_Save() throws Throwable {
 	    isElementDisplayed(pdpPage.SaveTemplatereqLabel, true);
 	    isElementDisplayed(pdpPage.SaveTemplateHeading,true);
-	    sendKeys(pdpPage.SaveTemplateTB, MyTemplateName);
+	    sendKeys(pdpPage.SaveTemplateTB, HMyTemplateName);
 	    sendKeys(pdpPage.SaveTemplateNotesTB, "Automation user entering text");
 	    isElementDisplayed(pdpPage.SaveTemplateCancelButton, true);
 	    jsClick(pdpPage.SaveTemplateSaveButton);
 	}
+
+	@Given("^Save H Product template form and click on Save$")
+	public void save_H_Product_template_form_and_click_on_Save() throws Throwable {
+		isElementDisplayed(pdpPage.SaveTemplatereqLabel, true);
+		isElementDisplayed(pdpPage.SaveTemplateHeading,true);
+		sendKeys(pdpPage.SaveTemplateTB, HMyTemplateName);
+		sendKeys(pdpPage.SaveTemplateNotesTB, "H Product Automation user entering text");
+		isElementDisplayed(pdpPage.SaveTemplateCancelButton, true);
+		jsClick(pdpPage.SaveTemplateSaveButton);
+	}
+
+	@Given("^Save T Product template form and click on Save$")
+	public void save_T_Product_template_form_and_click_on_Save() throws Throwable {
+		isElementDisplayed(pdpPage.SaveTemplatereqLabel, true);
+		isElementDisplayed(pdpPage.SaveTemplateHeading,true);
+		sendKeys(pdpPage.SaveTemplateTB, TMyTemplateName);
+		sendKeys(pdpPage.SaveTemplateNotesTB, "T Product Automation user entering text");
+		isElementDisplayed(pdpPage.SaveTemplateCancelButton, true);
+		jsClick(pdpPage.SaveTemplateSaveButton);
+	}
+
+	@Given("^Save J Product template form and click on Save$")
+	public void save_J_Product_template_form_and_click_on_Save() throws Throwable {
+		isElementDisplayed(pdpPage.SaveTemplatereqLabel, true);
+		isElementDisplayed(pdpPage.SaveTemplateHeading,true);
+		sendKeys(pdpPage.SaveTemplateTB, JMyTemplateName);
+		sendKeys(pdpPage.SaveTemplateNotesTB, "T Product Automation user entering text");
+		isElementDisplayed(pdpPage.SaveTemplateCancelButton, true);
+		jsClick(pdpPage.SaveTemplateSaveButton);
+	}
+
 
 	@Given("^verify success toast message in CDO PDP Page$")
 	public void verify_success_toast_message_in_CDO_PDP_Page() throws Throwable {

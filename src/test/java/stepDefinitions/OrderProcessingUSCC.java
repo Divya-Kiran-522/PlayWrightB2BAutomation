@@ -44,7 +44,36 @@ public class OrderProcessingUSCC extends BaseClass {
 	    jsClick(pdpPage.CDOSafetyDeiceDDVal1);
 	    Thread.sleep(1000);
 	}
-	
+
+	@Given("^User will configure H Product in CDO PDP page$")
+	public void user_will_configure_H_Product_in_CDO_PDP_page() throws Throwable {
+
+		jsClick(pdpPage.TVoltagePhaseLabel3);
+		Thread.sleep(2000);
+		jsClick(pdpPage.THorsePowerLabel3);
+		Thread.sleep(2000);
+		jsClick(pdpPage.DampEnvironment);
+		Thread.sleep(2000);
+		jsClick(pdpPage.HostHanding);
+		Thread.sleep(2000);
+		jsClick(pdpPage.CDORollingButton);
+		Thread.sleep(2000);
+		ScrollToElement(pdpPage.CDODoorHeightDD);
+		click(pdpPage.CDODoorHeightDD);
+		jsClick(pdpPage.CDODoorHeightDDVal1);
+		Thread.sleep(2000);
+		jsClick(pdpPage.CDOKeywaySizeDD);
+		jsClick(pdpPage.CDOKeywaySizeDDVal1);
+		Thread.sleep(1000);
+		jsClick(pdpPage.CDOShaftSizeDDSelect);
+		jsClick(pdpPage.CDOShaftSizeDDVal1);
+		Thread.sleep(3000);
+		jsClick(pdpPage.CDOSafetyDeiceDD);
+		jsClick(pdpPage.CDOSafetyDeiceDDVal);
+		Thread.sleep(1000);
+	}
+
+
 	@Given("^User will click on NO for CDO POPUP$")
 	public void User_will_click_on_NO_for_CDO_POPUP() throws Throwable {
 		jsClick(pdpPage.CDOPopUPNOButton);
