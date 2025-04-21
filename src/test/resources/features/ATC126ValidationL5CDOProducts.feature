@@ -1,4 +1,4 @@
-@High @PDP @ATC126 @CDO
+@High @PDP @ATC126 @CDO @Regression
 Feature: ATC126 Validation of L5 CDO Products PDP page config and Save Template
 
   Scenario: Verification of L5 CDO Products H Family, T Family, J Family

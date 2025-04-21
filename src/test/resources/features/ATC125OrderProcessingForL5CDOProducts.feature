@@ -1,4 +1,4 @@
-@High @PDP @ATC125  @CDO
+@High @PDP @ATC125  @CDO @Regression
 Feature: ATC125 Validation of L5 CDO Products PDP page config and add to cart and Checkout
 
   Scenario: Verification of L5 CDO Products H Family, T Family, J Family
