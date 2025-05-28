@@ -9,10 +9,13 @@ import pageObjects.HomePage;
 
 public class ATC078PartnerProgramsHeaderValidation extends BaseClass {
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^verify Partner connect header$")
 	public void verify_Partner_connect_header() throws Throwable {
-	    explicitWaitVisible(homePage.PartnerProgramsTab);
+		driver.navigate().to(pdpurl+"products");
+		driver.navigate().back();
+		explicitWaitVisible(homePage.PartnerProgramsTab);
 		elementHover(homePage.PartnerProgramsTab);
 	    isElementDisplayed(homePage.AboutPconnectLink, true);
 	    jsClick(homePage.AboutPconnectLink);

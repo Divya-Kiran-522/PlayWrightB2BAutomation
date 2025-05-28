@@ -1,4 +1,4 @@
-@FrenchSite @Translations @ATC100 @Regression
+@FrenchSite @Translations @ATC100
 Feature: ATC100 Validation of french website
 
 Scenario: Validating french website

@@ -20,9 +20,9 @@ public class SmokeQuickOrderVerifications extends BaseClass {
 	Actions action = new Actions(driver);
 	@Then("^User clicks on Quick order icon$")
 	public void user_clicks_on_Quick_order_icon() throws Throwable {
-	    Thread.sleep(3000);
-		action.moveToElement(quickOrderPage.QuickOrderPopUP1).build().perform();
-		jsClick(quickOrderPage.QuickOrderPopUP1);
+		action.moveToElement(quickOrderPage.QuickOrderPopUP2).click();
+		Thread.sleep(3000);
+		jsClick(quickOrderPage.QuickOrderPopUP2);
 	}
 
 	@Then("^User Verifies quick order widget title$")

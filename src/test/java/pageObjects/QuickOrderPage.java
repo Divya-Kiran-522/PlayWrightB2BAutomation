@@ -34,6 +34,9 @@ public class QuickOrderPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//ul[@class='p3-header__navigation-secondary']//button[@data-tealium-eyebrow-label= 'Quick Order']")
 	public WebElement QuickOrderPopUP1;
 
+	@FindBy(how = How.XPATH, using = "//button[normalize-space()='Quick Order']")
+	public WebElement QuickOrderPopUP2;
+
 	
 	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'QUICK ORDER')]")
 	public WebElement QuickOrderWidgetTitle;

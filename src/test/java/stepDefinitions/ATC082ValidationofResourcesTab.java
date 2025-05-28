@@ -9,9 +9,12 @@ import pageObjects.HomePage;
 
 public class ATC082ValidationofResourcesTab extends BaseClass {
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^Hover on resource tab and verify sales and marketing header links$")
 	public void hover_on_resource_tab_and_verify_sales_and_marketing_header_links() throws Throwable {
+		driver.navigate().to(pdpurl+"resources");
+		driver.navigate().back();
 		explicitWaitVisible(homePage.ResourcesTab);
 		elementHover(homePage.ResourcesTab);
 		Thread.sleep(1000);

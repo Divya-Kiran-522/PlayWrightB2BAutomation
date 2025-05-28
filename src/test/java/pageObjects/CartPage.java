@@ -109,7 +109,7 @@ public class CartPage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//p[@class='p3-product__my-price']")
 	public WebElement CartPageProductPriceTot1;
 	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'$182.52')]")
+	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[5]/div[1]/div[2]/p[1]")
 	public WebElement CartPageProductPriceTot2;
 	
 	@FindBy(how = How.XPATH, using = "(//button[contains(@class,'p3-product__button-remove')])[1]")

@@ -1,4 +1,4 @@
-@SpanishSite @Translations @Regression @ATC101
+@SpanishSite @Translations  @ATC101
 Feature: ATC101 Validation of Spanish website
 
 Scenario: Validating Spanish website

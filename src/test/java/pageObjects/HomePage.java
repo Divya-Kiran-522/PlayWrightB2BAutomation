@@ -22,6 +22,8 @@ public class HomePage extends BaseClass{
 	@FindBy(how = How.XPATH, using = "//div[@class='threeA']")
 	public WebElement HeroBanner;
 
+	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']")
+	public WebElement Profile;
 
 	
 	@FindBy(how = How.ID, using = "onetrust-accept-btn-handler")

@@ -6,8 +6,8 @@ Scenario: Placing an order using CA registered Payment Terms user
 Given User will log in as CA registered Payment Term user
 And User verify log in is successful
 And User will clear cart if there are any products present
-Then User will Add products to cart using quick order "001A4811"
-And User will navigate to PDP page of product "p/MYQ-SGC2WLM"
+Then User will Add products to cart using quick order "G1707"
+And User will navigate to PDP page of product "p/VKP1-MYQMC"
 And User will Add product to cart from PDP page
 And User will click on Mini cart flyer
 And User will proceed to cart page from mini cart flyer

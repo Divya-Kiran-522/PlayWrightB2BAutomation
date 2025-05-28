@@ -9,9 +9,12 @@ import pageObjects.HomePage;
 
 public class ATC080ValidationOfPartsTabLinks extends BaseClass {
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^Hover on parts tab and verify GDO parts header link$")
 	public void hover_on_parts_tab_and_verify_GDO_parts_header_link() throws Throwable {
+		driver.navigate().to(pdpurl+"parts");
+		driver.navigate().back();
 		explicitWaitVisible(homePage.PartsTab);
 		elementHover(homePage.PartsTab);
 		Thread.sleep(1000);

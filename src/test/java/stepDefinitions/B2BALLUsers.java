@@ -271,7 +271,7 @@ public class B2BALLUsers extends BaseClass {
 
 	@Then("^User will Add products to cart using quick order \"([^\"]*)\"$")
 	public void i_will_Add_products_to_cart_using_quick_order(String arg1) throws Throwable {
-		//isElementDisplayed(quickorderPage.QuickOrderPopUP,true);
+		Thread.sleep(3000);
 		actions.moveToElement(quickorderPage.QuickOrderPopUP).click();
 		Thread.sleep(2000);
 		jsClick(quickorderPage.QuickOrderPopUP);

@@ -9,10 +9,13 @@ import pageObjects.HomePage;
 
 public class ATC079ValidationOfProductsTab extends BaseClass {
 	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^Hover on product tab and verify GDO header link$")
 	public void hover_on_product_tab_and_verify_GDO_header_link() throws Throwable {
-	    explicitWaitVisible(homePage.ProductTab);
+		driver.navigate().to(pdpurl+"products");
+		driver.navigate().back();
+		explicitWaitVisible(homePage.ProductTab);
 		elementHover(homePage.ProductTab);
 	    jsClick(homePage.GDOLink);
 	}

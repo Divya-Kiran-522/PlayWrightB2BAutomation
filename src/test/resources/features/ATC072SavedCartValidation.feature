@@ -3,9 +3,10 @@ Feature: ATC072 Saved Cart page validation
 
 Scenario: Validation of Saved cart page web elements
 
-Given User will log in as US registered Payment Term user
+Given User will log in as CA registered Payment Term user
 And User verify log in is successful
-Then User will Add products to cart using quick order "001A4811"
+  And User will clear cart if there are any products present
+Then User will Add products to cart using quick order "G1707"
 Then user navigates to cart page
 And Save existing cart
 Then user is on saved carts pages
