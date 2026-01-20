@@ -17,4 +17,3 @@ And User will Click on shipping delivery Save button
 Then User will fill details in review order section
 And click on place order
 Then User will be redirected to order confirmation page
-  #test

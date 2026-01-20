@@ -6,7 +6,7 @@ Scenario: Placing an order drop ship order using CA registered Payment Terms use
 Given User will log in as CA registered Payment Term user
 And User verify log in is successful
 And User will clear cart if there are any products present
-And User will navigate to PDP page of product "p/MYQ-SGC2WLM"
+And User will navigate to PDP page of product "p/G1710"
 And User will Add product to cart from PDP page
 And User will navigate to PDP page of product "p/G485LM"
 And User will Add product to cart from PDP page
