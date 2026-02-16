@@ -1,15 +1,12 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.PDPPage;
 
 public class ATC102ValidationofBuilderSPMSectiononPDPPage extends BaseClass {
-    PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
+    PDPPage pdpPage = new PDPPage();
 
     @Then("^User verifies BuilderSPM section for product$")
     public void user_verifies_BuilderSPM_section_for_product() throws Throwable {

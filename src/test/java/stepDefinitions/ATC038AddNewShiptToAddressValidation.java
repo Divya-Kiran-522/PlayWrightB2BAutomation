@@ -1,20 +1,16 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 public class ATC038AddNewShiptToAddressValidation extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
+	ProfilePage profilePage= new ProfilePage();
 
 	@Given("^user clicks on add ship to address button$")
 	public void user_clicks_on_add_ship_to_address_button() throws Throwable {
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 		ScrollToElement(profilePage.ShipToHeading);
 	    jsClick(profilePage.AddNewShipToButton);
 	}
@@ -63,7 +59,7 @@ public class ATC038AddNewShiptToAddressValidation extends BaseClass {
 
 	@Then("^verify save to address button is enabled$")
 	public void verify_save_to_address_button_is_enabled() throws Throwable {
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 		ScrollToElement(profilePage.addShipToAddButton);
 		profilePage.addShipToAddButton.isEnabled();
 		click(profilePage.addShipToAddButton);
@@ -90,36 +86,35 @@ public class ATC038AddNewShiptToAddressValidation extends BaseClass {
 
 	@Then("^verifies web elements in email confirmation body for add ship to email$")
 	public void verifies_web_elements_in_email_confirmation_body_for_add_ship_to_email() throws Throwable {
-		driver.switchTo().frame("html_msg_body");
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		isElementDisplayed("//span[contains(text(),'New Ship To Address')]", true);
 		isElementDisplayed("//span[contains(text(),'Account Number:')]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'New Information')]")));
+			page.locator("xpath=//span[contains(text(),'New Information')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		} 
 		isElementDisplayed("//span[contains(text(),'New Information')]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'Requested By:')]")));
+			page.locator("xpath=//span[contains(text(),'Requested By:')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		} 
 		isElementDisplayed("//span[contains(text(),'Requested By:')]", true);
 		isElementDisplayed("//span[contains(text(),'Requested By:')]//following-sibling::span", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")));
+			page.locator("xpath=//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		}
-		isElementDisplayed("//span[contains(text(),'2022 The Chamberlain Group LLC')]", true);
+		isElementDisplayed("//span[contains(text(),'2026 The Chamberlain Group LLC')]", true);
 		isElementDisplayed("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]", true);
-		driver.navigate().to(configFileReader.getApplicationUrl());	    
+		page.navigate(configFileReader.getApplicationUrl());	    
 	}
 }

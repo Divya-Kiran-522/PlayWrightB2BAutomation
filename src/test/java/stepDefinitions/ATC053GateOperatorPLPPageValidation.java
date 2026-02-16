@@ -1,23 +1,19 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.HomePage;
 import pageObjects.PLPPage;
 
 public class ATC053GateOperatorPLPPageValidation extends BaseClass {
-	PLPPage plpPage = PageFactory.initElements(driver, PLPPage.class);
-	HomePage homepage = PageFactory.initElements(driver, HomePage.class);
+	PLPPage plpPage = new PLPPage();
+	HomePage homepage = new HomePage();
 
 
 	@When("^User navigates to Gate Operator PLP page$")
 	public void user_navigates_to_Gate_Operator_PLP_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"c/gates");	    
+		page.navigate(configFileReader.getApplicationUrl()+"c/gates");	    
 	}
 
 	@Then("^Verifies header elements in Gate Operator PLP page$")
@@ -29,13 +25,14 @@ public class ATC053GateOperatorPLPPageValidation extends BaseClass {
 
 	@Then("^Verifies fourth product card and its attributes in Gate Operator PLP page$")
 	public void verifies_fourth_product_card_and_its_attributes_in_Gate_Operator_PLP_page() throws Throwable {
-       if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
-			click(homepage.acceptCookies);
-		 }else{
+
+		if (page.locator("#onetrust-accept-btn-handler").isVisible()) {
+			homepage.acceptCookies.click();
+		}
+		else{
 		        
 		 }
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-field-condition[class='field hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title[class='hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title-metadata[class='hydrated']");
@@ -44,13 +41,13 @@ public class ATC053GateOperatorPLPPageValidation extends BaseClass {
 
 	@Then("^User verifies category facet section in Gate Operator PLP page$")
 	public void user_verifies_category_facet_section_in_Gate_Operator_PLP_page() throws Throwable {
-        if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
-			click(homepage.acceptCookies);
-		 }else{
-		        
-		 }
-		Thread.sleep(2000);
+		if (page.locator("#onetrust-accept-btn-handler").isVisible()) {
+			homepage.acceptCookies.click();
+		}
+		else{
+
+		}
+		page.waitForTimeout(2000);
 		searchFacet("atomic-category-facet[class='hydrated']", "div[part='facet']");
 	}
 
@@ -67,7 +64,7 @@ public class ATC053GateOperatorPLPPageValidation extends BaseClass {
 //		String productcounts2Gate = productcounts1Gate[1].substring(0,productcounts1Gate[1].length()-1);
 //		int productcountlabelGate = Integer.valueOf(productcounts2Gate);
 //		jsClick(plpPage.GateAccFacet);
-//		Thread.sleep(5000);
+//		page.waitForTimeout(5000);
 //		String productcountstabGate = getText(plpPage.PLPproductcount);
 //		productcountstabGate = productcountstabGate.substring(1, productcountstabGate.length()-1);
 //	      int productcountintsGate = Integer.valueOf(productcountstabGate);

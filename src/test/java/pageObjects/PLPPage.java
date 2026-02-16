@@ -1,204 +1,131 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class PLPPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__heading']//li[contains(text(),'Products')]//span")
-	public WebElement PLPproductcount;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Show more')])[1]")
-	public WebElement PLPShowMoreLink;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Garage Door Opener Systems')]")
-	public WebElement GDOTitle;
-	
-	@FindBy(how = How.XPATH, using = "//product-message[@class='topbar']")
-	public WebElement PriceDisclaimerPLP;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Remove')]")
-	public WebElement PLPRemoveFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Garage Door Opener Systems')]")
-	public WebElement GDOFacetRemove;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]")
-	public WebElement PLPCategory;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'GDO Accessories')]")
-	public WebElement GDOAccFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'GDO Openers')]")
-	public WebElement GDOOperatorFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'GDO Finishing')]")
-	public WebElement GDOFinisFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]")
-	public WebElement PLPPriceFacet;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[1]")
-	public WebElement PLPPriceFacet1;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[2]")
-	public WebElement PLPPriceFacet2;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[3]")
-	public WebElement PLPPriceFacet3;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[4]")
-	public WebElement PLPPriceFacet4;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]")
-	public WebElement PLPRailLength;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li)[1]")
-	public WebElement PLPRailLength1;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li)[2]")
-	public WebElement PLPRailLength2;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li)[3]")
-	public WebElement PLPRailLength3;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-plp__products']//li[4])//img")
-	public WebElement PLPproductimage;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-plp__products']//li[4])//h2")
-	public WebElement PLPproductName;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-plp__products']//li[4])//div[@class='p3-plp__product-description']")
-	public WebElement PLPproductSumm;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-plp__products']//li[4])//span")
-	public WebElement PLPproductprice;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-plp__products']//li[4])//input")
-	public WebElement PLPproductQTYBOX;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-plp__products']//li[4])//button")
-	public WebElement PLPproductAddtoCartCTA;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Commercial Door Operator Systems')]")
-	public WebElement CDOTilte;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Accessories')]")
-	public WebElement CDOAccFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Operators')]")
-	public WebElement CDOOperatorFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Finishing')]")
-	public WebElement CDOFinisFacet;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Gates Operator Systems and Accessories')]")
-	public WebElement GateOpTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Accessories')]")
-	public WebElement GateAccFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operators')]")
-	public WebElement GateOperatorFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Finishing')]")
-	public WebElement GateFinisFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Hardware')]")
-	public WebElement GateHardwareFacet;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Access Control Systems')]")
-	public WebElement AccessControlSystemTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Accessories')]")
-	public WebElement AccessControlAccFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Access Controls')]")
-	public WebElement AccessControlsFacet;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Accessories')]")
-	public WebElement AccessoriesTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Accessories')]")
-	public WebElement AccessoriesCDOFacet;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Garage Door Opener Parts')]")
-	public WebElement GDOPartsTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Light Lens')]")
-	public WebElement GDOPartsLightLens;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Electrical')]")
-	public WebElement GDOPartsElectrical;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Brackets and')]")
-	public WebElement GDOPartsBrackets;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Logic Boards')]")
-	public WebElement GDOPartsLogicBoards;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Commercial Door Operator Parts')]")
-	public WebElement CDOPartsTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Brackets')]")
-	public WebElement CDOPartsBrackets;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Electrical')]")
-	public WebElement CDOPartsElectricals;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Panels')]")
-	public WebElement CDOPartsPanels;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Gate Operator Parts')]")
-	public WebElement GatePartsTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Electrical')]")
-	public WebElement GatePartsElectrical;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Brackets')]")
-	public WebElement GatePartsBrackets;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Panels')]")
-	public WebElement GatePartsPanels;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Logic')]")
-	public WebElement GatePartsLogicBoards;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Telephone Entry and Access Control Parts')]")
-	public WebElement TelephonePartsTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Logic')]")
-	public WebElement AccessPartsLogicBoards;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Electrical')]")
-	public WebElement AccessPartsElectricals;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Audio')]")
-	public WebElement AccessPartsAudio;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Parts')]")
-	public WebElement AllPartsTitle;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Door Operator Parts')]")
-	public WebElement CDOPartsFacet;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Parts')]")
-	public WebElement GatePartsFacet;
-	
-	public PLPPage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+public class PLPPage extends BaseClass {
+
+	public Locator PLPproductcount;
+	public Locator PLPShowMoreLink;
+	public Locator GDOTitle;
+	public Locator PriceDisclaimerPLP;
+	public Locator PLPRemoveFacet;
+	public Locator GDOFacetRemove;
+	public Locator PLPCategory;
+	public Locator GDOAccFacet;
+	public Locator GDOOperatorFacet;
+	public Locator GDOFinisFacet;
+	public Locator PLPPriceFacet;
+	public Locator PLPPriceFacet1;
+	public Locator PLPPriceFacet2;
+	public Locator PLPPriceFacet3;
+	public Locator PLPPriceFacet4;
+	public Locator PLPRailLength;
+	public Locator PLPRailLength1;
+	public Locator PLPRailLength2;
+	public Locator PLPRailLength3;
+	public Locator PLPproductimage;
+	public Locator PLPproductName;
+	public Locator PLPproductSumm;
+	public Locator PLPproductprice;
+	public Locator PLPproductQTYBOX;
+	public Locator PLPproductAddtoCartCTA;
+	public Locator CDOTilte;
+	public Locator CDOAccFacet;
+	public Locator CDOOperatorFacet;
+	public Locator CDOFinisFacet;
+	public Locator GateOpTitle;
+	public Locator GateAccFacet;
+	public Locator GateOperatorFacet;
+	public Locator GateFinisFacet;
+	public Locator GateHardwareFacet;
+	public Locator AccessControlSystemTitle;
+	public Locator AccessControlAccFacet;
+	public Locator AccessControlsFacet;
+	public Locator AccessoriesTitle;
+	public Locator AccessoriesCDOFacet;
+	public Locator GDOPartsTitle;
+	public Locator GDOPartsLightLens;
+	public Locator GDOPartsElectrical;
+	public Locator GDOPartsBrackets;
+	public Locator GDOPartsLogicBoards;
+	public Locator CDOPartsTitle;
+	public Locator CDOPartsBrackets;
+	public Locator CDOPartsElectricals;
+	public Locator CDOPartsPanels;
+	public Locator GatePartsTitle;
+	public Locator GatePartsElectrical;
+	public Locator GatePartsBrackets;
+	public Locator GatePartsPanels;
+	public Locator GatePartsLogicBoards;
+	public Locator TelephonePartsTitle;
+	public Locator AccessPartsLogicBoards;
+	public Locator AccessPartsElectricals;
+	public Locator AccessPartsAudio;
+	public Locator AllPartsTitle;
+	public Locator CDOPartsFacet;
+	public Locator GatePartsFacet;
+
+	public PLPPage() {
+		PLPproductcount = page.locator("xpath=//div[@class='p3-plp__heading']//li[contains(text(),'Products')]//span");
+		PLPShowMoreLink = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Show more')])[1]");
+		GDOTitle = page.locator("xpath=//h2[contains(text(),'Garage Door Opener Systems')]");
+		PriceDisclaimerPLP = page.locator("xpath=//product-message[@class='topbar']");
+		PLPRemoveFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Remove')]");
+		GDOFacetRemove = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Garage Door Opener Systems')]");
+		PLPCategory = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]");
+		GDOAccFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'GDO Accessories')]");
+		GDOOperatorFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'GDO Openers')]");
+		GDOFinisFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'GDO Finishing')]");
+		PLPPriceFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]");
+		PLPPriceFacet1 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[1]");
+		PLPPriceFacet2 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[2]");
+		PLPPriceFacet3 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[3]");
+		PLPPriceFacet4 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li)[4]");
+		PLPRailLength = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]");
+		PLPRailLength1 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li)[1]");
+		PLPRailLength2 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li)[2]");
+		PLPRailLength3 = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li)[3]");
+		PLPproductimage = page.locator("xpath=(//ul[@class='p3-plp__products']//li[4])//img");
+		PLPproductName = page.locator("xpath=(//ul[@class='p3-plp__products']//li[4])//h2");
+		PLPproductSumm = page.locator("xpath=(//ul[@class='p3-plp__products']//li[4])//div[@class='p3-plp__product-description']");
+		PLPproductprice = page.locator("xpath=(//ul[@class='p3-plp__products']//li[4])//span");
+		PLPproductQTYBOX = page.locator("xpath=(//ul[@class='p3-plp__products']//li[4])//input");
+		PLPproductAddtoCartCTA = page.locator("xpath=(//ul[@class='p3-plp__products']//li[4])//button");
+		CDOTilte = page.locator("xpath=//h2[contains(text(),'Commercial Door Operator Systems')]");
+		CDOAccFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Accessories')]");
+		CDOOperatorFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Operators')]");
+		CDOFinisFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Finishing')]");
+		GateOpTitle = page.locator("xpath=//h2[contains(text(),'Gates Operator Systems and Accessories')]");
+		GateAccFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Accessories')]");
+		GateOperatorFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operators')]");
+		GateFinisFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Finishing')]");
+		GateHardwareFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Hardware')]");
+		AccessControlSystemTitle = page.locator("xpath=//h2[contains(text(),'Access Control Systems')]");
+		AccessControlAccFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Accessories')]");
+		AccessControlsFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Access Controls')]");
+		AccessoriesTitle = page.locator("xpath=//h2[contains(text(),'Accessories')]");
+		AccessoriesCDOFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'CDO Accessories')]");
+		GDOPartsTitle = page.locator("xpath=//h2[contains(text(),'Garage Door Opener Parts')]");
+		GDOPartsLightLens = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Light Lens')]");
+		GDOPartsElectrical = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Electrical')]");
+		GDOPartsBrackets = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Brackets and')]");
+		GDOPartsLogicBoards = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Residential Logic Boards')]");
+		CDOPartsTitle = page.locator("xpath=//h2[contains(text(),'Commercial Door Operator Parts')]");
+		CDOPartsBrackets = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Brackets')]");
+		CDOPartsElectricals = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Electrical')]");
+		CDOPartsPanels = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Panels')]");
+		GatePartsTitle = page.locator("xpath=//h2[contains(text(),'Gate Operator Parts')]");
+		GatePartsElectrical = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Electrical')]");
+		GatePartsBrackets = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Brackets')]");
+		GatePartsPanels = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Panels')]");
+		GatePartsLogicBoards = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Logic')]");
+		TelephonePartsTitle = page.locator("xpath=//h2[contains(text(),'Telephone Entry and Access Control Parts')]");
+		AccessPartsLogicBoards = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Logic')]");
+		AccessPartsElectricals = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Electrical')]");
+		AccessPartsAudio = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Access Control Audio')]");
+		AllPartsTitle = page.locator("xpath=//h2[contains(text(),'Parts')]");
+		CDOPartsFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Commercial Door Operator Parts')]");
+		GatePartsFacet = page.locator("xpath=//div[@class='p3-plp__tabs']//span[contains(text(),'Gate Operator Parts')]");
 	}
 }

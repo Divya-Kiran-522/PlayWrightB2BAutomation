@@ -1,22 +1,18 @@
 package stepDefinitions;
 
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Then;
 import pageObjects.StickyHeaderPage;
 
 public class ATC090PDPStickyNavigationValidation extends BaseClass {
-	StickyHeaderPage stickyPage = PageFactory.initElements(driver, StickyHeaderPage.class);
+	StickyHeaderPage stickyPage = new StickyHeaderPage();
 
 	@Then("^user verifies Add to cart CTA in sticky navigation of PDP page$")
 	public void user_verifies_Add_to_cart_CTA_in_sticky_navigation_of_PDP_page() throws Throwable {
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 		isElementDisplayed(stickyPage.StickyNavImage, true);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 	    isElementDisplayed(stickyPage.StickyNavPName, true);
 	    isElementDisplayed(stickyPage.StickyNavSummary, true);
 	    isElementDisplayed(stickyPage.ListPriceDisc, true);
@@ -64,11 +60,11 @@ public class ATC090PDPStickyNavigationValidation extends BaseClass {
 
 	@Then("^user verifies GDO products CTA in sticky navigation of PDP page$")
 	public void user_verifies_GDO_products_CTA_in_sticky_navigation_of_PDP_page() throws Throwable {
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 		isElementDisplayed(stickyPage.StickyNavImage, true);
 	    isElementDisplayed(stickyPage.StickyNavPName, true);
 	    isElementDisplayed(stickyPage.StickyNavSummary, true);
-		Thread.sleep(4000);
+		page.waitForTimeout(4000);
 	    isElementDisplayed(stickyPage.ListPriceDisc, true);
 	    isElementDisplayed(stickyPage.PriceVal, true);
 	    //isElementDisplayed(stickyPage.QTYBox, true);

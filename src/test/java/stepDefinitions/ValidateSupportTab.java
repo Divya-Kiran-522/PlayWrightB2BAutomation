@@ -1,17 +1,11 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
+import io.cucumber.java.en.Then;
 import pageObjects.SupportTabPage;
 
 public class ValidateSupportTab extends BaseClass {
-
-    Actions action = new Actions(driver);
-    SupportTabPage supportTabPage = PageFactory.initElements(driver, SupportTabPage.class);
-    Actions actions = new Actions(driver);
-
+    SupportTabPage supportTabPage = new SupportTabPage();
     @Then("^User click on Support tab$")
     public void User_click_on_Support_tab() throws Throwable{
         isElementDisplayed(supportTabPage.supporttab,true);
@@ -29,7 +23,7 @@ public class ValidateSupportTab extends BaseClass {
         //sendKeys(supportTabPage.Search, arg1);
         explicitWaitVisible(supportTabPage.verifySupportTab);
         searchSupport(arg1);
-        Thread.sleep(5000);
+        page.waitForTimeout(5000);
     }
 
     @Then("^Verify correct tabs are opened$")

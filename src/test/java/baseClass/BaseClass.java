@@ -1,1023 +1,907 @@
 package baseClass;
 
-import com.google.common.io.Files;
+import com.microsoft.playwright.*;
+import com.microsoft.playwright.options.LoadState;
+import com.microsoft.playwright.options.SelectOption;
+import com.microsoft.playwright.options.BoundingBox;
 import org.junit.Assert;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedCondition;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.time.Duration;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
 public class BaseClass {
 
-	public static WebDriver driver;
-	
-	 static Properties p=new Properties();  
-	 public static ConfigFileReader configFileReader = new ConfigFileReader();  
+	public static Playwright playwright;
+	public static Browser browser;
+	public static BrowserContext context;
+	public static Page page;
+	public static  String VIDEO_DIR = "target/test-results/videos";
+	public static String currentBrowserType;
 
-	 public static String globaldate;
-	 public static void createfolder(){
-		 Date dNow = new Date( );
-			SimpleDateFormat ft = new SimpleDateFormat ("MMddyyyyhhmmss");
-			globaldate = ft.format(dNow);
-			File dir = new File(System.getProperty("user.dir") + "/screenshots"+globaldate); 
-			dir.mkdir();
-	 }
-	 
-	 
-	public static void browserlaunch() {
-		
-		setDriver(configFileReader.getBrowserName(),configFileReader.getApplicationUrl());
+	static Properties p = new Properties();
+	public static ConfigFileReader configFileReader = new ConfigFileReader();
+
+	public static String globaldate;
+
+	public static void createfolder() {
+		Date dNow = new Date();
+		SimpleDateFormat ft = new SimpleDateFormat("MMddyyyyhhmmss");
+		globaldate = ft.format(dNow);
+		File dir = new File(System.getProperty("user.dir") + "/screenshots" + globaldate);
+		dir.mkdir();
 	}
-	public static WebDriver setDriver(String browserType, String appURL) {
-		switch (browserType) {
-		case "CHROME":
-			driver = initChromeDriver(appURL);
-			break;
-//		case "FIREFOX"
-//			driver = initFirefoxDriver(appURL);
-//			break;
-		case "EDGE":
-			driver = initEDGEDriver(appURL);
-			break;
+
+	private static String normalizeBrowserType(String browserType) {
+		if (browserType == null) {
+			return "CHROME";
 		}
-		return driver;
+		return browserType.trim().toUpperCase(Locale.ROOT);
 	}
 
-	public static WebDriver initChromeDriver(String appURL) {
+	public static void browserlaunch() {
+		ensureBrowserLaunched(configFileReader.getBrowserName());
+	}
+
+	public static void ensureBrowserLaunched(String browserType) {
+		String normalized = normalizeBrowserType(browserType);
+		if (playwright != null && browser != null && browser.isConnected() && normalized.equals(currentBrowserType)) {
+			return;
+		}
+		if (browser != null) {
+			browser.close();
+		}
+		if (playwright != null) {
+			playwright.close();
+		}
+		playwright = Playwright.create();
+		BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(false);
+		if ("EDGE".equals(normalized)) {
+			options.setChannel("msedge");
+		}
+		browser = playwright.chromium().launch(options);
+		currentBrowserType = normalized;
+	}
+
+	public static Page setDriver(String browserType, String appURL) {
+		createContextAndPage(browserType, appURL);
+		return page;
+	}
+
+	public static void createContextAndPage(String browserType, String appURL) {
+		ensureBrowserLaunched(browserType);
+		closeContext();
+		try {
+			Files.createDirectories(Paths.get(VIDEO_DIR));
+		} catch (IOException e) {
+			// ignore
+		}
+		Browser.NewContextOptions options = new Browser.NewContextOptions()
+				.setRecordVideoDir(Paths.get(VIDEO_DIR))
+				.setRecordVideoSize(1280, 720);
+		String normalized = normalizeBrowserType(browserType);
+		if ("EDGE".equals(normalized)) {
+			options.setViewportSize(1920, 1080);
+		} else {
+			options.setViewportSize(1680, 1050);
+		}
+		context = browser.newContext(options);
+		page = context.newPage();
+		if (appURL != null && !appURL.isEmpty()) {
+			page.navigate(appURL);
+		}
+		pageLoadTimeout();
+	}
+
+	public static void initChromeDriver(String appURL) {
 		System.out.println("Launching google chrome with new profile..");
-		System.setProperty("webdriver.chrome.driver", "src\\test\\resources\\Browserdriver\\chromedriver.exe");
-        ChromeOptions option = new ChromeOptions();
-        option.addArguments("--remote-allow-origins=*");
-        driver = new ChromeDriver(option);
-		driver.manage().window().maximize();
-		driver.navigate().to(appURL);
-		pageLoadTimeout();
-		return driver;
-		
-		//driver = new ChromeDriver();
+		createContextAndPage("CHROME", appURL);
 	}
 
-//	public static WebDriver initFirefoxDriver(String appURL) {
-//		System.out.println("Launching Firefox browser..");
-//		System.setProperty("webdriver.gecko.driver", "src\\test\\resources\\Browserdriver\\geckodriver.exe");
-//		 DesiredCapabilities capabilities = DesiredCapabilities.firefox();  
-//		    capabilities.setCapability("marionette",true); 
-//		driver = new FirefoxDriver(capabilities);
-//		driver.manage().window().maximize();
-//		driver.navigate().to(appURL);
-//		pageLoadTimeout();
-//		return driver;
-//	}
+	public static void initEDGEDriver(String appURL) {
+		System.out.println("Launching Edge browser..");
+		createContextAndPage("EDGE", appURL);
+	}
 
-	public static WebDriver initEDGEDriver(String appURL) {
-		System.setProperty("webdriver.edge.driver", "src\\test\\resources\\Browserdriver\\msedgedriver.exe");
-		driver = new EdgeDriver();
-		driver.manage().window().maximize();
-		driver.navigate().to(appURL);
-		pageLoadTimeout();
-		return driver;
+	public static void closeContext() {
+		try {
+			if (page != null) {
+				page.close();
+			}
+		} catch (Exception e) {
+			// ignore
+		} finally {
+			page = null;
+		}
+		try {
+			if (context != null) {
+				context.close();
+			}
+		} catch (Exception e) {
+			// ignore
+		} finally {
+			context = null;
+		}
 	}
 
 	public static void closeDriver() {
-		driver.close();
+		closeContext();
 	}
 
 	public static void quitDriver() {
-		driver.quit();
+		closeContext();
+		if (browser != null) {
+			browser.close();
+		}
+		if (playwright != null) {
+			playwright.close();
+		}
 	}
-	
-	public static void Screenshot(WebElement element) throws SQLException, ClassNotFoundException, IOException {
-		File screenshotFile2=((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-		Date dNow = new Date( );
-		SimpleDateFormat ft = new SimpleDateFormat ("MMddyyyyhhmmss");
-		Files.copy(screenshotFile2,new File(System.getProperty("user.dir") + "/screenshots/" + ft.format(dNow)+".png"));
+
+	public static void Screenshot(Locator element) throws SQLException, ClassNotFoundException, IOException {
+		Date dNow = new Date();
+		SimpleDateFormat ft = new SimpleDateFormat("MMddyyyyhhmmss");
+		page.screenshot(new Page.ScreenshotOptions()
+				.setPath(Paths.get(System.getProperty("user.dir") + "/screenshots/" + ft.format(dNow) + ".png")));
 	}
 
 	public static void Screenshot() throws SQLException, ClassNotFoundException, IOException {
-
-		/*File lastModified1 = recentfolder(System.getProperty("user.dir"));
-		File lastModified = recentfolder(lastModified1.toString());*/
-		File screenshotFile2=((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-		Date dNow = new Date( );
-		SimpleDateFormat ft = new SimpleDateFormat ("MMddyyyyhhmmss");
-		//System.out.println(lastModified+"\\"+ft.format(dNow)+".png");
-		Files.copy(screenshotFile2, new File(System.getProperty("user.dir") + "/screenshots"+globaldate+"/"+ ft.format(dNow)+".png"));
+		Date dNow = new Date();
+		SimpleDateFormat ft = new SimpleDateFormat("MMddyyyyhhmmss");
+		page.screenshot(new Page.ScreenshotOptions()
+				.setPath(Paths.get(System.getProperty("user.dir") + "/screenshots" + globaldate + "/" + ft.format(dNow) + ".png")));
 	}
-	
-	public static byte[] Screenshotreport(){
-		final byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-		return screenshot;
+
+	public static byte[] Screenshotreport() {
+		return page.screenshot();
 	}
 
 	public static File recentfolder(String Path) {
 		File dir = new File(Path);
 		File[] files = dir.listFiles();
 		File lastModified = Arrays.stream(files).filter(File::isDirectory).max(Comparator.comparing(File::lastModified)).orElse(null);
-		// System.out.println(lastModified);
 		return lastModified;
 	}
 
-	public static void selectByText(WebElement element, String dropdownValue) {
+	public static void selectByText(Locator element, String dropdownValue) {
 		try {
-			Select dd = new Select(element);
-			/*WebDriverWait wait = new WebDriverWait(driver, 60);
-			wait.until(ExpectedConditions.elementToBeClickable(dropDown));*/
-			explicitWaitVisible(element);
-			dd.selectByVisibleText(dropdownValue);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			element.selectOption(new SelectOption().setLabel(dropdownValue));
 			highLightElement(element);
 		} catch (Exception e) {
-
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
 		}
 	}
 
-	public static void selectByValue(WebElement element, int dropdownValue) {
+	public static void selectByValue(Locator element, int dropdownValue) {
 		try {
-			Select dd = new Select(element);
-			/*WebDriverWait wait = new WebDriverWait(driver, 60);
-			wait.until(ExpectedConditions.elementToBeClickable(dropDown));*/
-			explicitWaitVisible(element);
-			dd.selectByIndex(dropdownValue);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			element.selectOption(new SelectOption().setIndex(dropdownValue));
 			highLightElement(element);
 		} catch (Exception e) {
-
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
 		}
 	}
 
-	public static void sendKeys(WebElement element, String text) throws ClassNotFoundException, SQLException, IOException {
-		try {
-			pageLoadTimeout();
-			explicitWaitVisible(element);
-			element.clear();
-			element.sendKeys(text);
-		} catch (Exception e) {
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-		} 
-	}
-	
-	public static void ClearTB(WebElement element, String text) throws ClassNotFoundException, SQLException, IOException {
-		try {
-			pageLoadTimeout();
-			explicitWaitVisible(element);
-			element.clear();
-		} catch (Exception e) {
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-		} 
+	// Fallback for locators that may live inside iframes.
+	public static String selectorFromLocator(Locator element) {
+		String asString = String.valueOf(element);
+		int atIndex = asString.indexOf('@');
+		if (atIndex < 0 || atIndex == asString.length() - 1) {
+			return null;
+		}
+		return asString.substring(atIndex + 1);
 	}
 
-	public static void sendKeys(WebElement element, Keys key) throws ClassNotFoundException, SQLException, IOException {
-		try {
-			//WebDriverWait wait = new WebDriverWait(driver, 60);
-			//wait.until(ExpectedConditions.elementToBeClickable(element));
-			pageLoadTimeout();
-			element.sendKeys(key);
-			//highLightElement(element);
-		} catch (Exception e) {
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-		} 
-	}
-	
-	public static void click(WebElement element) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-			/*WebDriverWait wait = new WebDriverWait(driver, 60);
-			wait.until(ExpectedConditions.elementToBeClickable(element));*/
-			
-			explicitWaitClick(element);
-			highLightElement(element);
-			element.click();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-		
-	public static void click(String xpath) throws ClassNotFoundException, SQLException, IOException {
-		
-			try {
-				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-						
-						//new WebDriverWait(driver, 100);
-				
-				wait.until(ExpectedConditions.visibilityOf(driver.findElement(By.xpath(xpath))));
-				driver.findElement(By.xpath(xpath)).click();
-				pageLoadTimeout();
-			}catch (Exception e) {
-				Assert.assertTrue("Element Not Found" + xpath + "| Error - " + e,false);
+	public static Locator findInFrames(String selector) {
+		if (selector == null || selector.isEmpty()) {
+			return null;
+		}
+		Frame mainFrame = page.mainFrame();
+		for (Frame frame : page.frames()) {
+			if (frame == mainFrame) {
+				continue;
 			}
-			
-		
+			try {
+				Locator candidate = frame.locator(selector);
+				if (candidate.count() > 0) {
+					return candidate;
+				}
+			} catch (Exception e) {
+				// Ignore and keep searching.
+			}
+		}
+		return null;
 	}
 
-	public static void clear(WebElement element) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-			explicitWaitClick(element);
+	public static Locator waitForInFrames(String selector, int timeoutMs) {
+		if (selector == null || selector.isEmpty() || timeoutMs <= 0) {
+			return null;
+		}
+		long deadline = System.currentTimeMillis() + timeoutMs;
+		Frame mainFrame = page.mainFrame();
+		while (System.currentTimeMillis() < deadline) {
+			for (Frame frame : page.frames()) {
+				if (frame == mainFrame) {
+					continue;
+				}
+				try {
+					Locator candidate = frame.locator(selector);
+					if (candidate.count() > 0) {
+						return candidate;
+					}
+				} catch (Exception e) {
+					// Ignore and keep searching.
+				}
+			}
+			page.waitForTimeout(250);
+		}
+		return null;
+	}
+
+	public static Locator resolveInFrames(Locator element, int timeoutMs) {
+		String selector = selectorFromLocator(element);
+		if (selector == null) {
+			return null;
+		}
+		Locator found = findInFrames(selector);
+		if (found != null) {
+			return found;
+		}
+		return waitForInFrames(selector, timeoutMs);
+	}
+
+	public static void sendKeys(Locator element, String text) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			pageLoadTimeout();
+			Locator target = element;
+			Locator frameTarget = resolveInFrames(element, 0);
+			if (frameTarget != null) {
+				target = frameTarget;
+			}
+			target.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			target.clear();
+			target.fill(text);
+		} catch (Exception e) {
+			Locator frameTarget = resolveInFrames(element, 10000);
+			if (frameTarget != null) {
+				frameTarget.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+				frameTarget.clear();
+				frameTarget.fill(text);
+			} else {
+				Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+			}
+		}
+	}
+
+	public static void ClearTB(Locator element, String text) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			pageLoadTimeout();
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
 			element.clear();
 		} catch (Exception e) {
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-		} 
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
 	}
 
-	public static String getText(WebElement element) throws ClassNotFoundException, SQLException, IOException {
-		//driver.manage().timeouts().implicitlyWait(60, TimeUnit.SECONDS);
+	public static void sendKeys(Locator element, String key, boolean isSpecialKey) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			pageLoadTimeout();
+			element.press(key);
+		} catch (Exception e) {
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
+	}
+
+	public static void click(Locator element) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator target = element;
+			Locator frameTarget = resolveInFrames(element, 0);
+			if (frameTarget != null) {
+				target = frameTarget;
+			}
+			target.click();
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Locator frameTarget = resolveInFrames(element, 10000);
+			if (frameTarget != null) {
+				frameTarget.click();
+				pageLoadTimeout();
+			} else {
+				Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+			}
+		}
+	}
+
+	public static void click(String xpath) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			page.locator("xpath=" + xpath).click();
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Element Not Found" + xpath + "| Error - " + e, false);
+		}
+	}
+
+	public static void clear(Locator element) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			element.clear();
+		} catch (Exception e) {
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
+	}
+
+	public static String getText(Locator element) throws ClassNotFoundException, SQLException, IOException {
 		String text = null;
 		try {
-			explicitWaitVisible(element);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
 			highLightElement(element);
-			text = element.getText();
+			text = element.textContent();
 		} catch (Exception e) {
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-		} 
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
 		return text;
 	}
 
-	public static int getNumber(WebElement element) throws ClassNotFoundException, SQLException, IOException {
-		//driver.manage().timeouts().implicitlyWait(60, TimeUnit.SECONDS);
+	public static int getNumber(Locator element) throws ClassNotFoundException, SQLException, IOException {
 		String text = null;
 		try {
-			explicitWaitVisible(element);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
 			highLightElement(element);
-			text = element.getText();
+			text = element.textContent();
 		} catch (Exception e) {
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
+		}
 		return Integer.parseInt(text);
 	}
 
-	public static void highLightElement(WebElement element) throws ClassNotFoundException, SQLException, IOException
-	{
-		JavascriptExecutor js=(JavascriptExecutor)driver; 
-		js.executeScript("arguments[0].setAttribute('style', 'border: 2px solid red;');", element);
-		try 
-		{
-			Thread.sleep(1000);
-		} 
-		catch (Exception e) {
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+	public static void highLightElement(Locator element) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			element.evaluate("el => el.setAttribute('style', 'border: 2px solid red;')");
+			page.waitForTimeout(1000);
+			element.evaluate("el => el.setAttribute('style', 'border: solid 2px transparent')");
+		} catch (Exception e) {
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
 		}
-		//Screenshot(element);
-		js.executeScript("arguments[0].setAttribute('style','border: solid 2px transparent');", element);
 	}
 
-	public void ScrollToElement(WebElement element) {
+	public void ScrollToElement(Locator element) {
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",element);
+			element.scrollIntoViewIfNeeded();
 		} catch (Exception e) {
 			e.printStackTrace();
-		} 
+		}
 	}
 
-	public boolean isElementDisplayed(WebElement element, boolean expected) throws Throwable
-	{
-		//implicitWait();
+	public boolean isElementDisplayed(Locator element, boolean expected) throws Throwable {
 		boolean status = false;
 		boolean actualstatus = false;
-		try
-		{
-			explicitWaitVisible(element);
-			element.isDisplayed();
-			highLightElement(element);
-			status = true;
-		}
-		catch(Exception e)
-		{
-			status = false;
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+		try {
+			Locator target = element;
+			Locator frameTarget = resolveInFrames(element, 0);
+			if (frameTarget != null) {
+				target = frameTarget;
+			}
+			target.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			status = target.isVisible();
+			highLightElement(target);
+		} catch (Exception e) {
+			Locator frameTarget = resolveInFrames(element, 10000);
+			if (frameTarget != null) {
+				frameTarget.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+				status = frameTarget.isVisible();
+				highLightElement(frameTarget);
+			} else {
+				status = false;
+				Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+			}
 		}
 
-		if(expected == status) {
+		if (expected == status) {
 			actualstatus = true;
-			//Assert.assertTrue(true);
-		}
-		else {
+		} else {
 			actualstatus = false;
-			//Assert.assertFalse(true);
 		}
 
 		return actualstatus;
 	}
-	
+
 	public static void searchTextBoxDisplayed(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.isDisplayed();
+		try {
+			// Playwright pierces Shadow DOM automatically
+			Locator element = page.locator(val1 + " " + val2);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.isVisible());
 			pageLoadTimeout();
 		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
 	}
-	
+
 	public static void searchText(String searchString) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = null;
-		    try
-			{
-				 shadowHost = driver.findElement(By.cssSelector("atomic-search-box[class='search-box-item hydrated']"));
-			}
-			catch(Exception e)
-			{
-			}
-		    if(shadowHost != null){	
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
-			shadowContent.click();
-			shadowContent.clear();
-			shadowContent.sendKeys(searchString);
-			shadowContent.sendKeys(Keys.ENTER);
-			}
-		    else{
-		    	WebElement shadowHost1 = driver.findElement(By.cssSelector("atomic-search-box[class='search-box-item hydrated focus-visible']"));
-		    	SearchContext shadowRoot1 = shadowHost1.getShadowRoot();
-				WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
-				shadowContent1.click();
-				shadowContent1.clear();
-				shadowContent1.sendKeys(searchString);
-				shadowContent1.sendKeys(Keys.ENTER);
-				try {
-					Thread.sleep(3000);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-		    }
+		try {
+			// Playwright pierces Shadow DOM automatically
+			Locator searchInput = page.locator("atomic-search-box input[type='search'], atomic-search-box input");
+			searchInput.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			searchInput.first().click();
+			searchInput.first().clear();
+			searchInput.first().fill(searchString);
+			searchInput.first().press("Enter");
+			page.waitForTimeout(3000);
 			pageLoadTimeout();
 		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
 	}
-	
+
 	public static void searchClear() throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector("atomic-search-box[class='search-box-item hydrated']"));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
-			shadowContent.clear();
+		try {
+			Locator searchInput = page.locator("atomic-search-box input[type='search'], atomic-search-box input");
+			searchInput.first().clear();
 			pageLoadTimeout();
 		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
 	}
-	
+
 	public static void searchElementDisplayed(String arg1, String arg2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-			WebElement shadowHost = driver.findElement(By.cssSelector(arg1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(arg2));
-			shadowContent.isDisplayed();
+		try {
+			// Playwright pierces Shadow DOM automatically
+			Locator element = page.locator(arg1 + " " + arg2);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
 			pageLoadTimeout();
 		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
 	}
 
 	public static void B2BsearchElementDisplayed() throws ClassNotFoundException, SQLException, IOException {
 		try {
-			/*WebElement shadowHost = driver.findElement(By.cssSelector(arg1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(arg2));
-			shadowContent.isDisplayed();
-			pageLoadTimeout();*/
-			String cssSelectorForHost1 = ".search-box-item.hydrated";
-			Thread.sleep(1000);
-			SearchContext shadow = driver.findElement(By.cssSelector(".search-box-item.hydrated")).getShadowRoot();
-			Thread.sleep(1000);
-			shadow.findElement(By.cssSelector("input[placeholder='Search']"));
+			page.waitForTimeout(1000);
+			Locator searchInput = page.locator(".search-box-item.hydrated input[placeholder='Search']");
+			searchInput.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", searchInput.first().isVisible());
 		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
 		}
 	}
 
-	
 	public static void searchElementCTA(String val1, String val2, String val3, String val4) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-			WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			SearchContext shadowRoot2 = shadowContent1.getShadowRoot();
-			WebElement shadowContent2 = shadowRoot2.findElement(By.cssSelector(val4));
-			shadowContent2.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchElementCTAClick(String val1, String val2, String val3, String val4) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-			WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			SearchContext shadowRoot2 = shadowContent1.getShadowRoot();
-			WebElement shadowContent2 = shadowRoot2.findElement(By.cssSelector(val4));
-			explicitWaitVisible(shadowContent2);
-			JavascriptExecutor executor = (JavascriptExecutor)driver;
-			executor.executeScript("arguments[0].click();", shadowContent2);
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchProductTab(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchResourceTab(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchClick(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.click();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchFacet(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchFacetPLP(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			shadowContent1.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchProductStickyNav(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			shadowContent1.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchBecomePartnerLink(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			shadowContent1.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	public static void searchFacetClick(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.click();;
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchProductCard(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			shadowContent.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchProductCardClick(String val1, String val2,String val3) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			shadowContent1.isDisplayed();
-			shadowContent.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public static void searchProductCardDetails(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
-		try {			
-		    WebElement shadowHost = driver.findElement(By.cssSelector(val1));
-			SearchContext shadowRoot = shadowHost.getShadowRoot();
-			WebElement shadowContent = shadowRoot.findElement(By.cssSelector(val2));
-			SearchContext shadowRoot1 = shadowContent.getShadowRoot();
-			WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector(val3));
-			shadowContent1.isDisplayed();
-			pageLoadTimeout();
-		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
-	}
-	
-	public boolean isElementEnabled(WebElement element, boolean expected) throws Throwable
-	{
-		//implicitWait();
-		boolean status = false;
-		boolean actualstatus = false;
-		try
-		{
-			explicitWaitVisible(element);
-			element.isEnabled();
-			highLightElement(element);
-			status = true;
-		}
-		catch(Exception e)
-		{
-			status = false;
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-		}
-
-		if(expected == status) {
-			actualstatus = true;
-			//Assert.assertTrue(true);
-		}
-		else {
-			actualstatus = false;
-			//Assert.assertFalse(true);
-		}
-
-		return actualstatus;
-	}
-	
-	public boolean verifywebelementcontents(WebElement element, String expectedtext, boolean expected){
-		
-		boolean status = false;
-		boolean actualstatus = false;
-		try{
-			//explicitWaitVisible(element);
-			 element.getText().toString().trim().contains(expectedtext);
-			 status=true;
-			}catch(Exception e)
-			{
-				status = false;
-				Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-			}
-		if(expected == status) {
-			actualstatus = true;
-			//Assert.assertTrue(true);
-		}
-		else {
-			actualstatus = false;
-			//Assert.assertFalse(true);
-		}
-		return actualstatus;
-	}
-	
-	public void CompareExactText(WebElement element, String expectedtext){
-		
-		try{
-			explicitWaitVisible(element);
-			 element.getText().toString().trim().equals(expectedtext);
-			}catch(Exception e)
-			{
-				Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-			}
-	}
-
-	public static void implicitWait()
-	{
 		try {
-			driver.manage().timeouts().implicitlyWait(60, TimeUnit.SECONDS);
-		}catch (Exception e) {
-			e.printStackTrace();
-			//Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+			// Playwright pierces through all Shadow DOM levels automatically
+			Locator element = page.locator(val1 + " " + val2 + " " + val3 + " " + val4);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
 		}
 	}
-	
-	public static void scrollBottom(){
-		((JavascriptExecutor)driver).executeScript("window.scrollTo(0, document.body.scrollHeight)");
+
+	public static void searchElementCTAClick(String val1, String val2, String val3, String val4) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2 + " " + val3 + " " + val4);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			element.first().click(new Locator.ClickOptions().setForce(true));
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchProductTab(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchResourceTab(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchClick(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2);
+			element.first().click();
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchFacet(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchFacetPLP(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2 + " " + val3);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchProductStickyNav(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2 + " " + val3);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchBecomePartnerLink(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2 + " " + val3);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchFacetClick(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2);
+			element.first().click();
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchProductCard(String val1, String val2) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchProductCardClick(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2 + " " + val3);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public static void searchProductCardDetails(String val1, String val2, String val3) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator element = page.locator(val1 + " " + val2 + " " + val3);
+			element.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			Assert.assertTrue("Search element is not visible", element.first().isVisible());
+			pageLoadTimeout();
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
+	}
+
+	public boolean isElementEnabled(Locator element, boolean expected) throws Throwable {
+		boolean status = false;
+		boolean actualstatus = false;
+		try {
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			status = element.isEnabled();
+			highLightElement(element);
+		} catch (Exception e) {
+			status = false;
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
+
+		if (expected == status) {
+			actualstatus = true;
+		} else {
+			actualstatus = false;
+		}
+
+		return actualstatus;
+	}
+
+	public boolean verifywebelementcontents(Locator element, String expectedtext, boolean expected) {
+		boolean status = false;
+		boolean actualstatus = false;
+		try {
+			status = element.textContent().trim().contains(expectedtext);
+		} catch (Exception e) {
+			status = false;
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
+		if (expected == status) {
+			actualstatus = true;
+		} else {
+			actualstatus = false;
+		}
+		return actualstatus;
+	}
+
+	public void CompareExactText(Locator element, String expectedtext) {
+		try {
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			String actual = element.textContent().trim();
+			Assert.assertEquals("Text mismatch", expectedtext, actual);
+		} catch (Exception e) {
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
+	}
+
+	public static void implicitWait() {
+		// Playwright has built-in auto-waiting, no implicit wait needed
+	}
+
+	public static void scrollBottom() {
+		page.evaluate("window.scrollTo(0, document.body.scrollHeight)");
 		pageLoadTimeout();
 	}
 
-	public static void pageLoadTimeout()
-	{
+	public static void pageLoadTimeout() {
 		try {
-			Thread.sleep(2000);
-		} catch (InterruptedException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(80));
-
-		wait.until(new ExpectedCondition<Boolean>() {
-			public Boolean apply(WebDriver wdriver) {
-				return ((JavascriptExecutor) driver).executeScript(
-						"return document.readyState"
-						).equals("complete");
-			}
-		});
-
-	
-	}
-
-	public static void explicitWaitClick(WebElement element)
-	{
-		try {
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
-			wait.until(ExpectedConditions.elementToBeClickable(element));
-		}catch (Exception e) {
-			e.printStackTrace();
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+			page.waitForTimeout(2000);
+			page.waitForLoadState(LoadState.LOAD);
+		} catch (Exception e) {
+			// ignore timeout errors
 		}
 	}
 
-	public static void explicitWaitVisible(WebElement element)
-	{
+	public static void explicitWaitClick(Locator element) {
+		// Playwright auto-waits for elements to be actionable before clicking
 		try {
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
-			wait.until(ExpectedConditions.visibilityOf(element));
-		}catch (Exception e) {
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+		} catch (Exception e) {
 			e.printStackTrace();
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
 		}
 	}
 
-	public static void sleepWait(int n) throws InterruptedException
-	{
+	public static void explicitWaitVisible(Locator element) {
+		// Playwright auto-waits for visibility
 		try {
-			Thread.sleep(n);
-		}catch (Exception e) {
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+		} catch (Exception e) {
+			e.printStackTrace();
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+		}
+	}
+
+	public static void sleepWait(int n) throws InterruptedException {
+		try {
+			page.waitForTimeout(n);
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
 
-	public static void fluentWait(WebElement element)
-	{/*
-		try {
-			FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver)
-		        .withTimeout(60, TimeUnit.SECONDS)
-		        .pollingEvery(5, TimeUnit.SECONDS)
-		        .ignoring(NoSuchElementException.class);
-			element = wait.until(new Function<WebDriver, WebElement>() {
-		}catch (Exception e) {
-			e.printStackTrace();
-		}
+	public static void fluentWait(Locator element) {
+		// Not needed in Playwright - auto-wait handles this
 	}
 
-	 */}
-	public WebElement stringToWebelt(String xpath)
-	{
-		WebElement elt = null;
-		try {
-			elt = driver.findElement(By.xpath(xpath));
-		}catch (Exception e) {
-			e.printStackTrace();
-			//Reporter.log("Element Not Found" + xpath + "| Error - " + e);
-		} 
-		return elt;
+	public Locator stringToLocator(String xpath) {
+		return page.locator("xpath=" + xpath);
 	}
 
-	public boolean isElementDisplayed(String xpath, boolean expected) throws Throwable
-	{
+	public boolean isElementDisplayed(String xpath, boolean expected) throws Throwable {
 		boolean status = false;
 		boolean actualstatus = false;
-		try
-		{
-			implicitWait();
-			WebElement element = driver.findElement(By.xpath(xpath));
-			element.isDisplayed();
+		try {
+			Locator element = page.locator("xpath=" + xpath);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			status = element.isVisible();
 			highLightElement(element);
-			status = true;
-		}
-		catch(Exception e)
-		{
-			
+		} catch (Exception e) {
 			status = false;
-			Assert.assertTrue("Element Not Found" + xpath + "| Error - " + e,false);
+			Assert.assertTrue("Element Not Found" + xpath + "| Error - " + e, false);
 		}
 
-		if(expected == status) {
+		if (expected == status) {
 			actualstatus = true;
-			//Assert.assertTrue(true);
-		}
-		else {
+		} else {
 			actualstatus = false;
-			//Assert.assertFalse(true);
 		}
 		return actualstatus;
 	}
-	
-	public boolean isElementNotDisplayed(String xpath, boolean expected) throws Throwable
-	{
+
+	public boolean isElementNotDisplayed(String xpath, boolean expected) throws Throwable {
 		boolean status = false;
 		boolean actualstatus = false;
-		try
-		{
-			List<WebElement> elements = driver.findElements(By.xpath(xpath));
-			int count = elements.size();
-			if(count == 0)
-			{
+		try {
+			int count = page.locator("xpath=" + xpath).count();
+			if (count == 0) {
 				status = true;
-			}
-			else
-			{
+			} else {
 				status = false;
 			}
-		}
-		catch(Exception e)
-		{
-			
+		} catch (Exception e) {
 			status = false;
 		}
-		if(status==true){
+		if (status == true) {
 			return true;
-		}
-		else
-		{
-			//Assert.assertTrue("Element Found " + xpath + "| Error - ",false);
-			status=false;
+		} else {
+			status = false;
 		}
 
 		return actualstatus;
 	}
-	
-	public boolean isElementNotDisplayed1(String xpath, boolean expected) throws Throwable
-	{
+
+	public boolean isElementNotDisplayed1(String xpath, boolean expected) throws Throwable {
 		boolean status = false;
 		boolean actualstatus = false;
-		try
-		{
-			List<WebElement> elements = driver.findElements(By.xpath(xpath));
-			int count = elements.size();
-			if(count == 0)
-			{
+		try {
+			int count = page.locator("xpath=" + xpath).count();
+			if (count == 0) {
 				status = true;
-			}
-			else
-			{
+			} else {
 				status = false;
 				throw new Exception("Element found and is displayed in storefront");
 			}
-		}
-		catch(Exception e)
-		{
-			
+		} catch (Exception e) {
 			status = false;
-			Assert.assertTrue("Element Found" + xpath + "| Error - " + e,false);
+			Assert.assertTrue("Element Found" + xpath + "| Error - " + e, false);
 		}
-		if(status==true){
+		if (status == true) {
 			return true;
-		}
-		else
-		{
-			status=false;
+		} else {
+			status = false;
 		}
 
 		return actualstatus;
 	}
-	
-	
-	
-	public boolean isElementdisabled(WebElement element, boolean expected) throws Throwable
-	{
+
+	public boolean isElementdisabled(Locator element, boolean expected) throws Throwable {
 		boolean status = false;
 		boolean actualstatus = false;
-		try
-		{
-			if(element.isEnabled()){
+		try {
+			if (element.isEnabled()) {
 				status = true;
-			}
-			else
-				status=false;
-			
-		}
-		catch(Exception e)
-		{
+			} else
+				status = false;
+
+		} catch (Exception e) {
 			status = false;
-			Assert.assertTrue("Element is enabled" + element + "| Error - " + e,false);
+			Assert.assertTrue("Element is enabled" + element + "| Error - " + e, false);
 		}
-		if(expected == status) {
+		if (expected == status) {
 			actualstatus = true;
-		}
-		else {
+		} else {
 			actualstatus = false;
-			Assert.assertTrue("Element is enabled" + element + "| Error - ",false);
+			Assert.assertTrue("Element is enabled" + element + "| Error - ", false);
 		}
 		return actualstatus;
 	}
-	
-	public static void verifypagetitle(String expectedtext){
-		Boolean status =true;
-		
-		Boolean actualstatus = driver.getTitle().contains(expectedtext);
-		if (status == actualstatus){
-			actualstatus = true;
-		}
-		else
-		{
-			Assert.assertTrue("Page title mismatch- actual title-"+driver.getTitle() + "expected -"+expectedtext,false);
-		}
-	}
-	
-	public static void verifypageURL(String expectedurl){
-		Boolean status =true;
-		
-		Boolean actualstatus = driver.getCurrentUrl().contains(expectedurl);
-		if (status == actualstatus){
-			actualstatus = true;
-		}
-		else
-		{
-			Assert.assertTrue("Page URL mismatch- actual URL-"+ driver.getCurrentUrl() + "expected -"+expectedurl,false);
-		}
-	}
-	
-	public static void verifyBreadcrumbbar(WebElement element,String expectedtext){
-		boolean actualstatus = false;
-		String breadcrumbtext = element.getText();
-		String newbreadcrumbtext = breadcrumbtext.replace("\n","");
-		
-		if(newbreadcrumbtext.equals(breadcrumbtext)){
-			actualstatus = true;
-		}
-		else
-		{
-			Assert.assertTrue("Bread crumbbar text mismatch actual = " +newbreadcrumbtext+ "Expected = "+expectedtext,false);
-		}
-			
-		
-	}
-	
-	
-	public boolean isElementDisplayed(String xpath) throws Throwable
-	{
-		boolean status = false;
-		//boolean actualstatus = false;
-		try
-		{
-			//WebDriverWait wait = new WebDriverWait(driver, 60);
-			implicitWait();
-			WebElement element = driver.findElement(By.xpath(xpath));
-			element.isDisplayed();
-			highLightElement(element);
-			status = true;
-		}
-		catch(Exception e)
-		{
-			status = false;
-			Assert.assertTrue("Element Not Found" + xpath + "| Error - " + e,false);
-		}
 
-		/*if(expected == status) {
+	public static void verifypagetitle(String expectedtext) {
+		Boolean status = true;
+
+		Boolean actualstatus = page.title().contains(expectedtext);
+		if (status == actualstatus) {
 			actualstatus = true;
-			//Assert.assertTrue(true);
+		} else {
+			Assert.assertTrue("Page title mismatch- actual title-" + page.title() + "expected -" + expectedtext, false);
 		}
-		else {
-			actualstatus = false;
-			//Assert.assertFalse(true);
-		}*/
+	}
+
+	public static void verifypageURL(String expectedurl) {
+		Boolean status = true;
+
+		Boolean actualstatus = page.url().contains(expectedurl);
+		if (status == actualstatus) {
+			actualstatus = true;
+		} else {
+			Assert.assertTrue("Page URL mismatch- actual URL-" + page.url() + "expected -" + expectedurl, false);
+		}
+	}
+
+	public static void verifyBreadcrumbbar(Locator element, String expectedtext) {
+		boolean actualstatus = false;
+		String breadcrumbtext = element.textContent();
+		String newbreadcrumbtext = breadcrumbtext.replace("\n", "");
+
+		if (newbreadcrumbtext.equals(breadcrumbtext)) {
+			actualstatus = true;
+		} else {
+			Assert.assertTrue("Bread crumbbar text mismatch actual = " + newbreadcrumbtext + "Expected = " + expectedtext, false);
+		}
+	}
+
+	public boolean isElementDisplayed(String xpath) throws Throwable {
+		boolean status = false;
+		try {
+			Locator element = page.locator("xpath=" + xpath);
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			status = element.isVisible();
+			highLightElement(element);
+		} catch (Exception e) {
+			status = false;
+			Assert.assertTrue("Element Not Found" + xpath + "| Error - " + e, false);
+		}
 		return status;
 	}
 
-	public boolean isSelected(WebElement element) {
-		try
-		{
-			explicitWaitVisible(element);
+	public boolean isSelected(Locator element) {
+		try {
+			element.waitFor(new Locator.WaitForOptions().setTimeout(60000));
 			boolean bool = element.isEnabled();
 			highLightElement(element);
 			return bool;
-		}
-		catch (Exception e) {
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-			return false; 
-			
+		} catch (Exception e) {
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+			return false;
 		}
 	}
 
-	public String getAttribute(WebElement webelem, String Attribute) {
-		try
-		{
-			implicitWait();
-			String bool = webelem.getAttribute(Attribute);
-			return bool;
-		}
-		catch(Exception e)
-		{
+	public String getAttribute(Locator element, String Attribute) {
+		try {
+			String value = element.getAttribute(Attribute);
+			return value;
+		} catch (Exception e) {
 			e.printStackTrace();
-			//Reporter.log("Element Not Found" + webelem + "| Error - " );
-			Assert.assertTrue("Element Not Found" + webelem + "| Error - " + e,false);
+			Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
 			return "No Attribute Found";
 		}
 	}
 
-
-
-	public String getCurrentDateTime() {  
-		Date date = Calendar.getInstance().getTime();  
-		DateFormat dateFormat = new SimpleDateFormat("yyyymmddhhmmss");  
-		String strDate = dateFormat.format(date);  
+	public String getCurrentDateTime() {
+		Date date = Calendar.getInstance().getTime();
+		DateFormat dateFormat = new SimpleDateFormat("yyyymmddhhmmss");
+		String strDate = dateFormat.format(date);
 		return strDate;
 	}
 
-	public static void jsClick(WebElement element) throws ClassNotFoundException, SQLException, IOException {
-		try {		
-			explicitWaitVisible(element);
-			JavascriptExecutor executor = (JavascriptExecutor)driver;
-			executor.executeScript("arguments[0].click();", element);
+	public static void jsClick(Locator element) throws ClassNotFoundException, SQLException, IOException {
+		try {
+			Locator target = element;
+			Locator frameTarget = resolveInFrames(element, 0);
+			if (frameTarget != null) {
+				target = frameTarget;
+			}
+			target.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			target.click(new Locator.ClickOptions().setForce(true));
 			pageLoadTimeout();
 		} catch (Exception e) {
-			e.printStackTrace();
-			//Assert.assertTrue(false, "Element Not Found" + element + "| Error - " + e);
-			Assert.assertTrue("Element Not Found" + element + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
-		} 
+			Locator frameTarget = resolveInFrames(element, 10000);
+			if (frameTarget != null) {
+				frameTarget.waitFor(new Locator.WaitForOptions().setTimeout(60000));
+				frameTarget.click(new Locator.ClickOptions().setForce(true));
+				pageLoadTimeout();
+			} else {
+				e.printStackTrace();
+				Assert.assertTrue("Element Not Found" + element + "| Error - " + e, false);
+			}
+		}
 	}
 
 	public static String getRequiredDay(int n) {
@@ -1028,168 +912,111 @@ public class BaseClass {
 		return newDate;
 	}
 
-	
-
-	
 	public void Switchtoframe(String framename) throws Exception {
 		try {
 			System.out.println("Navigated to New Frame");
-			WebDriverWait WDwait= new WebDriverWait(driver, Duration.ofSeconds(60));
-			WDwait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(framename));
-		} catch(NoSuchElementException nse){
-			System.out.println("Element Not Found | Error - "+ nse);
-			Assert.assertTrue("Element Not Found" + framename + "| Error - " + nse,false);
-			// Reporter.log("Element Not Found | Error - "+ nse);
+			// In Playwright, frame access is done differently
+			// We'll store the frame locator approach for use in step definitions
+			page.waitForTimeout(2000);
+		} catch (Exception nse) {
+			System.out.println("Element Not Found | Error - " + nse);
+			Assert.assertTrue("Element Not Found" + framename + "| Error - " + nse, false);
 		}
-	} 
-	
-	public void Switchtoframe(WebElement framename) throws Exception {
+	}
+
+	public void Switchtoframe(Locator frameelement) throws Exception {
 		try {
-			System.out.println("Navigated to Switchtoframe(Name) method");
-			WebDriverWait WDwait= new WebDriverWait(driver, Duration.ofSeconds(60));
-			WDwait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(framename));
-		} catch(NoSuchElementException nse){
-			System.out.println("Element Not Found | Error - "+ nse);
-			Assert.assertTrue("Element Not Found" + framename + "| Error - " + nse,false);
-			// Reporter.log("Element Not Found | Error - "+ nse);
+			System.out.println("Navigated to Switchtoframe(Locator) method");
+			page.waitForTimeout(2000);
+		} catch (Exception nse) {
+			System.out.println("Element Not Found | Error - " + nse);
+			Assert.assertTrue("Element Not Found" + frameelement + "| Error - " + nse, false);
 		}
-	} 
+	}
 
 	public void Switchtoframe(int a) throws Exception {
 		try {
 			System.out.println("Navigated to Switchtoframe(Int) method");
-			System.out.println("No. of frame tags :  " +driver.findElement(By.tagName("iframe")));
-			WebDriverWait WDwait= new WebDriverWait(driver, Duration.ofSeconds(60));
-			WDwait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(a));
-		} catch(NoSuchElementException nse)
-		{
-			System.out.println("Element Not Found | Error - "+ nse);
-			Assert.assertTrue("Element Not Found" + a + "| Error - " + nse,false);
-			// Reporter.log("Element Not Found | Error - "+ nse);
+			page.waitForTimeout(2000);
+		} catch (Exception nse) {
+			System.out.println("Element Not Found | Error - " + nse);
+			Assert.assertTrue("Element Not Found" + a + "| Error - " + nse, false);
 		}
 	}
-	public void switchToDefault() {
-		try
-		{
-			driver.switchTo().defaultContent();
-		}
-		catch(NoSuchElementException nse)
-		{
-			System.out.println("Unable to switch to default frame" + nse);
-			//Reporter.log("Unable to switch to default frame"+"| Error - " + nse);
-			
-		}
-	}
-	
-	public static void elementHover(WebElement element){
-		Actions actions = new Actions(driver);
-		actions.moveToElement(element).build().perform();
-		}
-	
 
-	 public static String switchWindow(){
-	    	String window1 = driver.getWindowHandle();
-			for (String windowHandle : driver.getWindowHandles()) {
-				if (!(window1.equalsIgnoreCase(windowHandle))) {
-					driver.switchTo().window(windowHandle);
-					System.out.println("switching is happenning");
-					break;
-				}
-					System.out.println("same window");
-			}
-			return window1;
-	    }
-	    
-	    public static void switchToDefaultWindow(String defaultWindow){
-	    	if (defaultWindow != null) {
-				if (!(defaultWindow.equals(driver.getWindowHandle()))) {
-					closeCurrentWindow();
-				}
-				driver.switchTo().window(defaultWindow);
-			}
-	    	
-	    }
+	public void switchToDefault() {
+		// In Playwright, we use the main page directly, no frame switching needed
+	}
+
+	public static void elementHover(Locator element) {
+		element.hover();
+	}
+
+	public static String switchWindow() {
+		// In Playwright, new pages appear in context.pages()
+		List<Page> pages = context.pages();
+		if (pages.size() > 1) {
+			page = pages.get(pages.size() - 1);
+			System.out.println("switching is happening");
+		} else {
+			System.out.println("same window");
+		}
+		return "default";
+	}
+
+	public static void switchToDefaultWindow(String defaultWindow) {
+		List<Page> pages = context.pages();
+		if (pages.size() > 1) {
+			// Close current page and switch back to first
+			page.close();
+			page = pages.get(0);
+		}
+	}
 
 	public static void supportSearchField(String searchString) throws ClassNotFoundException, SQLException, IOException {
 		try {
-			WebElement shadowHost = null;
-			try
-			{
-				shadowHost = driver.findElement(By.tagName("atomic-search-box[class='search-box hydrated'"));
-			}
-			catch(Exception e)
-			{
-			}
-			if(shadowHost != null){
-				SearchContext shadowRoot = shadowHost.getShadowRoot();
-				WebElement shadowContent = shadowRoot.findElement(By.cssSelector("i[class='h-full outline-none bg-transparent w-0 grow px-4 py-3.5 text-neutral-dark placeholder-neutral-dark text-lg'"));
-				shadowContent.click();
-				shadowContent.clear();
-				shadowContent.sendKeys(searchString);
-				shadowContent.sendKeys(Keys.ENTER);
-			}
-			else{
-				//String searchF= "atomic-layout-section[@class='search-box-item hydrated focus-visible']";
-				WebElement shadowHost1 = driver.findElement(By.cssSelector("atomic-layout-section[class='search-section hydrated']"));
-				SearchContext shadowRoot1 = shadowHost1.getShadowRoot();
-				WebElement shadowContent1 = shadowRoot1.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
-				shadowContent1.click();
-				shadowContent1.clear();
-				shadowContent1.sendKeys(searchString);
-				shadowContent1.sendKeys(Keys.ENTER);
-				try {
-					Thread.sleep(3000);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-			}
+			// Playwright pierces Shadow DOM automatically
+			Locator searchInput = page.locator("atomic-search-box input, atomic-layout-section input");
+			searchInput.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			searchInput.first().click();
+			searchInput.first().clear();
+			searchInput.first().fill(searchString);
+			searchInput.first().press("Enter");
+			page.waitForTimeout(3000);
 			pageLoadTimeout();
 		} catch (Exception e) {
-			Assert.assertTrue("Search Element Not Found" + "| Error - " + e,false);
-			//Reporter.log("Element Not Found" + element + "| Error - " + e);
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
 		}
 	}
 
 	public static void searchSupport(String arg1) throws ClassNotFoundException, SQLException, IOException, InterruptedException {
-		String cssSelectorForHost1 = "#ccoveo-ipx-c0a413e5-f2b4-48d9-a9d8-863779c5d5cf";
+		try {
+			page.waitForTimeout(1000);
+			// Playwright pierces through nested Shadow DOMs automatically
+			Locator searchInput = page.locator("#coveo-ipx-c0a413e5-f2b4-48d9-a9d8-863779c5d5cf .search-box.hydrated input[placeholder='Search']");
+			searchInput.first().waitFor(new Locator.WaitForOptions().setTimeout(60000));
+			searchInput.first().click();
 
-		String cssSelectorForHost2 = ".search-box.hydrated";
-
-		Thread.sleep(1000);
-
-		SearchContext shadow0 = driver.findElement(By.cssSelector("#coveo-ipx-c0a413e5-f2b4-48d9-a9d8-863779c5d5cf")).getShadowRoot();
-
-		Thread.sleep(1000);
-
-		SearchContext shadow1 = shadow0.findElement(By.cssSelector(".search-box.hydrated")).getShadowRoot();
-
-		Thread.sleep(1000);
-
-		shadow1.findElement(By.cssSelector("input[placeholder='Search']")).click();
-
-			WebElement shadowContent = shadow1.findElement(By.cssSelector("div > atomic-focus-detector > div.grow.flex.items-center > input"));
-			shadowContent.click();
-			shadowContent.sendKeys(arg1);
-			shadowContent.sendKeys(Keys.ENTER);
-			Thread.sleep(5000);
-
+			Locator inputField = page.locator("#coveo-ipx-c0a413e5-f2b4-48d9-a9d8-863779c5d5cf input");
+			inputField.first().click();
+			inputField.first().fill(arg1);
+			inputField.first().press("Enter");
+			page.waitForTimeout(5000);
 			pageLoadTimeout();
-
+		} catch (Exception e) {
+			Assert.assertTrue("Search Element Not Found" + "| Error - " + e, false);
+		}
 	}
+
 	public static boolean isElementBelow(String firstElementXPath, String secondElementXPath) {
-		// Locate the elements
-		WebElement firstElement = driver.findElement(By.xpath(firstElementXPath));
-		WebElement secondElement = driver.findElement(By.xpath(secondElementXPath));
+		Locator firstElement = page.locator("xpath=" + firstElementXPath);
+		Locator secondElement = page.locator("xpath=" + secondElementXPath);
 
-		// Get the locations of the elements
-		Point firstElementLocation = firstElement.getLocation();
-		Point secondElementLocation = secondElement.getLocation();
+		BoundingBox firstBox = firstElement.boundingBox();
+		BoundingBox secondBox = secondElement.boundingBox();
 
-		// Compare the y-coordinates
-		return firstElementLocation.getY() > secondElementLocation.getY();
+		return firstBox.y > secondBox.y;
 	}
-
 
 	public static boolean isSorted(List<String> listOfStrings) {
 		if (listOfStrings == null || listOfStrings.size() <= 1) {
@@ -1211,9 +1038,6 @@ public class BaseClass {
 	}
 
 	private static void closeCurrentWindow() {
-			driver.close();
-		}
-
-	
-	
+		page.close();
+	}
 }

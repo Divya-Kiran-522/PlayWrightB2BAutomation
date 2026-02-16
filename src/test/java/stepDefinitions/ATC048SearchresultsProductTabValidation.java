@@ -1,19 +1,18 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
-import org.openqa.selenium.support.PageFactory;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.SearchResultsPage;
 
 public class ATC048SearchresultsProductTabValidation extends BaseClass {
-	SearchResultsPage searchResultsPage = PageFactory.initElements(driver, SearchResultsPage.class);
+	SearchResultsPage searchResultsPage = new SearchResultsPage();
 	
 	@Then("^Verify Search results page header elements$")
 	public void verify_Search_results_page_header_elements() throws Throwable {
 //	    isElementDisplayed(searchResultsPage.SearchText, true);
 //	    isElementDisplayed(searchResultsPage.PriceDiscText, true);
-		Thread.sleep(6000);
+		page.waitForTimeout(6000);
 		//searchElementDisplayed("atomic-search-interface[id='search']", "//*[@id='heading']/div[1]/atomic-query-summary");
 		//searchElementDisplayed("atomic-search-interface[id='search']", "div[class='topbar']");
 	}
@@ -57,7 +56,7 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 //		String productcounts2 = productcounts1[1].substring(0,productcounts1[1].length()-1);
 //		int productcountlabel = Integer.valueOf(productcounts2);
 //		jsClick(searchResultsPage.CategoryFacet1Label);
-//		Thread.sleep(5000);
+//		page.waitForTimeout(5000);
 //		String productcountstab = getText(searchResultsPage.SearchResultsProductTabcount);
 //	      productcountstab = productcountstab.substring(1, productcountstab.length()-1);
 //	      int productcountints = Integer.valueOf(productcountstab);
@@ -109,7 +108,7 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 
 	@Then("^user verifies product name summary price image qty box and CTA for the resultant single sku product$")
 	public void user_verifies_product_name_summary_price_image_qty_box_and_CTA_for_the_resultant_single_sku_product() throws Throwable {
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "atomic-result[class='hydrated']", "atomic-field-condition[class='field hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "atomic-result[class='hydrated']", "atomic-result-section-title[class='hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "atomic-result[class='hydrated']", "atomic-result-section-title-metadata[class='hydrated']");
@@ -118,7 +117,7 @@ public class ATC048SearchresultsProductTabValidation extends BaseClass {
 	
 	@When("^User enter CDO Product into product search box \"([^\"]*)\"$")
 	public void user_enter_CDO_Product_into_product_search_box(String arg1) throws Throwable {
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 	    searchText("GT");
 	}
 

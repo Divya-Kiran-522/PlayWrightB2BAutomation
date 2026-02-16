@@ -2,20 +2,17 @@ package stepDefinitions;
 
 import java.util.Random;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 public class ATC033ProfileSecPositiveScenarios extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
-	
+	ProfilePage profilePage= new ProfilePage();
+
 	@Given("^User navigate to myaccount page$")
 	public void user_navigate_to_myaccount_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account");
+		page.navigate(configFileReader.getApplicationUrl()+"my-account");
 	}
 
 	@Given("^user verifies profile Section Name and contact web elements$")
@@ -64,7 +61,7 @@ public class ATC033ProfileSecPositiveScenarios extends BaseClass {
 	    clear(profilePage.PrimaryPhoneTB);
 	    click(profilePage.NameandContactHeading);
 	    isElementDisplayed("//input[@id='account-form__primary-phone']//parent::label//span[contains(text(),'Required')]", true);
-	    
+
 	}
 
 	@Then("^verifies cancel button is enabled$")
@@ -103,7 +100,7 @@ public class ATC033ProfileSecPositiveScenarios extends BaseClass {
 	public void enter_new_passwords_in_update_password_section() throws Throwable {
 		sendKeys(profilePage.NewPasswordTB, "12341234");
 		sendKeys(profilePage.ConfirmNewPasswordTB, "12341234");
-		Thread.sleep(4000);
+		page.waitForTimeout(4000);
 		click(profilePage.UpdatePasswordHeading);
 	}
 

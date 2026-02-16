@@ -1,11 +1,9 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
+import com.microsoft.playwright.Locator;
+import io.cucumber.java.en.Then;
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 import pageObjects.UserFilteringPage;
 
 import java.util.ArrayList;
@@ -14,7 +12,7 @@ import java.util.List;
 
 public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClass {
 
-    UserFilteringPage UserFilteringPage = PageFactory.initElements(driver, UserFilteringPage.class);
+    UserFilteringPage UserFilteringPage = new UserFilteringPage();
 
 
     @Then("^Verify Title of the page should be \"([^\"]*)\"$")
@@ -62,7 +60,7 @@ public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClas
         click(UserFilteringPage.editButton);
         //String registeredUserAccountDetails = getText(pageObjects.UserFilteringPage.registeredAccountDetails);
         verifywebelementcontents(UserFilteringPage.registeredAccountDetails, loggedInUserAccNo, true);
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify Column names$")
@@ -95,7 +93,7 @@ public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClas
     @Then("^Verify ShowMore shows more records when clicked$")
     public void Verify_ShowMore_shows_more_records_when_clicked() throws Throwable {
         explicitWaitVisible(pageObjects.UserFilteringPage.showMore);
-        if (UserFilteringPage.showMore.isDisplayed()) {
+        if (UserFilteringPage.showMore.isVisible()) {
             //isElementDisplayed(UserFilteringPage.showMore,true);
             click(UserFilteringPage.showMore);
             String value = getText(UserFilteringPage.totalRecords);
@@ -107,16 +105,16 @@ public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClas
             }
         }
         else {
-            driver.quit();
+            browser.close();
         }
     }
 
     @Then("^Verify Records are sorted$")
     public void Verify_Records_are_sorted() throws Throwable {
-        List<WebElement> elements = driver.findElements(By.xpath("/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]"));
+        List<Locator> elements = page.locator("xpath=/html/body/div[2]/main/section/section[3]/div[2]/div[2]/div[1]").all();
         List<String> actualList = new ArrayList<>();
-        for (WebElement element : elements) {
-            actualList.add(element.getText());
+        for (Locator element : elements) {
+            actualList.add(element.textContent());
         }
 
         // Create a copy of the list and sort it
@@ -131,7 +129,7 @@ public class ATC039ManageUsersPageView_ManageUserFormValidation extends BaseClas
 
         @Then("^Verify displayed message when no user available \"([^\"]*)\"$")
         public void Verify_displayed_message_when_no_user_available(String actualtext) throws  Throwable{
-        driver.navigate().refresh();
+        page.reload();
         click(UserFilteringPage.verifyInactiveTab);
         click(UserFilteringPage.checkbox);
         //verifywebelementcontents(pageObjects.UserFilteringPage.expectedText,actualtext,true);

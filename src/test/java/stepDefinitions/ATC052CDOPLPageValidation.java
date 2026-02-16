@@ -1,22 +1,18 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.HomePage;
 import pageObjects.PLPPage;
 
 public class ATC052CDOPLPageValidation extends BaseClass {
-	PLPPage plpPage = PageFactory.initElements(driver, PLPPage.class);
-	HomePage homepage = PageFactory.initElements(driver, HomePage.class);
+	PLPPage plpPage = new PLPPage();
+	HomePage homepage = new HomePage();
 
 	@When("^User navigates to CDO PLP page$")
 	public void user_navigates_to_CDO_PLP_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"c/20-11");
+		page.navigate(configFileReader.getApplicationUrl()+"c/20-11");
 	}
 
 	@Then("^Verifies header elements in CDO PLP page$")
@@ -28,13 +24,12 @@ public class ATC052CDOPLPageValidation extends BaseClass {
 
 	@Then("^Verifies fourth product card and its attributes in CDO PLP page$")
 	public void verifies_fourth_product_card_and_its_attributes_in_CDO_PLP_page() throws Throwable {
-         if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
-			click(homepage.acceptCookies);
-		 }else{
+    if (page.locator("#onetrust-accept-btn-handler").count() > 0) {
+    homepage.acceptCookies.click();
+}else{
 		        
 		 }
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-field-condition[class='field hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title[class='hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title-metadata[class='hydrated']");
@@ -43,13 +38,12 @@ public class ATC052CDOPLPageValidation extends BaseClass {
 
 	@Then("^User verifies category facet section in CDO PLP page$")
 	public void user_verifies_category_facet_section_in_CDO_PLP_page() throws Throwable {
-         if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
-			click(homepage.acceptCookies);
-		 }else{
+    if (page.locator("#onetrust-accept-btn-handler").count() > 0) {
+    homepage.acceptCookies.click();
+}else{
 		        
 		 }
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 		searchFacet("atomic-category-facet[class='hydrated']", "div[part='facet']");
 	}
 

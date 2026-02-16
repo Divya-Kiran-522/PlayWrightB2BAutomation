@@ -1,317 +1,161 @@
 package pageObjects;
 
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+public class LoginPage extends BaseClass {
 
-public class LoginPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
+	public Locator loginform;
+	public Locator userName;
+	public Locator password;
+	public Locator signinButton;
+	public Locator PartnerAccountSignInHeader;
+	public Locator PartnerAccountSignInHeaderfr;
+	public Locator PartnerAccountSignInHeaderesp;
+	public Locator LanguageSelector;
+	public Locator EnglishLang;
+	public Locator FrenchLang;
+	public Locator SpanishLang;
+	public Locator RememberMeCheckBox;
+	public Locator ForgotPasswordButton;
+	public Locator ForgotPasswordDialougebox;
+	public Locator ForgotPasswordPopUp;
+	public Locator ForgotPasswordPopUp1;
+	public Locator ForgotPwdPopupHeader;
+	public Locator ForgotPwdPopupReqLabel;
+	public Locator ForgotPwdPopupText;
+	public Locator EmailAdd;
+	public Locator EmailLabel;
+	public Locator ForgotPwdSendEmailBtn;
+	public Locator ForgotPwdCancelBtn;
+	public Locator SignUpLabel;
+	public Locator StartSignUpBtn;
+	public Locator StartSignUpActiveBtn;
+	public Locator LMAccountNumberFeild;
+	public Locator AuthorizedLMPartnerBtn;
+	public Locator IamonlyinterestedBtn;
+	public Locator RegisterSplashPageHeading;
+	public Locator RegisterSplashPageLabel;
+	public Locator IKnowbtn;
+	public Locator IdontKnowbtn;
+	public Locator GuestRegBtn;
+	public Locator RegisterPageHeader;
+	public Locator AccountNumberTB;
+	public Locator PostalCodeTB;
+	public Locator FNameandLName;
+	public Locator PositionDD;
+	public Locator PositionDDOwnerVal;
+	public Locator PositionDDPurchasingVal;
+	public Locator PositionDDSalesVal;
+	public Locator PositionDDBranchVal;
+	public Locator PositionDDMarketingVal;
+	public Locator PositionDDServiceVal;
+	public Locator PositionDDTechVal;
+	public Locator CountryDD;
+	public Locator CountryDDUSVal;
+	public Locator PrimaryPhoneTB;
+	public Locator SecondaryPhnTB;
+	public Locator EmailAddTB;
+	public Locator EmailConfTB;
+	public Locator PasswordTB;
+	public Locator ConfirmPwbTB;
+	public Locator ReCaptcha;
+	public Locator RegFormCancelBtn;
+	public Locator RegFormSignUPBtn;
+	public Locator RequestAccessPopUP;
+	public Locator RequestAccessPopUPText;
+	public Locator GuestRegHeading;
+	public Locator GuestRegReqLabel;
+	public Locator GuestRegLabel;
+	public Locator GuestRegInterestedMsg;
+	public Locator BusinessNameTB;
+	public Locator GuestCountryDD;
+	public Locator GuestLine1TB;
+	public Locator GuestLine2TB;
+	public Locator GuestCityTB;
+	public Locator GuestStateDD;
+	public Locator GuestStateDDVal;
+	public Locator GuestPostCodeTB;
+	public Locator GuestCancelBtn;
+	public Locator GuestSaveBtn;
+	public Locator GuestSecondaryPhnTB;
+	public Locator userNameSpanish;
 
-
-
-	@FindBy(how = How.XPATH, using = "//div[@id='loginForm1']")
-	public WebElement loginform;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='signInName']")
-	public WebElement userName;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id=\"onetrust-accept-btn-handler\"]")
-	public WebElement acceptBrowser;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='password']")
-	public WebElement password;
-	
-	@FindBy(how = How.XPATH, using = "//button[@id='next']")
-	public WebElement signinButton;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Sign Into Your Partner Account')]")
-	public WebElement PartnerAccountSignInHeader;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Connexion au compte partenaire')]")
-	public WebElement PartnerAccountSignInHeaderfr;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Inicio de sesión de cuenta de socio')]")
-	public WebElement PartnerAccountSignInHeaderesp;
-
-	@FindBy(how = How.XPATH, using = "//div[@id='GLGOLanguageSelector']")
-	public WebElement LanguageSelector;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='lang-selection-text-en']//parent::label")
-	public WebElement EnglishLang;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='lang-selection-text-fr']//parent::label")
-	public WebElement FrenchLang;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='lang-selection-text-es']//parent::label")
-	public WebElement SpanishLang;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class = 'rememberme-frame']")
-	public WebElement RememberMeCheckBox;
-	
-	@FindBy(how = How.ID, using = "forgotPassword")
-	public WebElement ForgotPasswordButton;
-
-
-	@FindBy(how = How.XPATH, using = "//div[@id='cboxLoadedContent']")
-	public WebElement ForgotPasswordDialougebox;
-
-
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']")
-	public WebElement ForgotPasswordPopUp;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='forgottenPwdForm']")
-	public WebElement ForgotPasswordPopUp1;
-
-	//div[@id='dialog-body__forgot-password']
-
-	@FindBy(how = How.XPATH, using = "//h4[normalize-space()='Forgot password?']")
-	public WebElement ForgotPwdPopupHeader;
-	
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-dialog__label form-required-label']")
-	public WebElement ForgotPwdPopupReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//p[@class='p3-dialog__message']")
-	public WebElement ForgotPwdPopupText;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__forgot-password']//form[@id='forgottenPwdForm']//input[@id='forgottenPwdEmail']")
-	public WebElement EmailAdd;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='forgottenPwdEmail']")
-	public WebElement EmailLabel;
-
-	//label[@for='forgottenPwdEmail']
-	
-	@FindBy(how = How.XPATH, using = "//button[@id='forgottenPwdFormSave']")
-	public WebElement ForgotPwdSendEmailBtn;
-	
-	@FindBy(how = How.XPATH, using = "//button[@id='forgottenPwdFormClose']")
-	public WebElement ForgotPwdCancelBtn;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-authentication__signup-inputs-title']")
-	public WebElement SignUpLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-authentication__signup-inputs-acc-number-submit']")
-	public WebElement StartSignUpBtn;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-authentication__signup-inputs-acc-number-submit active']")
-	public WebElement StartSignUpActiveBtn;
-
-
-	@FindBy(how = How.XPATH, using = "//input[@id='secureportal.customerNumber']")
-	public WebElement LMAccountNumberFeild;
-
-	@FindBy(how = How.XPATH, using = "//a[normalize-space()='I want to become an authorized LiftMaster partner']")
-	public WebElement AuthorizedLMPartnerBtn;
-
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'I am only interested in ordering parts and accesso')]")
-	public WebElement IamonlyinterestedBtn;
-
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Account Sign up')]")
-	public WebElement RegisterSplashPageHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Does your company already have a LiftMaster partner account')]")
-	public WebElement RegisterSplashPageLabel;
-	
-	@FindBy(how = How.XPATH, using = "//strong[contains(text(),'I know')]")
-	public WebElement IKnowbtn;
-	
-	@FindBy(how = How.XPATH, using = "//strong[contains(text(),'I don')]")
-	public WebElement IdontKnowbtn;
-	
-	@FindBy(how = How.XPATH, using = "//li[@class = 'p3-registration-splash__item']//a[strong = 'Create Guest Account']")
-	public WebElement GuestRegBtn;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Account Sign up')]")
-	public WebElement RegisterPageHeader;
-	
-	@FindBy(how = How.NAME, using = "accountNumber")
-	public WebElement AccountNumberTB;
-	
-	@FindBy(how = How.NAME, using = "companyAddressPostalCode")
-	public WebElement PostalCodeTB;
-	
-	@FindBy(how = How.NAME, using = "name")
-	public WebElement FNameandLName;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__registrationForm_position']//div[@class='p3-dropdown__button']")
-	public WebElement PositionDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_owner']//parent::label")
-	public WebElement PositionDDOwnerVal;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_purchasing']//parent::label")
-	public WebElement PositionDDPurchasingVal;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_sales']//parent::label")
-	public WebElement PositionDDSalesVal;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_branch']//parent::label")
-	public WebElement PositionDDBranchVal;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_marketing']//parent::label")
-	public WebElement PositionDDMarketingVal;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_service']//parent::label")
-	public WebElement PositionDDServiceVal;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bposition_tech']//parent::label")
-	public WebElement PositionDDTechVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__registrationForm_country']//div[@class='p3-dropdown__button']")
-	public WebElement CountryDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='US']//parent::label")
-	public WebElement CountryDDUSVal;
-	
-	@FindBy(how = How.NAME, using = "phone")
-	public WebElement PrimaryPhoneTB;
-	
-	@FindBy(how = How.NAME, using = "cellphone")
-	public WebElement SecondaryPhnTB;
-	
-	@FindBy(how = How.NAME, using = "email")
-	public WebElement EmailAddTB;
-	
-	@FindBy(how = How.NAME, using = "emailConfirmation")
-	public WebElement EmailConfTB;
-	
-	@FindBy(how = How.NAME, using = "password")
-	public WebElement PasswordTB;
-	
-	@FindBy(how = How.NAME, using = "passwordConfirmation")
-	public WebElement ConfirmPwbTB;
-	
-	@FindBy(how = How.ID, using = "recaptcha-accessible-status")
-	public WebElement ReCaptcha;
-	
-	@FindBy(how = How.ID, using = "cancelRegistrationForm")
-	public WebElement RegFormCancelBtn;
-	
-	@FindBy(how = How.ID, using = "registerFormSave")
-	public WebElement RegFormSignUPBtn;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Request Access')]")
-	public WebElement RequestAccessPopUP;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Please contact your Business Owner to request access or to learn your company') and contains(text(),'s 6-digit account number')]")
-	public WebElement RequestAccessPopUPText;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Guest Registration')]")
-	public WebElement GuestRegHeading;
-	
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-signup__form-label form-required-label']")
-	public WebElement GuestRegReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-request-message']")
-	public WebElement GuestRegLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'m interested in becoming a LiftMaster partner. Please check this box if you') and contains(text(),'d like our Sales team to reach out to you')]")
-	public WebElement GuestRegInterestedMsg;
-	
-	@FindBy(how = How.NAME, using = "company")
-	public WebElement BusinessNameTB;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__guestRegistrationForm_country']//div[@class='p3-dropdown__button']")
-	public WebElement GuestCountryDD;
-	
-	@FindBy(how = How.NAME, using = "line1")
-	public WebElement GuestLine1TB;
-	
-	@FindBy(how = How.NAME, using = "line2")
-	public WebElement GuestLine2TB;
-	
-	@FindBy(how = How.NAME, using = "townCity")
-	public WebElement GuestCityTB;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__guestRegistrationForm_state']//div[@class='p3-dropdown__button']")
-	public WebElement GuestStateDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='US-AZ']//parent::label")
-	public WebElement GuestStateDDVal;
-	
-	@FindBy(how = How.NAME, using = "postcode")
-	public WebElement GuestPostCodeTB;
-	
-	@FindBy(how = How.ID, using = "cancelRegistrationForm")
-	public WebElement GuestCancelBtn;
-	
-	@FindBy(how = How.ID, using = "registerFormSave")
-	public WebElement GuestSaveBtn;
-				
-	@FindBy(how = How.NAME, using = "cellPhone")
-	public WebElement GuestSecondaryPhnTB;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/form/div[3]/div[1]/input")
-	public WebElement userNameSpanish;
-	/*
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement ;*/
-	
-	public LoginPage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public LoginPage() {
+		loginform = page.locator("xpath=//div[@id='loginForm1']");
+		userName = page.locator("xpath=//input[@id='signInName']");
+		password = page.locator("xpath=//input[@id='password']");
+		signinButton = page.locator("xpath=//button[@id='next']");
+		PartnerAccountSignInHeader = page.locator("xpath=//h2[contains(text(),'Sign Into Your Partner Account')]");
+		PartnerAccountSignInHeaderfr = page.locator("xpath=//h4[contains(text(),'Connexion au compte partenaire')]");
+		PartnerAccountSignInHeaderesp = page.locator("xpath=//h4[contains(text(),'Inicio de sesión de cuenta de socio')]");
+		LanguageSelector = page.locator("xpath=//div[@id='GLGOLanguageSelector']");
+		EnglishLang = page.locator("xpath=//input[@id='lang-selection-text-en']//parent::label");
+		FrenchLang = page.locator("xpath=//input[@id='lang-selection-text-fr']//parent::label");
+		SpanishLang = page.locator("xpath=//input[@id='lang-selection-text-es']//parent::label");
+		RememberMeCheckBox = page.locator("xpath=//div[@class = 'rememberme-frame']");
+		ForgotPasswordButton = page.locator("#forgotPassword");
+		ForgotPasswordDialougebox = page.locator("xpath=//div[@id='cboxLoadedContent']");
+		ForgotPasswordPopUp = page.locator("xpath=//div[@id='dialog-body__forgot-password']");
+		ForgotPasswordPopUp1 = page.locator("xpath=//form[@id='forgottenPwdForm']");
+		ForgotPwdPopupHeader = page.locator("xpath=//h4[normalize-space()='Forgot password?']");
+		ForgotPwdPopupReqLabel = page.locator("xpath=//span[@class='p3-dialog__label form-required-label']");
+		ForgotPwdPopupText = page.locator("xpath=//p[@class='p3-dialog__message']");
+		EmailAdd = page.locator("xpath=//div[@id='dialog-body__forgot-password']//form[@id='forgottenPwdForm']//input[@id='forgottenPwdEmail']");
+		EmailLabel = page.locator("xpath=//label[@for='forgottenPwdEmail']");
+		ForgotPwdSendEmailBtn = page.locator("xpath=//button[@id='forgottenPwdFormSave']");
+		ForgotPwdCancelBtn = page.locator("xpath=//button[@id='forgottenPwdFormClose']");
+		SignUpLabel = page.locator("xpath=//div[@class='p3-authentication__signup-inputs-title']");
+		StartSignUpBtn = page.locator("xpath=//div[@class='p3-authentication__signup-inputs-acc-number-submit']");
+		StartSignUpActiveBtn = page.locator("xpath=//div[@class='p3-authentication__signup-inputs-acc-number-submit active']");
+		LMAccountNumberFeild = page.locator("xpath=//input[@id='secureportal.customerNumber']");
+		AuthorizedLMPartnerBtn = page.locator("xpath=//a[normalize-space()='I want to become an authorized LiftMaster partner']");
+		IamonlyinterestedBtn = page.locator("xpath=//a[contains(text(),'I am only interested in ordering parts and accesso')]");
+		RegisterSplashPageHeading = page.locator("xpath=//h4[contains(text(),'Partner Account Sign up')]");
+		RegisterSplashPageLabel = page.locator("xpath=//h2[contains(text(),'Does your company already have a LiftMaster partner account')]");
+		IKnowbtn = page.locator("xpath=//strong[contains(text(),'I know')]");
+		IdontKnowbtn = page.locator("xpath=//strong[contains(text(),'I don')]");
+		GuestRegBtn = page.locator("xpath=//li[@class = 'p3-registration-splash__item']//a[strong = 'Create Guest Account']");
+		RegisterPageHeader = page.locator("xpath=//h4[contains(text(),'Partner Account Sign up')]");
+		AccountNumberTB = page.locator("[name='accountNumber']");
+		PostalCodeTB = page.locator("[name='companyAddressPostalCode']");
+		FNameandLName = page.locator("[name='name']");
+		PositionDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__registrationForm_position']//div[@class='p3-dropdown__button']");
+		PositionDDOwnerVal = page.locator("xpath=//input[@value='b2bposition_owner']//parent::label");
+		PositionDDPurchasingVal = page.locator("xpath=//input[@value='b2bposition_purchasing']//parent::label");
+		PositionDDSalesVal = page.locator("xpath=//input[@value='b2bposition_sales']//parent::label");
+		PositionDDBranchVal = page.locator("xpath=//input[@value='b2bposition_branch']//parent::label");
+		PositionDDMarketingVal = page.locator("xpath=//input[@value='b2bposition_marketing']//parent::label");
+		PositionDDServiceVal = page.locator("xpath=//input[@value='b2bposition_service']//parent::label");
+		PositionDDTechVal = page.locator("xpath=//input[@value='b2bposition_tech']//parent::label");
+		CountryDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__registrationForm_country']//div[@class='p3-dropdown__button']");
+		CountryDDUSVal = page.locator("xpath=//input[@value='US']//parent::label");
+		PrimaryPhoneTB = page.locator("[name='phone']");
+		SecondaryPhnTB = page.locator("[name='cellphone']");
+		EmailAddTB = page.locator("[name='email']");
+		EmailConfTB = page.locator("[name='emailConfirmation']");
+		PasswordTB = page.locator("[name='password']");
+		ConfirmPwbTB = page.locator("[name='passwordConfirmation']");
+		ReCaptcha = page.locator("#recaptcha-accessible-status");
+		RegFormCancelBtn = page.locator("#cancelRegistrationForm");
+		RegFormSignUPBtn = page.locator("#registerFormSave");
+		RequestAccessPopUP = page.locator("xpath=//h4[contains(text(),'Request Access')]");
+		RequestAccessPopUPText = page.locator("xpath=//p[contains(text(),'Please contact your Business Owner to request access or to learn your company') and contains(text(),'s 6-digit account number')]");
+		GuestRegHeading = page.locator("xpath=//h4[contains(text(),'Guest Registration')]");
+		GuestRegReqLabel = page.locator("xpath=//span[@class='p3-signup__form-label form-required-label']");
+		GuestRegLabel = page.locator("xpath=//span[@class='p3-request-message']");
+		GuestRegInterestedMsg = page.locator("xpath=//span[contains(text(),'m interested in becoming a LiftMaster partner. Please check this box if you') and contains(text(),'d like our Sales team to reach out to you')]");
+		BusinessNameTB = page.locator("[name='company']");
+		GuestCountryDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__guestRegistrationForm_country']//div[@class='p3-dropdown__button']");
+		GuestLine1TB = page.locator("[name='line1']");
+		GuestLine2TB = page.locator("[name='line2']");
+		GuestCityTB = page.locator("[name='townCity']");
+		GuestStateDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__guestRegistrationForm_state']//div[@class='p3-dropdown__button']");
+		GuestStateDDVal = page.locator("xpath=//input[@value='US-AZ']//parent::label");
+		GuestPostCodeTB = page.locator("[name='postcode']");
+		GuestCancelBtn = page.locator("#cancelRegistrationForm");
+		GuestSaveBtn = page.locator("#registerFormSave");
+		GuestSecondaryPhnTB = page.locator("[name='cellPhone']");
+		userNameSpanish = page.locator("xpath=/html/body/div[2]/form/div[3]/div[1]/input");
 	}
 }

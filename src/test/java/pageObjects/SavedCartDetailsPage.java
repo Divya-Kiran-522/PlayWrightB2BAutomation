@@ -1,59 +1,31 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
 public class SavedCartDetailsPage extends BaseClass {
 
-    WebDriver driver;
-    WebDriverWait wait;
+	public Locator SavedCartFirstCard;
+	public Locator SavedCartName;
+	public Locator SavedCartDescriptionLabel;
+	public Locator SavedCartDeleteCTA;
+	public Locator SavedCartEditCTA;
+	public Locator SavedCartRestoreCTA;
+	public Locator SavedCartDisclaimerText;
+	public Locator SavedCartProductName;
+	public Locator SavedCartProductDesc;
+	public Locator SavedCartProductPrice;
 
-
-    @FindBy(how = How.XPATH, using = "(//a[@class='p3-page-saved-carts__cart-name'])[1]")
-    public WebElement SavedCartFirstCard;
-
-    @FindBy(how = How.XPATH, using = "//h1[@class='p3-page-saved-cart-details__page-title']")
-    public WebElement SavedCartName;
-
-    @FindBy(how = How.XPATH, using = "//span[@class='p3-page-saved-cart-details__description-label']")
-    public WebElement SavedCartDescriptionLabel;
-
-    @FindBy(how = How.XPATH, using = "//button[@class='p3-button__outlined']")
-    public WebElement SavedCartDeleteCTA;
-
-    @FindBy(how = How.XPATH, using = "//button[@class='p3-button__outlined edit-saved-cart']")
-    public WebElement SavedCartEditCTA;
-
-    @FindBy(how = How.XPATH, using = "//button[@class='p3-button__outlined edit-saved-cart']")
-    public WebElement SavedCartRestoreCTA;
-
-    @FindBy(how = How.XPATH, using = "//p[@class='p3-page-saved-cart-details__disclaimer']")
-    public WebElement SavedCartDisclaimerText;
-
-    @FindBy(how = How.XPATH, using = "//a[@class='p3-product__name']")
-    public WebElement SavedCartProductName;
-
-    @FindBy(how = How.XPATH, using = "//p[@class='p3-product__description']")
-    public WebElement SavedCartProductDesc;
-
-    @FindBy(how = How.XPATH, using = "//p[@class='p3-product__total-price']")
-    public WebElement SavedCartProductPrice;
-
-
-
-
-
-    public SavedCartDetailsPage(WebDriver driver) {
-        this.driver = driver;
-        new WebDriverWait(driver, Duration.ofSeconds(30));
-        PageFactory.initElements(this.driver, this);
-    }
+	public SavedCartDetailsPage() {
+		SavedCartFirstCard = page.locator("xpath=(//a[@class='p3-page-saved-carts__cart-name'])[1]");
+		SavedCartName = page.locator("xpath=//h1[@class='p3-page-saved-cart-details__page-title']");
+		SavedCartDescriptionLabel = page.locator("xpath=//span[@class='p3-page-saved-cart-details__description-label']");
+		SavedCartDeleteCTA = page.locator("xpath=//button[@class='p3-button__outlined']");
+		SavedCartEditCTA = page.locator("xpath=//button[@class='p3-button__outlined edit-saved-cart']");
+		SavedCartRestoreCTA = page.locator("xpath=//button[@class='p3-button__outlined edit-saved-cart']");
+		SavedCartDisclaimerText = page.locator("xpath=//p[@class='p3-page-saved-cart-details__disclaimer']");
+		SavedCartProductName = page.locator("xpath=//a[@class='p3-product__name']");
+		SavedCartProductDesc = page.locator("xpath=//p[@class='p3-product__description']");
+		SavedCartProductPrice = page.locator("xpath=//p[@class='p3-product__total-price']");
+	}
 }

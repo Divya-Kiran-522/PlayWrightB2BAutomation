@@ -1,624 +1,379 @@
 package pageObjects;
 
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class PDPPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-
-	@FindBy(how = How.XPATH, using = "//a[contains(@class,'add-to-cart__checkout checkout_button')]")
-	public WebElement ChecoutCTAPOPUP;
-
-	@FindBy(how = How.XPATH, using = "//button[@data-tealium-product-category='Garage Door Opener Systems']")
-	public WebElement HeadandRailsAddToCartCTA;
-	
-	@FindBy(how = How.ID, using = "addToCartButton")
-	public WebElement ProductAddToCartCTA;
-
-	@FindBy(how = How.XPATH, using = "//button[@class='add-to-cart__p3-dialog__close']")
-	public WebElement AddToCartPoPUp;
-
-	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[4]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[4]/input[1]")
-	public WebElement AddRails;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Add to cart')]")
-	public WebElement ProductAddToCartCTAXPATH;
-
-	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[2]/div[1]/button[1]")
-	public WebElement ProductAddToCartCTAXPATH1;
-
-
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-single-sku-pdp__overview-product-title")
-	public WebElement ProductTitle;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-single-sku-pdp__overview-product-description")
-	public WebElement ProductSummary;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-carousel__pagination")
-	public WebElement ProductThumbnailImage;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-carousel__slider']//div)[1]")
-	public WebElement ProductHeroImage;
-	
-	@FindBy(how = How.XPATH, using = "//*[@class='qty-discount-section ']")
-	public WebElement ProductQTYBox;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
-	public WebElement SPMProductQTYBox;
-
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
-	public WebElement RailsSPMProductQTYBox;
-
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Also known as:')]")
-	public WebElement AlsoKnownAs;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Color')]")
-	public WebElement ColorEL25;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Grey')]")
-	public WebElement GreyButtonEL25;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Nickel')]")
-	public WebElement NickelButtonEL25;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Silver')]")
-	public WebElement SilverButtonEL25;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(@class,'p3-carousel__download-button cboxElement')]")
-	public WebElement ProductGalleryDownloadIcon;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Marketing Assets')]")
-	public WebElement MarketingAssets;
-	
-	@FindBy(how = How.XPATH, using = "(//a[contains(text(),'JPEG')])[1]")
-	public WebElement JPEG1;
-	
-	@FindBy(how = How.XPATH, using = "(//a[contains(text(),'PNG')])[1]")
-	public WebElement PNG1;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[contains(@class,'p3-single-sku-pdp__marketing-assets-list')]//li)[1]")
-	public WebElement DownloadImage1;
-	
-	@FindBy(how = How.ID, using = "logo1_title")
-	public WebElement Logo1Heading;
-	
-	@FindBy(how = How.ID, using = "logo2_title")
-	public WebElement Logo2Heading;
-	
-	@FindBy(how = How.ID, using = "logo3_title")
-	public WebElement Logo3Heading;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Included')]")
-	public WebElement IncludedHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Incentives Program')]")
-	public WebElement IncentivesHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Connect to MyQ + Key Program')]")
-	public WebElement MyQHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Residential Operator Quantity Incentive Program')]")
-	public WebElement QuantityIncentiveHeading;
-	
-	@FindBy(how = How.ID, using = "linkToCLP")
-	public WebElement LearnMoreCTA;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Add more units >')]")
-	public WebElement AddMoreCTA;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Description')]")
-	public WebElement DescHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Specifications')]")
-	public WebElement SpecificationsHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Warranty')]")
-	public WebElement WarrantyHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Warranty')]//following-sibling::div")
-	public WebElement WarrantyTable;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Specifications')]//following-sibling::div")
-	public WebElement specsTable;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Resources')]")
-	public WebElement ResourcesHeading;
-	
-	@FindBy(how = How.XPATH, using = "//li[contains(text(),'Technical')]")
-	public WebElement TechnicalTab;
-	
-	@FindBy(how = How.XPATH, using = "//li[contains(text(),'Sales & Marketing')]")
-	public WebElement SalesMarketingTab;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@id,'p3-gallery__what-is-included')]//a)[1]")
-	public WebElement IncludesProduct1;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Overview')]")
-	public WebElement OverviewLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Included')]")
-	public WebElement WhatsIncludedlink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Description')]")
-	public WebElement Descriptionlink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Incentives Program')]")
-	public WebElement Incentivelink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Specs')]")
-	public WebElement specsandwarrlink;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-single-sku-pdp__nav-wrapper']//a[contains(text(),'Resources')]")
-	public WebElement Resourceslink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'You May Also Like')]")
-	public WebElement YouMayAlsolike;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Proposition 65 WARNING')]")
-	public WebElement CA65Warning;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@data-tab,'resources-0')]//div[@class='p3-single-sku-pdp__resources-section'])[1]")
-	public WebElement Resourcessection1;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@data-tab,'resources-0')]//div[@class='p3-single-sku-pdp__resources-section'])[2]")
-	public WebElement Resourcessection2;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@data-tab,'resources-1')]//div[@class='p3-single-sku-pdp__resources-section'])[1]")
-	public WebElement SalesTab1;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@data-tab,'resources-1')]//div[@class='p3-single-sku-pdp__resources-section'])[2]")
-	public WebElement SalesTab2;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Parts')]")
-	public WebElement PartsHeading;
-	
-	@FindBy(how = How.XPATH, using = "//li[contains(text(),'In Diagram')]")
-	public WebElement InDiagramLink;
-	
-	@FindBy(how = How.XPATH, using = "//li[contains(text(),'Not in Diagram')]")
-	public WebElement NotInDiagramLink;
-	
-	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-single-sku-pdp__parts-part')])[1]")
-	public WebElement InDiagramProd1;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'You May Also Like')]")
-	public WebElement YouMayAlsoLikeHeading;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@id,'p3-gallery__you-may-also-like')]//a)[1]")
-	public WebElement YouMayAlsoLikeProd1;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Click here for more information')]")
-	public WebElement NonBBUClickHere;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'CALIFORNIA SENATE BILL 969')]")
-	public WebElement CA969Heading;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'WHAT YOU NEED TO KNOW')]")
-	public WebElement WhatYouHeadingNonBBU;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'LIFTMASTER COMPLIANCE')]")
-	public WebElement LMCHeadingNonBBU;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Rail Selection')]")
-	public WebElement RailSelectionHeader;
-	
-	@FindBy(how = How.XPATH, using = "")
-	public WebElement RailLengthSelectDD;
-
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Templates')]//parent::div[@class='p3-single-sku-pdp__overview-product-configurable-templates']")
-	public WebElement TemplatesHeading;
-
-
-	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]")
-	public WebElement TemplateDropdown;
-
-	//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]
-
-
-	@FindBy(how = How.XPATH, using = "(//div[@data-group-dropdown='template']//div)[2]")
-	public WebElement TemplatesDD;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-group-dropdown='template']//h4[contains(text(),'My Templates')]")
-	public WebElement LMTemplatesHeading;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-group-dropdown='template']//li)[2]")
-	public WebElement LMTemplates2;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-group-dropdown='template']//li)[3]")
-	public WebElement LMTemplates3;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Voltage, phase & frequency')]")
-	public WebElement TVoltagePhaseLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[normalize-space()='575VAC, 3PH, 60Hz']")
-	public WebElement TVoltagePhaseLabel3;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Horse Power')]")
-	public WebElement THorsePowerLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[normalize-space()='1/2 H.P.']")
-	public WebElement THorsePowerLabel3;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Special Modification')]")
-	public WebElement SpecialModificationLabel;
-
-	@FindBy(how = How.XPATH, using = "//span[normalize-space()='Damp Environment']")
-	public WebElement DampEnvironment;
-
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Left')]")
-	public WebElement HostHanding;
-	
-	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='configure']/div[@id='configure_accordion_item-divdatagroupconfigure']/div[@id='divdatagroupconfigure']/div[@id='modifications1']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__open']/div[@class='p3-dropdown__button']/span[1]")
-	public WebElement Modification1;
-
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]")
-	public WebElement ModificationDD;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'SOLENOID BRAKE MOD, DAMP ENV')]")
-	public WebElement Option1;
-
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'AUX. OPEN/CLOSE LIMITS W/WIRE')]")
-	public WebElement Option2;
-
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'SOLENOID BRAKE MOD, DAMP ENV')]")
-	public WebElement Option3;
-
-	
-	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='configure']/div[@id='configure_accordion_item-divdatagroupconfigure']/div[@id='divdatagroupconfigure']/div[@id='modifications2']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight ']/div[1]")
-	public WebElement Modification2;
-	
-	@FindBy(how = How.XPATH, using = "//label[@for='modifications2-65-12729']//span[@class='variant-config-content p3-dropdown__item-content--container']")
-	public WebElement Modification2Option1;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Damp Environment')]")
-	public WebElement DAMPENVButton;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Safety Device N4')]")
-	public WebElement TSafetyDeviceN4;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='SAFETY_DEVICE_N4']//div)[1]")
-	public WebElement TSafetyDeviceN4DD;
-	
-	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-UN4 N4 MONITORED PHOTO EYE')]")
-	public WebElement TSafetyDeviceN4Label1;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Up to 8 Ft')]")
-	public WebElement TDoorHeight;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]")
-	public WebElement HDoorHeightLabel;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div")
-	public WebElement HDoorHeightLabelSelect;
-	
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
-	public WebElement HDoorHeightLabel1;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Field Installed Modifications')]")
-	public WebElement FIModifications;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='secondary']//div)[1]")
-	public WebElement FIModificationsLabel;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='secondary']//li)[2]")
-	public WebElement FIModificationsLabel1;
-		
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Starting at')]")
-	public WebElement CDOProductStartingatLabel;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(@class,'p3-single-sku-pdp__overview-product-configurable-templates-title')]")
-	public WebElement CDOProductTemplateLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Configure')]")
-	public WebElement CDOProductConfigureLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Install')]")
-	public WebElement CDOProductInstallLabel;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Rail Selection')]")
-	public WebElement GDOProductRailLength;
-	
-	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[2]")
-	public static WebElement productPrice;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__price-total--price']")
-	public static WebElement CDOproductPrice;
-
-
-	@FindBy(how = How.XPATH, using = "//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[1]/div[2]")
-	public WebElement ProductPriceDisclaimer;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@id='DOOR_TYPE']//label)[1]")
-	public WebElement CDORollingButton;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_DOOR_HEIGHT']")
-	public WebElement CDODoorHeightDD;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]")
-	public WebElement CDODoorHeightDDVal1;
-	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]/span[1]")
-	public WebElement CDOKeywaySizeDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]")
-	public WebElement CDOKeywaySizeDDSelect;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='H_KEYWAY_SIZE-H_KEYWAY_SIZE_1_4']//span[@class='variant-config-content p3-dropdown__item-content--container'][contains(text(),'Standard')]")
-	public WebElement CDOKeywaySizeDDVal1;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='H_SHAFT_SIZE']")
-	public WebElement CDOShaftSizeDD;
-
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/span[1]")
-	public WebElement CDOShaftSizeDDSelect;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]")
-	public WebElement CDOShaftSizeDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/ul[1]/li[1]/label[1]/span[1]/span[1]")
-	public WebElement CDOShaftSizeDDVal1;
-	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/div[1]/span[1]")
-	public WebElement CDOSafetyDeiceDD;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='SAFETY_DEVICE_N4']")
-	public WebElement CDOSafetyDeiceDD1;
-	
-	@FindBy(how = How.XPATH, using = "(//span[contains(text(),'CPS-RPEN4 1-SIDE N4 MON PH EYE')])[1]")
-	public WebElement CDOSafetyDeiceDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/ul[1]/li[1]/label[1]/span[1]/span[1]")
-	public WebElement CDOSafetyDeiceDDVal1;
-	
-	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
-	public WebElement CDOPopUPNOButton;
-
-	//a[contains(@class,'add-to-cart__checkout checkout_button')]
-	
-	@FindBy(how = How.ID, using = "saveToTemplateButton")
-	public WebElement TemplateSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'* Required')]")
-	public WebElement SaveTemplatereqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Save Template')]")
-	public WebElement SaveTemplateHeading;
-	
-	@FindBy(how = How.ID, using = "save-template-form__name")
-	public WebElement SaveTemplateTB;
-	
-	@FindBy(how = How.ID, using = "save-template-form__notes")
-	public WebElement SaveTemplateNotesTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Maximum 255 characters')]")
-	public WebElement NotesTBMaxLimit;
-	
-	@FindBy(how = How.ID, using = "dialog-body__save-templateCancel")
-	public WebElement SaveTemplateCancelButton;
-	
-	@FindBy(how = How.ID, using = "dialog-body__save-templateSave")
-	public WebElement SaveTemplateSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Template Saved')]")
-	public WebElement TemplateToastMsg;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--flex-row p3-referenced-section__pricing-container--prices']")
-	public WebElement ListPrice;
-
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Your Price')]")
-	public WebElement YourPrice;
-
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Special Contract')]")
-	public WebElement SpecialContract;
-
-	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[1]/div[2]/div[2]")
-	public WebElement YourPriceVal;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--flex-column p3-referenced-section__discount-price scale-qty-box-0 active']")
-	public WebElement QtyDisc;
-
-	@FindBy(how = How.XPATH, using = "//*[@id=\"overview\"]/div[2]/div[2]/div/div[3]/div/div[1]/div/div[3]/div[2]")
-	public WebElement QtyDisc1;
-
-
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__list-price--total-price']")
-	public WebElement TotalPrice;
-
-	@FindBy(how = How.XPATH, using = "//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']")
-	public WebElement qtyInput;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]")
-	public WebElement SPMqtyInput;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='end-user']")
-	public WebElement EndUser;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='date']")
-	public WebElement ExpirationDate;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='approved-qty']")
-	public WebElement ApporvedQTY;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='unit-price']")
-	public WebElement UnitPrice;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='ordered-qty']")
-	public WebElement OrderedQTY;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-sort-by='total-price']")
-	public WebElement SPMPriceTotal;
-
-	@FindBy(how = How.XPATH, using = "//input[@id='spmContractsVal']")
-	public WebElement SPMSpecialCTOrderedQTY;
-
-	@FindBy(how = How.XPATH, using = "//tbody/tr[2]/td[6]/input[1]")
-	public WebElement DiscountOrderedQTY2;
-
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Subtotal QTY')]")
-	public WebElement SubtotalQTY;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section--subtotal-qty p3-pdp-spm__subtotal--qty subtotal-qty--operators']")
-	public WebElement SubtotalQTYTotal;
-
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Total Price')]")
-	public WebElement ItemTotal;
-
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-pdp-spm__total-and-checkout--total-price item-total']")
-	public WebElement ItemTotalPrice;
-
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'List price: add to cart to see your price.')]")
-	public WebElement SPMListPriceText;
-
-	@FindBy(how = How.XPATH, using = "//button[@id='addToCartButton']")
-	public WebElement SPMAddToCartCTA;
-
-	@FindBy(how = How.XPATH, using = "//a[@onclick='ACC.minicart.proceedToCheckout()']")
-	public WebElement SPMCheckoutPopupCTA;
-
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Rails')]")
-	public WebElement RailsHeader;
-
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Total Operators must = total Rails')]")
-	public WebElement TotalOperatorsText;
-
-	@FindBy(how = How.XPATH, using = "//th[contains(text(),'RAIL')]")
-	public WebElement RailHeader;
-
-	@FindBy(how = How.XPATH, using = "//th[contains(text(),'PRODUCT CODE')]")
-	public WebElement ProductCode;
-
-	@FindBy(how = How.XPATH, using = "//th[contains(text(),'PRICE')][1]")
-	public WebElement PricePerItem;
-
-	@FindBy(how = How.XPATH, using = "//table[@id='rails-table']//th[contains(text(),'ORDERED')]")
-	public WebElement SPMRailsOrderedQTY;
-
-	@FindBy(how = How.XPATH, using = "//th[contains(text(),'PRICE')][2]")
-	public WebElement PriceTotal;
-
-	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
-	public WebElement SPMAddRails;
-
-	@FindBy(how = How.XPATH, using = "//tbody/tr[1]/td[5]/input[1]")
-	public WebElement RailsQTY;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-referenced-section__rails-container p3-pdp-spm__rails']//div[1]//div[5]//input[1]")
-	public WebElement SPMRailsQTY;
-
-
-
-	//MAXUM Products Page Objects
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_VOLTAGE_PHASE-YETI_VOLTAGE_PHASE_120/240']")
-	public WebElement MAXUMVOltage;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DUTY-YETI_DUTY_S']")
-	public WebElement MAXUMDuty;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_WEIGHT-YETI_DOOR_WEIGHT_700']")
-	public WebElement MAXUMDoorWeight;
-
-	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='installComponents']/div[@id='configure_accordion_item-divdatagroupinstallComponents']/div[@id='divdatagroupinstallComponents']/div[@id='YETI_DOOR_HEIGHT']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight']/div[1]")
-	public WebElement MAXUMDoorHeightDD;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_HEIGHT-YETI_DOOR_HEIGHT_8']")
-	public WebElement MAXUMDoorHeight;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_SHAFT_LENGTH-YETI_SHAFT_LENGTH_E']")
-	public WebElement MAXUMJDCDriveShaftLength;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_TYPE-YETI_DOOR_TYPE_R']")
-	public WebElement MAXUMJDCDoorType;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='YETI_DOOR_SUBTYPE_ROLLING-YETI_DOOR_SUBTYPE_ROLLING_I']")
-	public WebElement MAXUMJDCDoorSUBType;
-
-	@FindBy(how = How.XPATH, using = "//label[@for='T-VOLTAGE-PHASE-FREQUENCY-T-VOLTAGE-PHASE-FREQUENCY_575VAC-3PH-60HZ']")
-	public WebElement TProductVoltage;
-
-	@FindBy(how = How.XPATH, using = "//span[normalize-space()='3/4 H.P.']")
-	public WebElement THorsePower;
-
-	@FindBy(how = How.XPATH, using = "//span[normalize-space()='Damp Environment']")
-	public WebElement TDampEnv;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[1]/div/div/span")
-	public WebElement TSafteyDeviceDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[1]/div/ul/li[1]/label/span/span")
-	public WebElement TSafteyDeviceDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/div/span")
-	public WebElement TDoorHeightDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
-	public WebElement TDoorHeightDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/div/span")
-	public WebElement JDoorHeightDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span")
-	public WebElement JDoorHeightDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[5]/div/div/span")
-	public WebElement JShaftSizeDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[5]/div/ul/li[1]/label/span/span")
-	public WebElement JShaftSizeDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/div/span")
-	public WebElement JKeywaySizeDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/ul/li[1]/label/span/span")
-	public WebElement JKeywaySizeDDVal;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[6]/div/div/span")
-	public WebElement JSafteyDeviceDD;
-
-	@FindBy(how = How.XPATH, using = "/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[6]/div/ul/li[1]/label/span/span")
-	public WebElement JSafteyDeviceDDVal;
-
-
-
-
-
-
-	//div[@data-dropdown='SAFETY_DEVICE_EYE_EDGE']
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	public PDPPage(WebDriver driver) {
-
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+public class PDPPage extends BaseClass {
+
+	public Locator ChecoutCTAPOPUP;
+	public Locator HeadandRailsAddToCartCTA;
+	public Locator ProductAddToCartCTA;
+	public Locator AddToCartPoPUp;
+	public Locator AddRails;
+	public Locator ProductAddToCartCTAXPATH;
+	public Locator ProductAddToCartCTAXPATH1;
+	public Locator ProductTitle;
+	public Locator ProductSummary;
+	public Locator ProductThumbnailImage;
+	public Locator ProductHeroImage;
+	public Locator ProductQTYBox;
+	public Locator SPMProductQTYBox;
+	public Locator RailsSPMProductQTYBox;
+	public Locator AlsoKnownAs;
+	public Locator ColorEL25;
+	public Locator GreyButtonEL25;
+	public Locator NickelButtonEL25;
+	public Locator SilverButtonEL25;
+	public Locator ProductGalleryDownloadIcon;
+	public Locator MarketingAssets;
+	public Locator JPEG1;
+	public Locator PNG1;
+	public Locator DownloadImage1;
+	public Locator Logo1Heading;
+	public Locator Logo2Heading;
+	public Locator Logo3Heading;
+	public Locator IncludedHeading;
+	public Locator IncentivesHeading;
+	public Locator MyQHeading;
+	public Locator QuantityIncentiveHeading;
+	public Locator LearnMoreCTA;
+	public Locator AddMoreCTA;
+	public Locator DescHeading;
+	public Locator SpecificationsHeading;
+	public Locator WarrantyHeading;
+	public Locator WarrantyTable;
+	public Locator specsTable;
+	public Locator ResourcesHeading;
+	public Locator TechnicalTab;
+	public Locator SalesMarketingTab;
+	public Locator IncludesProduct1;
+	public Locator OverviewLink;
+	public Locator WhatsIncludedlink;
+	public Locator Descriptionlink;
+	public Locator Incentivelink;
+	public Locator specsandwarrlink;
+	public Locator Resourceslink;
+	public Locator YouMayAlsolike;
+	public Locator CA65Warning;
+	public Locator Resourcessection1;
+	public Locator Resourcessection2;
+	public Locator SalesTab1;
+	public Locator SalesTab2;
+	public Locator PartsHeading;
+	public Locator InDiagramLink;
+	public Locator NotInDiagramLink;
+	public Locator InDiagramProd1;
+	public Locator YouMayAlsoLikeHeading;
+	public Locator YouMayAlsoLikeProd1;
+	public Locator NonBBUClickHere;
+	public Locator CA969Heading;
+	public Locator WhatYouHeadingNonBBU;
+	public Locator LMCHeadingNonBBU;
+	public Locator RailSelectionHeader;
+	public Locator RailLengthSelectDD;
+	public Locator TemplatesHeading;
+	public Locator TemplateDropdown;
+	public Locator TemplatesDD;
+	public Locator LMTemplatesHeading;
+	public Locator LMTemplates2;
+	public Locator LMTemplates3;
+	public Locator TVoltagePhaseLabel;
+	public Locator TVoltagePhaseLabel3;
+	public Locator THorsePowerLabel;
+	public Locator THorsePowerLabel3;
+	public Locator SpecialModificationLabel;
+	public Locator DampEnvironment;
+	public Locator HostHanding;
+	public Locator Modification1;
+	public Locator ModificationDD;
+	public Locator Option1;
+	public Locator Option2;
+	public Locator Option3;
+	public Locator Modification2;
+	public Locator Modification2Option1;
+	public Locator DAMPENVButton;
+	public Locator TSafetyDeviceN4;
+	public Locator TSafetyDeviceN4DD;
+	public Locator TSafetyDeviceN4Label1;
+	public Locator TDoorHeight;
+	public Locator HDoorHeightLabel;
+	public Locator HDoorHeightLabelSelect;
+	public Locator HDoorHeightLabel1;
+	public Locator FIModifications;
+	public Locator FIModificationsLabel;
+	public Locator FIModificationsLabel1;
+	public Locator CDOProductStartingatLabel;
+	public Locator CDOProductTemplateLabel;
+	public Locator CDOProductConfigureLabel;
+	public Locator CDOProductInstallLabel;
+	public Locator GDOProductRailLength;
+	public static Locator productPrice;
+	public static Locator CDOproductPrice;
+	public Locator ProductPriceDisclaimer;
+	public Locator CDORollingButton;
+	public Locator CDODoorHeightDD;
+	public Locator CDODoorHeightDDVal1;
+	public Locator CDOKeywaySizeDD;
+	public Locator CDOKeywaySizeDDSelect;
+	public Locator CDOKeywaySizeDDVal1;
+	public Locator CDOShaftSizeDD;
+	public Locator CDOShaftSizeDDSelect;
+	public Locator CDOShaftSizeDDVal;
+	public Locator CDOShaftSizeDDVal1;
+	public Locator CDOSafetyDeiceDD;
+	public Locator CDOSafetyDeiceDD1;
+	public Locator CDOSafetyDeiceDDVal;
+	public Locator CDOSafetyDeiceDDVal1;
+	public Locator CDOPopUPNOButton;
+	public Locator TemplateSaveButton;
+	public Locator SaveTemplatereqLabel;
+	public Locator SaveTemplateHeading;
+	public Locator SaveTemplateTB;
+	public Locator SaveTemplateNotesTB;
+	public Locator NotesTBMaxLimit;
+	public Locator SaveTemplateCancelButton;
+	public Locator SaveTemplateSaveButton;
+	public Locator TemplateToastMsg;
+	public Locator ListPrice;
+	public Locator YourPrice;
+	public Locator SpecialContract;
+	public Locator QtyDisc;
+	public Locator TotalPrice;
+	public Locator qtyInput;
+	public Locator SPMqtyInput;
+	public Locator EndUser;
+	public Locator ExpirationDate;
+	public Locator ApporvedQTY;
+	public Locator UnitPrice;
+	public Locator OrderedQTY;
+	public Locator SPMPriceTotal;
+	public Locator SPMSpecialCTOrderedQTY;
+	public Locator DiscountOrderedQTY2;
+	public Locator SubtotalQTY;
+	public Locator SubtotalQTYTotal;
+	public Locator ItemTotal;
+	public Locator ItemTotalPrice;
+	public Locator SPMListPriceText;
+	public Locator SPMAddToCartCTA;
+	public Locator SPMCheckoutPopupCTA;
+	public Locator RailsHeader;
+	public Locator TotalOperatorsText;
+	public Locator RailHeader;
+	public Locator ProductCode;
+	public Locator PricePerItem;
+	public Locator SPMRailsOrderedQTY;
+	public Locator PriceTotal;
+	public Locator SPMAddRails;
+	public Locator RailsQTY;
+	public Locator SPMRailsQTY;
+	public Locator MAXUMVOltage;
+	public Locator MAXUMDuty;
+	public Locator MAXUMDoorWeight;
+	public Locator MAXUMDoorHeightDD;
+	public Locator MAXUMDoorHeight;
+	public Locator MAXUMJDCDriveShaftLength;
+	public Locator MAXUMJDCDoorType;
+	public Locator MAXUMJDCDoorSUBType;
+	public Locator TProductVoltage;
+	public Locator THorsePower;
+	public Locator TDampEnv;
+	public Locator TSafteyDeviceDD;
+	public Locator TSafteyDeviceDDVal;
+	public Locator TDoorHeightDD;
+	public Locator TDoorHeightDDVal;
+	public Locator JDoorHeightDD;
+	public Locator JDoorHeightDDVal;
+	public Locator JShaftSizeDD;
+	public Locator JShaftSizeDDVal;
+	public Locator JKeywaySizeDD;
+	public Locator JKeywaySizeDDVal;
+	public Locator JSafteyDeviceDD;
+	public Locator JSafteyDeviceDDVal;
+
+	public PDPPage() {
+		ChecoutCTAPOPUP = page.locator("xpath=//a[contains(@class,'add-to-cart__checkout checkout_button')]");
+		HeadandRailsAddToCartCTA = page.locator("xpath=//button[@data-tealium-product-category='Garage Door Opener Systems']");
+		ProductAddToCartCTA = page.locator("#addToCartButton");
+		AddToCartPoPUp = page.locator("xpath=//button[@class='add-to-cart__p3-dialog__close']");
+		AddRails = page.locator("xpath=//header/div[2]/div[2]/div[1]/div[4]/div[1]/div[2]/div[1]/div[2]/div[2]/div[1]/div[4]/input[1]");
+		ProductAddToCartCTAXPATH = page.locator("xpath=//button[contains(text(),'Add to cart')]");
+		ProductAddToCartCTAXPATH1 = page.locator("xpath=//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[2]/div[1]/button[1]");
+		ProductTitle = page.locator(".p3-single-sku-pdp__overview-product-title");
+		ProductSummary = page.locator(".p3-single-sku-pdp__overview-product-description");
+		ProductThumbnailImage = page.locator(".p3-carousel__pagination");
+		ProductHeroImage = page.locator("xpath=(//div[@class='p3-carousel__slider']//div)[1]");
+		ProductQTYBox = page.locator("xpath=//*[@class='qty-discount-section ']");
+		SPMProductQTYBox = page.locator("xpath=//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]");
+		RailsSPMProductQTYBox = page.locator("xpath=//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']");
+		AlsoKnownAs = page.locator("xpath=//p[contains(text(),'Also known as:')]");
+		ColorEL25 = page.locator("xpath=//p[contains(text(),'Color')]");
+		GreyButtonEL25 = page.locator("xpath=//span[contains(text(),'Grey')]");
+		NickelButtonEL25 = page.locator("xpath=//span[contains(text(),'Nickel')]");
+		SilverButtonEL25 = page.locator("xpath=//span[contains(text(),'Silver')]");
+		ProductGalleryDownloadIcon = page.locator("xpath=//button[contains(@class,'p3-carousel__download-button cboxElement')]");
+		MarketingAssets = page.locator("xpath=//h2[contains(text(),'Marketing Assets')]");
+		JPEG1 = page.locator("xpath=(//a[contains(text(),'JPEG')])[1]");
+		PNG1 = page.locator("xpath=(//a[contains(text(),'PNG')])[1]");
+		DownloadImage1 = page.locator("xpath=(//ul[contains(@class,'p3-single-sku-pdp__marketing-assets-list')]//li)[1]");
+		Logo1Heading = page.locator("#logo1_title");
+		Logo2Heading = page.locator("#logo2_title");
+		Logo3Heading = page.locator("#logo3_title");
+		IncludedHeading = page.locator("xpath=//h1[contains(text(),'Included')]");
+		IncentivesHeading = page.locator("xpath=//h1[contains(text(),'Incentives Program')]");
+		MyQHeading = page.locator("xpath=//h3[contains(text(),'Connect to MyQ + Key Program')]");
+		QuantityIncentiveHeading = page.locator("xpath=//h3[contains(text(),'Residential Operator Quantity Incentive Program')]");
+		LearnMoreCTA = page.locator("#linkToCLP");
+		AddMoreCTA = page.locator("xpath=//a[contains(text(),'Add more units >')]");
+		DescHeading = page.locator("xpath=//h1[contains(text(),'Description')]");
+		SpecificationsHeading = page.locator("xpath=//h2[contains(text(),'Specifications')]");
+		WarrantyHeading = page.locator("xpath=//h2[contains(text(),'Warranty')]");
+		WarrantyTable = page.locator("xpath=//h2[contains(text(),'Warranty')]//following-sibling::div");
+		specsTable = page.locator("xpath=//h2[contains(text(),'Specifications')]//following-sibling::div");
+		ResourcesHeading = page.locator("xpath=//h1[contains(text(),'Resources')]");
+		TechnicalTab = page.locator("xpath=//li[contains(text(),'Technical')]");
+		SalesMarketingTab = page.locator("xpath=//li[contains(text(),'Sales & Marketing')]");
+		IncludesProduct1 = page.locator("xpath=(//div[contains(@id,'p3-gallery__what-is-included')]//a)[1]");
+		OverviewLink = page.locator("xpath=//a[contains(text(),'Overview')]");
+		WhatsIncludedlink = page.locator("xpath=//a[contains(text(),'Included')]");
+		Descriptionlink = page.locator("xpath=//a[contains(text(),'Description')]");
+		Incentivelink = page.locator("xpath=//a[contains(text(),'Incentives Program')]");
+		specsandwarrlink = page.locator("xpath=//a[contains(text(),'Specs')]");
+		Resourceslink = page.locator("xpath=//div[@class='p3-single-sku-pdp__nav-wrapper']//a[contains(text(),'Resources')]");
+		YouMayAlsolike = page.locator("xpath=//a[contains(text(),'You May Also Like')]");
+		CA65Warning = page.locator("xpath=//a[contains(text(),'Proposition 65 WARNING')]");
+		Resourcessection1 = page.locator("xpath=(//div[contains(@data-tab,'resources-0')]//div[@class='p3-single-sku-pdp__resources-section'])[1]");
+		Resourcessection2 = page.locator("xpath=(//div[contains(@data-tab,'resources-0')]//div[@class='p3-single-sku-pdp__resources-section'])[2]");
+		SalesTab1 = page.locator("xpath=(//div[contains(@data-tab,'resources-1')]//div[@class='p3-single-sku-pdp__resources-section'])[1]");
+		SalesTab2 = page.locator("xpath=(//div[contains(@data-tab,'resources-1')]//div[@class='p3-single-sku-pdp__resources-section'])[2]");
+		PartsHeading = page.locator("xpath=//h1[contains(text(),'Parts')]");
+		InDiagramLink = page.locator("xpath=//li[contains(text(),'In Diagram')]");
+		NotInDiagramLink = page.locator("xpath=//li[contains(text(),'Not in Diagram')]");
+		InDiagramProd1 = page.locator("xpath=(//li[contains(@class,'p3-single-sku-pdp__parts-part')])[1]");
+		YouMayAlsoLikeHeading = page.locator("xpath=//h1[contains(text(),'You May Also Like')]");
+		YouMayAlsoLikeProd1 = page.locator("xpath=(//div[contains(@id,'p3-gallery__you-may-also-like')]//a)[1]");
+		NonBBUClickHere = page.locator("xpath=//button[contains(text(),'Click here for more information')]");
+		CA969Heading = page.locator("xpath=//h2[contains(text(),'CALIFORNIA SENATE BILL 969')]");
+		WhatYouHeadingNonBBU = page.locator("xpath=//h2[contains(text(),'WHAT YOU NEED TO KNOW')]");
+		LMCHeadingNonBBU = page.locator("xpath=//h2[contains(text(),'LIFTMASTER COMPLIANCE')]");
+		RailSelectionHeader = page.locator("xpath=//p[contains(text(),'Rail Selection')]");
+		RailLengthSelectDD = page.locator("xpath=");
+		TemplatesHeading = page.locator("xpath=//h4[contains(text(),'Templates')]//parent::div[@class='p3-single-sku-pdp__overview-product-configurable-templates']");
+		TemplateDropdown = page.locator("xpath=//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates']/div[@class='p3-single-sku-pdp__overview-product-configurable-templates-dropdown']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__valid']/div[@class='p3-dropdown__button']/span[1]");
+		TemplatesDD = page.locator("xpath=(//div[@data-group-dropdown='template']//div)[2]");
+		LMTemplatesHeading = page.locator("xpath=//div[@data-group-dropdown='template']//h4[contains(text(),'My Templates')]");
+		LMTemplates2 = page.locator("xpath=(//div[@data-group-dropdown='template']//li)[2]");
+		LMTemplates3 = page.locator("xpath=(//div[@data-group-dropdown='template']//li)[3]");
+		TVoltagePhaseLabel = page.locator("xpath=//p[contains(text(),'Voltage, phase & frequency')]");
+		TVoltagePhaseLabel3 = page.locator("xpath=//span[normalize-space()='575VAC, 3PH, 60Hz']");
+		THorsePowerLabel = page.locator("xpath=//p[contains(text(),'Horse Power')]");
+		THorsePowerLabel3 = page.locator("xpath=//span[normalize-space()='1/2 H.P.']");
+		SpecialModificationLabel = page.locator("xpath=//p[contains(text(),'Special Modification')]");
+		DampEnvironment = page.locator("xpath=//span[normalize-space()='Damp Environment']");
+		HostHanding = page.locator("xpath=//span[contains(text(),'Left')]");
+		Modification1 = page.locator("xpath=//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='configure']/div[@id='configure_accordion_item-divdatagroupconfigure']/div[@id='divdatagroupconfigure']/div[@id='modifications1']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight p3-dropdown__open']/div[@class='p3-dropdown__button']/span[1]");
+		ModificationDD = page.locator("xpath=/html[1]/body[1]/div[2]/header[1]/div[2]/div[2]/div[1]/div[2]/div[3]/div[1]/div[1]/div[1]/div[1]/div[6]/div[1]/div[1]");
+		Option1 = page.locator("xpath=//span[contains(text(),'SOLENOID BRAKE MOD, DAMP ENV')]");
+		Option2 = page.locator("xpath=//span[contains(text(),'AUX. OPEN/CLOSE LIMITS W/WIRE')]");
+		Option3 = page.locator("xpath=//span[contains(text(),'SOLENOID BRAKE MOD, DAMP ENV')]");
+		Modification2 = page.locator("xpath=//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='configure']/div[@id='configure_accordion_item-divdatagroupconfigure']/div[@id='divdatagroupconfigure']/div[@id='modifications2']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight ']/div[1]");
+		Modification2Option1 = page.locator("xpath=//label[@for='modifications2-65-12729']//span[@class='variant-config-content p3-dropdown__item-content--container']");
+		DAMPENVButton = page.locator("xpath=//span[contains(text(),'Damp Environment')]");
+		TSafetyDeviceN4 = page.locator("xpath=//p[contains(text(),'Safety Device N4')]");
+		TSafetyDeviceN4DD = page.locator("xpath=(//div[@data-dropdown='SAFETY_DEVICE_N4']//div)[1]");
+		TSafetyDeviceN4Label1 = page.locator("xpath=(//span[contains(text(),'CPS-UN4 N4 MONITORED PHOTO EYE')]");
+		TDoorHeight = page.locator("xpath=//span[contains(text(),'Up to 8 Ft')]");
+		HDoorHeightLabel = page.locator("xpath=(//div[@data-dropdown='H_DOOR_HEIGHT']//div)[1]");
+		HDoorHeightLabelSelect = page.locator("xpath=/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div");
+		HDoorHeightLabel1 = page.locator("xpath=/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span");
+		FIModifications = page.locator("xpath=//p[contains(text(),'Field Installed Modifications')]");
+		FIModificationsLabel = page.locator("xpath=(//div[@data-dropdown='secondary']//div)[1]");
+		FIModificationsLabel1 = page.locator("xpath=(//div[@data-dropdown='secondary']//li)[2]");
+		CDOProductStartingatLabel = page.locator("xpath=//div[contains(text(),'Starting at')]");
+		CDOProductTemplateLabel = page.locator("xpath=//h4[contains(@class,'p3-single-sku-pdp__overview-product-configurable-templates-title')]");
+		CDOProductConfigureLabel = page.locator("xpath=//span[contains(text(),'Configure')]");
+		CDOProductInstallLabel = page.locator("xpath=//span[contains(text(),'Install')]");
+		GDOProductRailLength = page.locator("xpath=//p[contains(text(),'Rail Selection')]");
+		productPrice = page.locator("xpath=//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[2]");
+		CDOproductPrice = page.locator("xpath=//div[@class='p3-referenced-section__price-total--price']");
+		ProductPriceDisclaimer = page.locator("xpath=//header/div[2]/div[2]/div[1]/div[3]/div[3]/div[2]/div[1]/div[1]/div[2]");
+		CDORollingButton = page.locator("xpath=(//div[@id='DOOR_TYPE']//label)[1]");
+		CDODoorHeightDD = page.locator("xpath=//div[@data-dropdown='H_DOOR_HEIGHT']");
+		CDODoorHeightDDVal1 = page.locator("xpath=(//div[@data-dropdown='H_DOOR_HEIGHT']//li)[1]");
+		CDOKeywaySizeDD = page.locator("xpath=/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[4]/div[1]/div[1]/span[1]");
+		CDOKeywaySizeDDSelect = page.locator("xpath=/html/body/div[2]/header/div[2]/div[2]/div[1]/div[3]/div[3]/div/div[2]/div/div[1]/div[4]");
+		CDOKeywaySizeDDVal1 = page.locator("xpath=//label[@for='H_KEYWAY_SIZE-H_KEYWAY_SIZE_1_4']//span[@class='variant-config-content p3-dropdown__item-content--container'][contains(text(),'Standard')]");
+		CDOShaftSizeDD = page.locator("xpath=//div[@data-dropdown='H_SHAFT_SIZE']");
+		CDOShaftSizeDDSelect = page.locator("xpath=/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/div[1]/span[1]");
+		CDOShaftSizeDDVal = page.locator("xpath=(//div[@data-dropdown='H_SHAFT_SIZE']//ul//li)[1]");
+		CDOShaftSizeDDVal1 = page.locator("xpath=/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[5]/div[1]/ul[1]/li[1]/label[1]/span[1]/span[1]");
+		CDOSafetyDeiceDD = page.locator("xpath=/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/div[1]/span[1]");
+		CDOSafetyDeiceDD1 = page.locator("xpath=//div[@data-dropdown='SAFETY_DEVICE_N4']");
+		CDOSafetyDeiceDDVal = page.locator("xpath=(//span[contains(text(),'CPS-RPEN4 1-SIDE N4 MON PH EYE')])[1]");
+		CDOSafetyDeiceDDVal1 = page.locator("xpath=/html[1]/body[1]/div[1]/header[1]/div[2]/div[2]/div[1]/div[3]/div[3]/div[1]/div[2]/div[1]/div[1]/div[6]/div[1]/ul[1]/li[1]/label[1]/span[1]/span[1]");
+		CDOPopUPNOButton = page.locator("xpath=//a[@onclick='ACC.minicart.proceedToCheckout()']");
+		TemplateSaveButton = page.locator("#saveToTemplateButton");
+		SaveTemplatereqLabel = page.locator("xpath=//span[contains(text(),'* Required')]");
+		SaveTemplateHeading = page.locator("xpath=//h4[contains(text(),'Save Template')]");
+		SaveTemplateTB = page.locator("#save-template-form__name");
+		SaveTemplateNotesTB = page.locator("#save-template-form__notes");
+		NotesTBMaxLimit = page.locator("xpath=//span[contains(text(),'Maximum 255 characters')]");
+		SaveTemplateCancelButton = page.locator("#dialog-body__save-templateCancel");
+		SaveTemplateSaveButton = page.locator("#dialog-body__save-templateSave");
+		TemplateToastMsg = page.locator("xpath=//div[contains(text(),'Template Saved')]");
+		ListPrice = page.locator("xpath=//div[@class='p3-referenced-section--flex-row p3-referenced-section__pricing-container--prices']");
+		YourPrice = page.locator("xpath=//div[contains(text(),'Your Price')]");
+		SpecialContract = page.locator("xpath=//div[contains(text(),'Special Contract')]");
+		QtyDisc = page.locator("xpath=//div[@class='p3-referenced-section--flex-column p3-referenced-section__discount-price scale-qty-box-0 active']");
+		TotalPrice = page.locator("xpath=//span[@class='p3-pdp-spm__list-price--total-price']");
+		qtyInput = page.locator("xpath=//input[@class='p3-referenced-section--input-qty p3-referenced-section--input-qty-desktop dealer-pricing-qty js-gdo-qty']");
+		SPMqtyInput = page.locator("xpath=//div[@class='p3-pdp-spm']//div[1]//div[1]//div[1]//div[2]//div[1]//input[1]");
+		EndUser = page.locator("xpath=//div[@data-sort-by='end-user']");
+		ExpirationDate = page.locator("xpath=//div[@data-sort-by='date']");
+		ApporvedQTY = page.locator("xpath=//div[@data-sort-by='approved-qty']");
+		UnitPrice = page.locator("xpath=//div[@data-sort-by='unit-price']");
+		OrderedQTY = page.locator("xpath=//div[@data-sort-by='ordered-qty']");
+		SPMPriceTotal = page.locator("xpath=//div[@data-sort-by='total-price']");
+		SPMSpecialCTOrderedQTY = page.locator("xpath=//input[@id='spmContractsVal']");
+		DiscountOrderedQTY2 = page.locator("xpath=//tbody/tr[2]/td[6]/input[1]");
+		SubtotalQTY = page.locator("xpath=//div[contains(text(),'Subtotal QTY')]");
+		SubtotalQTYTotal = page.locator("xpath=//div[@class='p3-referenced-section--subtotal-qty p3-pdp-spm__subtotal--qty subtotal-qty--operators']");
+		ItemTotal = page.locator("xpath=//div[contains(text(),'Total Price')]");
+		ItemTotalPrice = page.locator("xpath=//span[@class='p3-pdp-spm__total-and-checkout--total-price item-total']");
+		SPMListPriceText = page.locator("xpath=//p[contains(text(),'List price: add to cart to see your price.')]");
+		SPMAddToCartCTA = page.locator("xpath=//button[@id='addToCartButton']");
+		SPMCheckoutPopupCTA = page.locator("xpath=//a[@onclick='ACC.minicart.proceedToCheckout()']");
+		RailsHeader = page.locator("xpath=//h3[contains(text(),'Rails')]");
+		TotalOperatorsText = page.locator("xpath=//span[contains(text(),'Total Operators must = total Rails')]");
+		RailHeader = page.locator("xpath=//th[contains(text(),'RAIL')]");
+		ProductCode = page.locator("xpath=//th[contains(text(),'PRODUCT CODE')]");
+		PricePerItem = page.locator("xpath=//th[contains(text(),'PRICE')][1]");
+		SPMRailsOrderedQTY = page.locator("xpath=//table[@id='rails-table']//th[contains(text(),'ORDERED')]");
+		PriceTotal = page.locator("xpath=//th[contains(text(),'PRICE')][2]");
+		SPMAddRails = page.locator("xpath=//tbody/tr[1]/td[5]/input[1]");
+		RailsQTY = page.locator("xpath=//tbody/tr[1]/td[5]/input[1]");
+		SPMRailsQTY = page.locator("xpath=//div[@class='p3-referenced-section__rails-container p3-pdp-spm__rails']//div[1]//div[5]//input[1]");
+		MAXUMVOltage = page.locator("xpath=//label[@for='YETI_VOLTAGE_PHASE-YETI_VOLTAGE_PHASE_120/240']");
+		MAXUMDuty = page.locator("xpath=//label[@for='YETI_DUTY-YETI_DUTY_S']");
+		MAXUMDoorWeight = page.locator("xpath=//label[@for='YETI_DOOR_WEIGHT-YETI_DOOR_WEIGHT_700']");
+		MAXUMDoorHeightDD = page.locator("xpath=//body/div[@class='p3-page']/header[@id='overview']/div[@class='row']/div[@id='productInfoComponent']/div[@class='p3-single-sku-pdp__overview-product-order']/div[@class='p3-single-sku-pdp__overview-product-configurable']/div[@id='configurator-variant-options']/div[@class='p3-accordion']/div[@data-group='installComponents']/div[@id='configure_accordion_item-divdatagroupinstallComponents']/div[@id='divdatagroupinstallComponents']/div[@id='YETI_DOOR_HEIGHT']/div[@class='p3-dropdown p3-dropdown__outlined p3-dropdown__highlight']/div[1]");
+		MAXUMDoorHeight = page.locator("xpath=//label[@for='YETI_DOOR_HEIGHT-YETI_DOOR_HEIGHT_8']");
+		MAXUMJDCDriveShaftLength = page.locator("xpath=//label[@for='YETI_SHAFT_LENGTH-YETI_SHAFT_LENGTH_E']");
+		MAXUMJDCDoorType = page.locator("xpath=//label[@for='YETI_DOOR_TYPE-YETI_DOOR_TYPE_R']");
+		MAXUMJDCDoorSUBType = page.locator("xpath=//label[@for='YETI_DOOR_SUBTYPE_ROLLING-YETI_DOOR_SUBTYPE_ROLLING_I']");
+		TProductVoltage = page.locator("xpath=//label[@for='T-VOLTAGE-PHASE-FREQUENCY-T-VOLTAGE-PHASE-FREQUENCY_575VAC-3PH-60HZ']");
+		THorsePower = page.locator("xpath=//span[normalize-space()='3/4 H.P.']");
+		TDampEnv = page.locator("xpath=//span[normalize-space()='Damp Environment']");
+		TSafteyDeviceDD = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[1]/div/div/span");
+		TSafteyDeviceDDVal = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[1]/div/ul/li[1]/label/span/span");
+		TDoorHeightDD = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/div/span");
+		TDoorHeightDDVal = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span");
+		JDoorHeightDD = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/div/span");
+		JDoorHeightDDVal = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[2]/div/ul/li[1]/label/span/span");
+		JShaftSizeDD = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[5]/div/div/span");
+		JShaftSizeDDVal = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[5]/div/ul/li[1]/label/span/span");
+		JKeywaySizeDD = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/div/span");
+		JKeywaySizeDDVal = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[4]/div/ul/li[1]/label/span/span");
+		JSafteyDeviceDD = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[6]/div/div/span");
+		JSafteyDeviceDDVal = page.locator("xpath=/html/body/div[1]/header/div[2]/div[2]/div/div[3]/div[3]/div/div[2]/div/div[1]/div[6]/div/ul/li[1]/label/span/span");
 	}
 }

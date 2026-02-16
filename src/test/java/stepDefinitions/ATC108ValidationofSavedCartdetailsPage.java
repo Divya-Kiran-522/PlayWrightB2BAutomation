@@ -2,17 +2,15 @@ package stepDefinitions;
 
 import java.util.Random;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.*;
 
 public class ATC108ValidationofSavedCartdetailsPage extends BaseClass {
-    SavedCartDetailsPage savecartdetailsPage = PageFactory.initElements(driver, SavedCartDetailsPage.class);
-    SaveCartPage savecartPage= PageFactory.initElements(driver, SaveCartPage.class);
+    SavedCartDetailsPage savecartdetailsPage = new SavedCartDetailsPage();
+    SaveCartPage savecartPage= new SaveCartPage();
 
     @Then("^User Clicks on saved cart name$")
     public void user_Clicks_on_saved_cart_name() throws Throwable {

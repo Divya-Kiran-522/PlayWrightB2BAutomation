@@ -1,236 +1,151 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class RGAPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.XPATH, using = "//h2[text()='Items to Return']")
-	public WebElement RGAItemToReturnTitle;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Return History')]")
-	public WebElement RGAHistoryTitle;
-	
-	@FindBy(how = How.XPATH, using = "//h4[text()='Sold-To']")
-	public WebElement RGAPageSoldTOTitle;
-	
-	@FindBy(how = How.XPATH, using = "//h4[text()='Sold-To']//following-sibling::div")
-	public WebElement RGAPageSoldTOAddress;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Add Address')]")
-	public WebElement AddAddressButton;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Select Ship-To Address')]")
-	public WebElement SelectShiptoAddress;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'My Account')]")
-	public WebElement MyAccountLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'My Account')]//parent::p")
-	public WebElement GoToMyaccountText;
-	
-	@FindBy(how = How.XPATH, using = "(//label[@for='p3-page-rga__ship-to-address-0'])[1]")
-	public WebElement ShipToAddressSelect;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Select drop-ship address')]")
-	public WebElement SelectDropshipAddressTitle;
-	
-	@FindBy(how = How.ID, using = "addDropshipAddressButton")
-	public WebElement AddDropShipLink;
-	
-	@FindBy(how = How.NAME, using = "firstName")
-	public WebElement DropShipAddressFirstName;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Add drop-ship address']")
-	public WebElement AddDropshipAddressLink;
-	
-	@FindBy(how = How.NAME, using = "lastName")
-	public WebElement DropShipAddressLastName;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Select Country']")
-	public WebElement DropShipAddressCountryName;
-	
-	@FindBy(how = How.ID, using = "p3-rga-form__manage-address-address-one")
-	public WebElement DropShipAddressLine1;
-	
-	@FindBy(how = How.ID, using = "p3-rga-form__manage-address-address-two")
-	public WebElement DropShipAddressLine2;
-	
-	@FindBy(how = How.ID, using = "p3-rga-form__manage-address-city")
-	public WebElement DropShipAddressCityName;
-	
-	@FindBy(how = How.NAME, using = "postcode")
-	public WebElement DropShipAddressPostalCode;
-	
-	@FindBy(how = How.ID, using = "dropshipAddressFormSave")
-	public WebElement DropShipAddressSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Cancel')]//following-sibling::button[@id='dropshipAddressFormSave']")
-	public WebElement DropShipAddressCancelButton;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='First Name *']")
-	public WebElement DropShipAddressFirstNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Last Name *']")
-	public WebElement DropShipAddressLastNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__deliveryAddressForm_country']")
-	public WebElement DropShipAddressCountryNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Address 1 *']")
-	public WebElement DropShipAddressAddress1Label;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='City *']")
-	public WebElement DropShipAddressCityNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__deliveryAddressForm_region']")
-	public WebElement DropShipAddressStateNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Postal Code *']")
-	public WebElement DropShipAddressPostalCodeLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='* Required']")
-	public WebElement DropShipAddressRequiredLabel;
-	
-	@FindBy(how = How.XPATH, using = "//h4[text()='Add Address']")
-	public WebElement DropShipAddressHeaderLabel;
-	
-	@FindBy(how = How.ID, using = "rgaSelectShipToAddressFormSave")
-	public WebElement RGAShipToSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Requested by')]")
-	public WebElement RequestedByLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Requested by')]//following-sibling::span")
-	public WebElement RequestedByVal;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Primary Phone')]//following-sibling::span")
-	public WebElement PrimaryPhnVal;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Primary Phone')]")
-	public WebElement PrimaryPhnLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Email Address')]")
-	public WebElement EmailAddLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Email Address')]//following-sibling::span")
-	public WebElement EmailAddVal;
-	
-	@FindBy(how = How.ID, using = "p3-page-rga__po-number")
-	public WebElement PONumberTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Customer Ref / PO Number *')]")
-	public WebElement PONumberLabel;
-	
-	@FindBy(how = How.NAME, using = "originalOrderNumber")
-	public WebElement OrderNumberTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Original Order #')]")
-	public WebElement OrderNumberVal;
-	
-	@FindBy(how = How.ID, using = "p3-page-rga__notes")
-	public WebElement NotesTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Notes / Special Instructions')]")
-	public WebElement NotesLabel;
-	
-	@FindBy(how = How.NAME, using = "materialNumber")
-	public WebElement MaterialVal;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Material / Part # *')]")
-	public WebElement MaterialLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Return Reason Code *')]")
-	public WebElement ReturnReasonLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='p3-dropdown__form-item-return-reason-code']//div[@class='p3-dropdown__button']")
-	public WebElement ReturnReasonDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='Defective – Already Replaced']//parent::label")
-	public WebElement ReturnReasonDD1;
-	
-	@FindBy(how = How.XPATH, using = "//input[contains(@value='Defective – In Warranty – Issue Credit ')]//parent::label")
-	public WebElement ReturnReasonDD2;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='Defective – In Warranty – Replace']//parent::label")
-	public WebElement ReturnReasonDD3;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='Advance Replace in Warranty']//parent::label")
-	public WebElement ReturnReasonDD4;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='Other']//parent::label")
-	public WebElement ReturnReasonDD5;
-	
-	@FindBy(how = How.NAME, using = "quantity")
-	public WebElement QtyTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'QTY *')]")
-	public WebElement QtyLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Return Reason Symptom')]")
-	public WebElement ReturnReasonSympLabel;
-	
-	@FindBy(how = How.NAME, using = "returnReasonSymptom")
-	public WebElement ReturnReasonSympTB;
-	
-	@FindBy(how = How.NAME, using = "serialNumber")
-	public WebElement SerialNumTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Serial # *')]")
-	public WebElement SerailNumLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Maximum 255 characters')]")
-	public WebElement ReturnReasonSympCharacterLimit;
-	
-	@FindBy(how = How.ID, using = "rgaItemFormSave")
-	public WebElement RGAItemSaveButton;
-	
-	@FindBy(how = How.ID, using = "addAnotherRgaItemButton")
-	public WebElement AddAnotherRGA;
-	
-	@FindBy(how = How.ID, using = "returnedGoodsAuthorizationFormSubmit")
-	public WebElement RGASubmit;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),' Your Return Goods Authorization (RGA) has been submitted.')]")
-	public WebElement ToastMsgRGA;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Next Steps')]")
-	public WebElement RGANextSteps;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'TSCOrders@chamberlain.com')]")
-	public WebElement RGASupportMail;
-	
-	@FindBy(how = How.XPATH, using = "(//ul//li[@class='p3-page-rga__items-item']//button[@class='p3-popup-menu__toggle'])[1]")
-	public WebElement RGAItemToggleButton;
-	
-	@FindBy(how = How.XPATH, using = "(//ul//li[@class='p3-page-rga__items-item']//button[contains(text(),'Edit')])[1]")
-	public WebElement RGAEditToggleButton;
-	
-	@FindBy(how = How.XPATH, using = "(//ul//li[@class='p3-page-rga__items-item']//button[contains(text(),'Delete')])[1]")
-	public WebElement RGADeleteToggleButton;
-	
-	@FindBy(how = How.XPATH, using = "//h4[text()='Ship-To']")
-	public WebElement RGAPageShipTOTitle;
-	
-	@FindBy(how = How.XPATH, using = "//h1[text()='Return Goods Authorization (RGA)']")
-	public WebElement RGAPageTitle;
-	
-	public RGAPage(WebDriver driver) {
-		// TODO Auto-generated constructor stub
+public class RGAPage extends BaseClass {
 
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public Locator RGAItemToReturnTitle;
+	public Locator RGAHistoryTitle;
+	public Locator RGAPageSoldTOTitle;
+	public Locator RGAPageSoldTOAddress;
+	public Locator AddAddressButton;
+	public Locator SelectShiptoAddress;
+	public Locator MyAccountLink;
+	public Locator GoToMyaccountText;
+	public Locator ShipToAddressSelect;
+	public Locator SelectDropshipAddressTitle;
+	public Locator AddDropShipLink;
+	public Locator DropShipAddressFirstName;
+	public Locator AddDropshipAddressLink;
+	public Locator DropShipAddressLastName;
+	public Locator DropShipAddressCountryName;
+	public Locator DropShipAddressLine1;
+	public Locator DropShipAddressLine2;
+	public Locator DropShipAddressCityName;
+	public Locator DropShipAddressPostalCode;
+	public Locator DropShipAddressSaveButton;
+	public Locator DropShipAddressCancelButton;
+	public Locator DropShipAddressFirstNameLabel;
+	public Locator DropShipAddressLastNameLabel;
+	public Locator DropShipAddressCountryNameLabel;
+	public Locator DropShipAddressAddress1Label;
+	public Locator DropShipAddressCityNameLabel;
+	public Locator DropShipAddressStateNameLabel;
+	public Locator DropShipAddressPostalCodeLabel;
+	public Locator DropShipAddressRequiredLabel;
+	public Locator DropShipAddressHeaderLabel;
+	public Locator RGAShipToSaveButton;
+	public Locator RequestedByLabel;
+	public Locator RequestedByVal;
+	public Locator PrimaryPhnVal;
+	public Locator PrimaryPhnLabel;
+	public Locator EmailAddLabel;
+	public Locator EmailAddVal;
+	public Locator PONumberTB;
+	public Locator PONumberLabel;
+	public Locator OrderNumberTB;
+	public Locator OrderNumberVal;
+	public Locator NotesTB;
+	public Locator NotesLabel;
+	public Locator MaterialVal;
+	public Locator MaterialLabel;
+	public Locator ReturnReasonLabel;
+	public Locator ReturnReasonDD;
+	public Locator ReturnReasonDD1;
+	public Locator ReturnReasonDD2;
+	public Locator ReturnReasonDD3;
+	public Locator ReturnReasonDD4;
+	public Locator ReturnReasonDD5;
+	public Locator QtyTB;
+	public Locator QtyLabel;
+	public Locator ReturnReasonSympLabel;
+	public Locator ReturnReasonSympTB;
+	public Locator SerialNumTB;
+	public Locator SerailNumLabel;
+	public Locator ReturnReasonSympCharacterLimit;
+	public Locator RGAItemSaveButton;
+	public Locator AddAnotherRGA;
+	public Locator RGASubmit;
+	public Locator ToastMsgRGA;
+	public Locator RGANextSteps;
+	public Locator RGASupportMail;
+	public Locator RGAItemToggleButton;
+	public Locator RGAEditToggleButton;
+	public Locator RGADeleteToggleButton;
+	public Locator RGAPageShipTOTitle;
+	public Locator RGAPageTitle;
+
+	public RGAPage() {
+		RGAItemToReturnTitle = page.locator("xpath=//h2[text()='Items to Return']");
+		RGAHistoryTitle = page.locator("xpath=//h1[contains(text(),'Return History')]");
+		RGAPageSoldTOTitle = page.locator("xpath=//h4[text()='Sold-To']");
+		RGAPageSoldTOAddress = page.locator("xpath=//h4[text()='Sold-To']//following-sibling::div");
+		AddAddressButton = page.locator("xpath=//button[contains(text(),'Add Address')]");
+		SelectShiptoAddress = page.locator("xpath=//h4[contains(text(),'Select Ship-To Address')]");
+		MyAccountLink = page.locator("xpath=//a[contains(text(),'My Account')]");
+		GoToMyaccountText = page.locator("xpath=//a[contains(text(),'My Account')]//parent::p");
+		ShipToAddressSelect = page.locator("xpath=(//label[@for='p3-page-rga__ship-to-address-0'])[1]");
+		SelectDropshipAddressTitle = page.locator("xpath=//h4[contains(text(),'Select drop-ship address')]");
+		AddDropShipLink = page.locator("#addDropshipAddressButton");
+		DropShipAddressFirstName = page.locator("[name='firstName']");
+		AddDropshipAddressLink = page.locator("xpath=//span[text()='Add drop-ship address']");
+		DropShipAddressLastName = page.locator("[name='lastName']");
+		DropShipAddressCountryName = page.locator("xpath=//span[text()='Select Country']");
+		DropShipAddressLine1 = page.locator("#p3-rga-form__manage-address-address-one");
+		DropShipAddressLine2 = page.locator("#p3-rga-form__manage-address-address-two");
+		DropShipAddressCityName = page.locator("#p3-rga-form__manage-address-city");
+		DropShipAddressPostalCode = page.locator("[name='postcode']");
+		DropShipAddressSaveButton = page.locator("#dropshipAddressFormSave");
+		DropShipAddressCancelButton = page.locator("xpath=//button[contains(text(),'Cancel')]//following-sibling::button[@id='dropshipAddressFormSave']");
+		DropShipAddressFirstNameLabel = page.locator("xpath=//span[text()='First Name *']");
+		DropShipAddressLastNameLabel = page.locator("xpath=//span[text()='Last Name *']");
+		DropShipAddressCountryNameLabel = page.locator("xpath=//div[@data-dropdown='p3-dropdown__deliveryAddressForm_country']");
+		DropShipAddressAddress1Label = page.locator("xpath=//span[text()='Address 1 *']");
+		DropShipAddressCityNameLabel = page.locator("xpath=//span[text()='City *']");
+		DropShipAddressStateNameLabel = page.locator("xpath=//div[@data-dropdown='p3-dropdown__deliveryAddressForm_region']");
+		DropShipAddressPostalCodeLabel = page.locator("xpath=//span[text()='Postal Code *']");
+		DropShipAddressRequiredLabel = page.locator("xpath=//span[text()='* Required']");
+		DropShipAddressHeaderLabel = page.locator("xpath=//h4[text()='Add Address']");
+		RGAShipToSaveButton = page.locator("#rgaSelectShipToAddressFormSave");
+		RequestedByLabel = page.locator("xpath=//span[contains(text(),'Requested by')]");
+		RequestedByVal = page.locator("xpath=//span[contains(text(),'Requested by')]//following-sibling::span");
+		PrimaryPhnVal = page.locator("xpath=//span[contains(text(),'Primary Phone')]//following-sibling::span");
+		PrimaryPhnLabel = page.locator("xpath=//span[contains(text(),'Primary Phone')]");
+		EmailAddLabel = page.locator("xpath=//span[contains(text(),'Email Address')]");
+		EmailAddVal = page.locator("xpath=//span[contains(text(),'Email Address')]//following-sibling::span");
+		PONumberTB = page.locator("#p3-page-rga__po-number");
+		PONumberLabel = page.locator("xpath=//span[contains(text(),'Customer Ref / PO Number *')]");
+		OrderNumberTB = page.locator("[name='originalOrderNumber']");
+		OrderNumberVal = page.locator("xpath=//span[contains(text(),'Original Order #')]");
+		NotesTB = page.locator("#p3-page-rga__notes");
+		NotesLabel = page.locator("xpath=//span[contains(text(),'Notes / Special Instructions')]");
+		MaterialVal = page.locator("[name='materialNumber']");
+		MaterialLabel = page.locator("xpath=//span[contains(text(),'Material / Part # *')]");
+		ReturnReasonLabel = page.locator("xpath=//span[contains(text(),'Return Reason Code *')]");
+		ReturnReasonDD = page.locator("xpath=//div[@id='p3-dropdown__form-item-return-reason-code']//div[@class='p3-dropdown__button']");
+		ReturnReasonDD1 = page.locator("xpath=//input[@value='Defective – Already Replaced']//parent::label");
+		ReturnReasonDD2 = page.locator("xpath=//input[contains(@value='Defective – In Warranty – Issue Credit ')]//parent::label");
+		ReturnReasonDD3 = page.locator("xpath=//input[@value='Defective – In Warranty – Replace']//parent::label");
+		ReturnReasonDD4 = page.locator("xpath=//input[@value='Advance Replace in Warranty']//parent::label");
+		ReturnReasonDD5 = page.locator("xpath=//input[@value='Other']//parent::label");
+		QtyTB = page.locator("[name='quantity']");
+		QtyLabel = page.locator("xpath=//span[contains(text(),'QTY *')]");
+		ReturnReasonSympLabel = page.locator("xpath=//span[contains(text(),'Return Reason Symptom')]");
+		ReturnReasonSympTB = page.locator("[name='returnReasonSymptom']");
+		SerialNumTB = page.locator("[name='serialNumber']");
+		SerailNumLabel = page.locator("xpath=//span[contains(text(),'Serial # *')]");
+		ReturnReasonSympCharacterLimit = page.locator("xpath=//span[contains(text(),'Maximum 255 characters')]");
+		RGAItemSaveButton = page.locator("#rgaItemFormSave");
+		AddAnotherRGA = page.locator("#addAnotherRgaItemButton");
+		RGASubmit = page.locator("#returnedGoodsAuthorizationFormSubmit");
+		ToastMsgRGA = page.locator("xpath=//div[contains(text(),' Your Return Goods Authorization (RGA) has been submitted.')]");
+		RGANextSteps = page.locator("xpath=//h1[contains(text(),'Next Steps')]");
+		RGASupportMail = page.locator("xpath=//a[contains(text(),'TSCOrders@chamberlain.com')]");
+		RGAItemToggleButton = page.locator("xpath=(//ul//li[@class='p3-page-rga__items-item']//button[@class='p3-popup-menu__toggle'])[1]");
+		RGAEditToggleButton = page.locator("xpath=(//ul//li[@class='p3-page-rga__items-item']//button[contains(text(),'Edit')])[1]");
+		RGADeleteToggleButton = page.locator("xpath=(//ul//li[@class='p3-page-rga__items-item']//button[contains(text(),'Delete')])[1]");
+		RGAPageShipTOTitle = page.locator("xpath=//h4[text()='Ship-To']");
+		RGAPageTitle = page.locator("xpath=//h1[text()='Return Goods Authorization (RGA)']");
 	}
 }

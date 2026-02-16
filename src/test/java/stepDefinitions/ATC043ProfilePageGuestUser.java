@@ -1,15 +1,12 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 public class ATC043ProfilePageGuestUser extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
+	ProfilePage profilePage= new ProfilePage();
 
 	@Then("^User verifies name and contact details section$")
 	public void user_verifies_name_and_contact_details_section() throws Throwable {

@@ -1,15 +1,12 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.SearchResultsPage;
 
 public class ATC049SearchResultsResourceTabValidation extends BaseClass {
-	SearchResultsPage searchResultsPage = PageFactory.initElements(driver, SearchResultsPage.class);
+	SearchResultsPage searchResultsPage = new SearchResultsPage();
 
 	@Given("^verify header elements in resource tab section$")
 	public void verify_header_elements_in_resource_tab_section() throws Throwable {
@@ -22,7 +19,7 @@ public class ATC049SearchResultsResourceTabValidation extends BaseClass {
 //	    isElementDisplayed(searchResultsPage.LiteratureTypeFacet1Label, true);
 //	    isElementDisplayed(searchResultsPage.LiteratureTypeFacet2Label, true);
 //	    isElementDisplayed(searchResultsPage.LiteratureTypeFacet3Label, true);
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 		searchElementDisplayed("atomic-facet[label='Document Type']", "div[part='facet']");
 	}
 

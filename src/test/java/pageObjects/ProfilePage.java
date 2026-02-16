@@ -1,636 +1,419 @@
 package pageObjects;
 
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
-
-public class ProfilePage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Name & contact information saved')]")
-	public WebElement ToastMsgNameandContact;
-
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Password Updated')]")
-	public WebElement ToastMsgPassword;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(.,'Name is too long')]")
-	public WebElement ToastMsgLongName;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(.,'Invalid phone number')]")
-	public WebElement ToastMsgPriPhoneNum;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Sold-To information submitted to Liftmaster for approval.')]")
-	public WebElement ToastMsgSoldToAccount;
-	
-	@FindBy(how = How.XPATH, using = "//div[text()='Ship-To information submitted to Liftmaster for approval.']")
-	public WebElement ToastMsgEditShipToAccount;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Invitation Sent')]")
-	public WebElement ToastMsgInvitation;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Invalid phone number')]")
-	public WebElement ErrorMsgInvalidPhnNum;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Name is too long')]")
-	public WebElement ErrorMsgLongName;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(.,'Wrong Password')]")
-	public WebElement ErrorMsgWrongPass;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Medium Security')]")
-	public WebElement ErrorMsgMedSec;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Weak Security')]")
-	public WebElement ErrorMsgWeakSec;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Strong Security')]")
-	public WebElement ErrorMsgStrongSec;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Passwords do not match')]")
-	public WebElement ErrorMsgPassDonotMatch;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Passwords do match')]")
-	public WebElement ErrorMsgPassDoMatch;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Too Short')]")
-	public WebElement ErrorMsgTooShort;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__addShipToAddressForm_country']//input[@value='US']//parent::label")
-	public WebElement CountryAddNewshipto;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Name & Contact')]")
-	public WebElement NameandContactHeading;
-
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Profile')]")
-	public WebElement ProfileHeading;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'First and Last Name*')]")
-	public WebElement FirstNameAndLastNameLabel;
-
-	@FindBy(how = How.ID, using = "account-form__name")
-	public WebElement FirstNameAndLastNameTextBox;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='account-form__name']//parent::label//span[contains(text(),'Required')]")
-	public WebElement FirstNameAndLastNameReqMsg;
-
-	@FindBy(how = How.ID, using = "account-form__company")
-	public WebElement CompanyNameTB;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='account-form__company']//following-sibling::span")
-	public WebElement CompanyNameLabel;
-
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Position')]")
-	public WebElement PositionLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__account-form-position']//div")
-	public WebElement PositionDD;
-
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[1]")
-	public WebElement PositionDD1;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[2]")
-	public WebElement PositionDD2;
-
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[3]")
-	public WebElement PositionDD3;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[4]")
-	public WebElement PositionDD4;
-
-	@FindBy(how = How.XPATH, using = "(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[5]")
-	public WebElement PositionDD5;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Primary Phone*')]")
-	public WebElement PrimaryPhoneLabel;
-
-	@FindBy(how = How.ID, using = "account-form__primary-phone")
-	public WebElement PrimaryPhoneTB;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Secondary Phone')]")
-	public WebElement SecondaryPhoneLabel;
-
-	@FindBy(how = How.ID, using = "account-form__secondary-phone")
-	public WebElement SecondaryPhoneTB;
-	
-	@FindBy(how = How.ID, using = "myAccountProfileFormCancel")
-	public WebElement ProfileCancelButton;
-
-	@FindBy(how = How.ID, using = "myAccountProfileFormSave")
-	public WebElement ProfileSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Name & Contact')]//following-sibling::p[contains(text(),'*Required')]")
-	public WebElement NameandcontactRequiredLabel;
-
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Update Password')]//following-sibling::p[contains(text(),'* Required')]")
-	public WebElement UpdatePassReqLabel;
-	
-	@FindBy(how = How.ID, using = "updatePasswordForm__old-password")
-	public WebElement OldPasswordTB;
-
-	@FindBy(how = How.ID, using = "updatePasswordForm__new-password")
-	public WebElement NewPasswordTB;
-	
-	@FindBy(how = How.ID, using = "updatePasswordForm__confirm-new-password")
-	public WebElement ConfirmNewPasswordTB;
-
-	@FindBy(how = How.ID, using = "updatePasswordFormCancel")
-	public WebElement UpdatePasswordCancelButton;
-	
-	@FindBy(how = How.ID, using = "updatePasswordFormSave")
-	public WebElement UpdatePassSaveButton;
-
-	@FindBy(how = How.ID, using = "communicationPreferencesLink")
-	public WebElement CommunicationPrefLink;
-	
-	@FindBy(how = How.XPATH, using = "//label[@for='piEmailPrefEmail']")
-	public WebElement CommunicationPrefHeading;
-	
-	@FindBy(how = How.XPATH, using = "//iframe[contains(@src,'emailPreference')]")
-	public WebElement CommunicationPrefiFrame;
-
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Edit')]")
-	public WebElement SoldToEditCTA;
-
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Sold To')]//following-sibling::p")
-	public WebElement SoldToReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Partner ID')]")
-	public WebElement SoldToDealerLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Partner ID')]//following-sibling::p")
-	public WebElement SoldToDealerIDVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Customer Number')]")
-	public WebElement SoldToCustomerNumberLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Customer Number')]//following-sibling::p")
-	public WebElement SoldToCustomerNumberVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Company Name')]")
-	public WebElement SoldToCompanyNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Company Name')]//following-sibling::p")
-	public WebElement SoldToCompanyNameVal;
-	
-	@FindBy(how = How.ID, using = "account-form__company-name")
-	public WebElement SoldToCompanyNameTB;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Address 1')]")
-	public WebElement SoldToAddressLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Address 1')]//following-sibling::p")
-	public WebElement SoldToAddressVal;
-	
-	@FindBy(how = How.ID, using = "account-form__address-1")
-	public WebElement SoldToAddressTB;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='soldToAddressForm']//input[@placeholder='Address 1*']//parent::label//span[contains(text(),'Required')]")
-	public WebElement SoldToAddressReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Address 2')]")
-	public WebElement SoldToAddress2Label;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'City')]")
-	public WebElement SoldToCityLabel;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'City')]//following-sibling::p")
-	public WebElement SoldToCityVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Country')]")
-	public WebElement SoldToCountryLabel;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Country')]//following-sibling::p")
-	public WebElement SoldToCountryVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Zip Code')]")
-	public WebElement SoldToZipCodeLabel;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'Zip Code')]//following-sibling::p")
-	public WebElement SoldToZipCodeVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'State')]")
-	public WebElement SoldToStateLabel;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__sold-to-view']//p[contains(text(),'State')]//following-sibling::p")
-	public WebElement SoldToStateVal;
-	
-	@FindBy(how = How.ID, using = "soldToAddressFormCancel")
-	public WebElement SoldToCancelButton;
-
-	@FindBy(how = How.ID, using = "soldToAddressFormSave")
-	public WebElement SoldToSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//button[@data-dialog='ship-to-add']")
-	public WebElement NewShipToAddButton;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Ship-to Number')]")
-	public WebElement ShipToNumberLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Ship-to Number')]//following-sibling::p")
-	public WebElement ShipToNumberVal;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Partner ID')]")
-	public WebElement ShipToDealerExtLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Partner ID')]//following-sibling::p")
-	public WebElement ShipToDealerExtVal;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Company Name')]")
-	public WebElement ShipToCompNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Company Name')]//following-sibling::p")
-	public WebElement ShipToCompNameVal;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'State')]")
-	public WebElement ShipToStateLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'State')]//following-sibling::p")
-	public WebElement ShipToStateVal;
-	
-	@FindBy(how = How.XPATH, using = "//h1[text()='Edit Ship-To Address']")
-	public WebElement EditShipToHeading;
-
-	@FindBy(how = How.XPATH, using = "//h1[text()='Edit Ship-To Address']//following-sibling::p[text()='* Required']")
-	public WebElement EditShipToReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Ship-to Number')]")
-	public WebElement EditShipToNumberLabel;
-
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Ship-to Number')]//following-sibling::p")
-	public WebElement EditShipToNumberVal;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Partner ID')]//following-sibling::p")
-	public WebElement EditDealerExtIDVal;
-
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Partner ID')]")
-	public WebElement EditDealerExtIDLabel;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//span[contains(text(),'Company Name*')]")
-	public WebElement EditShipToCompNameLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//input[@placeholder='Company Name*']")
-	public WebElement EditShipToCompNameVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//input[@placeholder='Address 1*']")
-	public WebElement EditShipToAddressVal;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//span[contains(text(),'Address 1*')]")
-	public WebElement EditShipToAddressLabel;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//span[contains(text(),'City')]")
-	public WebElement EditShipToCityLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//input[@id='add-ship-to-form__city']")
-	public WebElement EditShipToCityVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//input[@id='add-ship-to-form__city']")
-	public WebElement EditShipToCityTB;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//span[contains(text(),'State*')]")
-	public WebElement EditShipToStateLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//input[@value='US-AZ']//parent::label")
-	public WebElement EditShipToStateVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//span[contains(text(),'Zip Code*')]")
-	public WebElement EditShipToZipCodeLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='editShipToAddressForm']//input[@id='add-ship-to-form__zip']")
-	public WebElement EditShipToZipCodeVal;
-	
-	@FindBy(how = How.XPATH, using = "//button[@class='p3-button__icon p3-account__company-info-ship-to-edit-button']")
-	public WebElement EditShipToPencilIcon;
-	
-	@FindBy(how = How.ID, using = "editShipToAddressFormCancel")
-	public WebElement EditShipToCancelButton;
-
-	@FindBy(how = How.ID, using = "editShipToAddressFormSave")
-	public WebElement EditShipToAddButton;
-	
-	@FindBy(how = How.XPATH, using = "//h1[text()='Add Ship-To Address']")
-	public WebElement AddShipToHeading;
-	
-	@FindBy(how = How.XPATH, using = "//button[normalize-space()='Add']")
-	public WebElement AddNewShipToButton;
-	
-	@FindBy(how = How.XPATH, using = "//h1[text()='Add Ship-To Address']//following-sibling::p[text()='* Required']")
-	public WebElement AddShipToReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//span[contains(text(),'Company Name*')]")
-	public WebElement AddShipToCompNameLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//input[@placeholder='Company Name*']")
-	public WebElement addShipToCompNameVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//input[@placeholder='Address 1*']")
-	public WebElement addShipToAddressVal;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//span[contains(text(),'Address 1*')]")
-	public WebElement addShipToAddressLabel;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//span[contains(text(),'City')]")
-	public WebElement addShipToCityLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//input[@id='add-ship-to-form__city']")
-	public WebElement addShipToCityVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//span[contains(text(),'State*')]")
-	public WebElement addShipToStateLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//input[@value='US-AZ']//parent::label")
-	public WebElement addShipToStateVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//span[contains(text(),'Zip Code*')]")
-	public WebElement addShipToZipCodeLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//input[@id='add-ship-to-form__zip']")
-	public WebElement addShipToZipCodeVal;
-	
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//span[contains(text(),'Country*')]")
-	public WebElement addShipToCountryLabel;
-
-	@FindBy(how = How.XPATH, using = "//form[@id='addShipToAddressForm']//input[@value='US']//parent::label")
-	public WebElement addShipToCountryVal;
-	
-	@FindBy(how = How.ID, using = "addShipToAddressFormCancel")
-	public WebElement addShipToCancelButton;
-
-	@FindBy(how = How.ID, using = "addShipToAddressFormSave")
-	public WebElement addShipToAddButton;
-	
-	@FindBy(how = How.XPATH, using = "//body/div[@class='p3-page']/main[@class='p3-account__main']/section[@class='container p3-account']/section[@id='p3-all__manage-users']/div[@class='manage-users__flex-container']/div[@class='manage-users__flex-right-section']/div[@class='pageable-items-list manage-users__flex-container-users-tablet']/div[1]")
-	public WebElement ManageUser1;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='manage-users__flex-right-section']//div[2]//div[1]//div[1]")
-	public WebElement ManageUserEmail;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='manage-users__user-table-cell manage-users__user-table-role-cell'])[1]")
-	public WebElement ManageUserRole1;
-
-	@FindBy(how = How.XPATH, using = "(//div[@class='manage-users__user-table-cell manage-users__user-table-rights-cell'])[1]")
-	public WebElement ManageUserAccessRights;
-
-	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//p[contains(text(),'Status')])[1]")
-	public WebElement ManageUserStatus;
-	
-	@FindBy(how = How.XPATH, using = "(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//button)[1]")
-	public WebElement ManageUserEditButton;
-
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Edit User')]")
-	public WebElement ManageUserPopUPHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Edit User')]//following-sibling::p[contains(text(),'* Required')]")
-	public WebElement ManageUserReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='edit-user-form__email']//following-sibling::span[contains(text(),'Email Address*')]")
-	public WebElement ManageUserEmailAddLabel;
-
-	@FindBy(how = How.ID, using = "edit-user-form__email")
-	public WebElement ManageUserEmailAddTB;
-	
-	@FindBy(how = How.ID, using = "edit-user-form__phone")
-	public WebElement ManageUserPhoneTB;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='edit-user-form__phone']//following-sibling::span[contains(text(),'Phone*')]")
-	public WebElement ManageUserPhoneLabel;
-
-	@FindBy(how = How.XPATH, using = "//div[@id='editUserStatusActiveSection']")
-	public WebElement ManageUserActiveStatus;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='editUserStatusActiveSection']//button")
-	public WebElement ManageUserDeactivateButton;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__edit-user-row']//p[contains(text(),'Password')]")
-	public WebElement ManageUserPasswordLbl;
-
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Reset')]")
-	public WebElement ManageUserResetButton;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__edit-user-row']//p[contains(text(),'Role*')]")
-	public WebElement ManageUserRole;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2badmingroup' and  @id='manageUserForm_role_0']")
-	public WebElement ManageUserCompanyAdminCheckBox;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__manageUserForm_role']//div[@class='p3-dropdown__button']//strong[contains(text(),'Company Administrator')]")
-	public WebElement ManageUserCompanySelectAdmText;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__manageUserForm_role']//span[@class='p3-dropdown__item-content']//strong[contains(text(),'Company Employee') and not (contains(text(),'Diagnostics'))]")
-	public WebElement ManageUserCompanyEmpText;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='b2bcustomergroup' and  @id='manageUserForm_role_1']")
-	public WebElement ManageUserCompanyEmpCheckBox;
-
-	@FindBy(how = How.XPATH, using = "//input[@value='DIAGNOSTICS_DEALER' and  @id='manageUserForm_role_2']")
-	public WebElement ManageUserDiagCheckBox;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__manageUserForm_role']//span[@class='p3-dropdown__item-content']//strong[contains(text(),'Company Employee with Diagnostics')]")
-	public WebElement ManageUserDiagText;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__edit-user-row']//p[contains(text(),'Access Rights*')]")
-	public WebElement ManageUserAccessRightsLbl;
-
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__manageUserForm_accessRights']//div[@class='p3-dropdown__button']")
-	public WebElement ManageUserAccessRightsDD;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__manageUserForm_role']//div[@class='p3-dropdown__button']")
-	public WebElement ManageUserAccessRolesDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_accessRights-0' and @value='fullAccess']")
-	public WebElement ManageUserAccessRightsDDFullaccess;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_accessRights-1' and @value='noOrdering']//parent::label//parent::li")
-	public WebElement MUAccessRightsDDNoOrderingwithlimitedpricing;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_accessRights-2' and @value='noOrderingOrPricing']//parent::label//parent::li")
-	public WebElement MUAccessRightsDDNoOrderingorpricing;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_accessRights-3' and @value='noOrderingWithPricing']//parent::label//parent::li")
-	public WebElement MUAccessRightsDDNoOrderingwithpricing;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Position*')]")
-	public WebElement ManageUserPositionLbl;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__manageUserForm_position']//div[@class='p3-dropdown__button']")
-	public WebElement ManageUserPositionDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_position-1' and @value='b2bposition_purchasing']//parent::label")
-	public WebElement ManageUserPositionDDPurchDirector;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_position-2' and @value='b2bposition_sales']//parent::label")
-	public WebElement ManageUserPositionDDSalesVP;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_position-3' and @value='b2bposition_branch']//parent::label")
-	public WebElement ManageUserPositionDDBranch;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_position-4' and @value='b2bposition_marketing']//parent::label")
-	public WebElement ManageUserPositionDDMarketing;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_position-5' and @value='b2bposition_service']//parent::label")
-	public WebElement ManageUserPositionDDService;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__manageUserForm_position-6' and @value='b2bposition_tech']//parent::label")
-	public WebElement ManageUserPositionDDTech;
-	
-	@FindBy(how = How.ID, using = "manageUserFormCancel")
-	public WebElement ManageUserCancelButton;
-	
-	@FindBy(how = How.ID, using = "manageUserFormSave")
-	public WebElement ManageUserSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__deactivate-user-m']//h1[@class='p3-account__heading-3 p3-mb-10'][normalize-space()='Deactivate User?']")
-	public WebElement ManageUserDeactiveUserHeading;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Doing this will prevent customer aayush123@mailina')]")
-	public WebElement ManageUserDeactiveUserText;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__deactivate-user']//button[contains(text(),'Deactivate')]")
-	public WebElement ManageUserDeactivateWindowButton;
-	
-	@FindBy(how = How.XPATH, using = "//div[@id='dialog-body__deactivate-user']//button[contains(text(),'Cancel')]")
-	public WebElement ManageUserDeactivateWindowCancelButton;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Reset Password')]")
-	public WebElement ManageUserResetPassword;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Reset Password')]//following-sibling::p")
-	public WebElement ManageUserResetPasswordReqLbl;
-	
-	@FindBy(how = How.ID, using = "account-edit-user-form__new-password")
-	public WebElement ManageUserNewPassword;
-	
-	@FindBy(how = How.ID, using = "account-edit-user-form__confirm-new-password")
-	public WebElement ManageUserConfirmNewPassword;
-	
-	@FindBy(how = How.ID, using = "customerResetPasswordFormClose")
-	public WebElement ManageUserResetPWDCancelButton;
-	
-	@FindBy(how = How.ID, using = "customerResetPasswordFormSave")
-	public WebElement ManageUserResetPWDUpdateButton;
-
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Invitations')]//following-sibling::p")
-	public WebElement Invitationsrecordcount;
-	
-	@FindBy(how = How.XPATH, using = "/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div/div/h1")
-	public WebElement Invitationcard1;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='invite-user-form__email']")
-	public WebElement InvitationcardEmail;
-	
-	@FindBy(how = How.XPATH, using = "//*[@data-id-key='issueInvitationForm_role']")
-	public WebElement InvitationcardRole;
-	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//p[contains(text(),'Status')]")
-	public WebElement InvitationcardStatus;
-	
-	@FindBy(how = How.XPATH, using = "(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//button[@class='p3-button__icon p3-account__invitation-remove-button']")
-	public WebElement InvitationcardDelButton;
-	
-	@FindBy(how = How.XPATH, using = "//section[@class='p3-account__invitations']//button[contains(text(),'Invite')]")
-	public WebElement InviteButton;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Invite User')]")
-	public WebElement InviteUserheading;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Invite User')]//following-sibling::p[contains(text(),'* Required')]")
-	public WebElement InviteUserReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='invite-user-form__email']//following-sibling::span[contains(text(),'Email Address*')]")
-	public WebElement InviteUserEmailAddLabel;
-
-	@FindBy(how = How.ID, using = "invite-user-form__email")
-	public WebElement InviteUserEmailAddTB;
-	
-	@FindBy(how = How.ID, using = "invite-user-form__email-confirm")
-	public WebElement InviteUserConfEmailAddTB;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Account*')]")
-	public WebElement InviteUserAccount;
-
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Account*')]//parent::div//following-sibling::div")
-	public WebElement InviteUserAccountInfo;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Role*')]")
-	public WebElement InviteUserRole;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__issueInvitationForm_role']//div[@class='p3-dropdown__button']")
-	public WebElement InviteUserRoleDD;
-
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__issueInvitationForm_role-0' and @value='b2badmingroup']//parent::label")
-	public WebElement InviteUserRoleDDCompAdmin;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__issueInvitationForm_role']//div[@class='p3-dropdown__button']//strong[contains(text(),'Company Employee') and not (contains(text(),'Diagnostics'))]")
-	public WebElement InviteUserRoleDDCompEmp;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__issueInvitationForm_role-1' and @value='DIAGNOSTICS_DEALER']//parent::label")
-	public WebElement InviteUserRoleDDDiag;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-account__invite-user-row']//p[contains(text(),'Access Rights*')]")
-	public WebElement InviteUserAccessRights;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__issueInvitationForm_accessRights']//div")
-	public WebElement InviteUserAccessRightsDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__issueInvitationForm_accessRights-0' and @value='fullAccess']//parent::label//parent::li")
-	public WebElement InviteUserAccessRightsFullaccess;
-
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__issueInvitationForm_accessRights-1' and @value='noOrdering']//parent::label//parent::li")
-	public WebElement InviteUserAccessRightsNoorderwithLimPricing;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__issueInvitationForm_accessRights-2' and @value='noOrderingOrPricing']//parent::label//parent::li")
-	public WebElement InviteUserAccessRightsNoorderorPricing;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__issueInvitationForm_accessRights-3' and @value='noOrderingWithPricing']//parent::label//parent::li")
-	public WebElement InviteUserAccessRightsNoorderWithPricing;
-
-	@FindBy(how = How.ID, using = "issueInvitationFormCancel")
-	public WebElement InviteUserCancelButton;
-	
-	@FindBy(how = How.ID, using = "issueInvitationFormSave")
-	public WebElement InviteUserInviteButton;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'My Sales Rep')]")
-	public WebElement SalesRepHeading;
-	
-	@FindBy(how = How.XPATH, using = "//section[contains(@id,'p3-all__sales-rep')]//div[1]")
-	public WebElement SalesRepName;
-	
-	@FindBy(how = How.XPATH, using = "//section[contains(@id,'p3-all__sales-rep')]//div[2]//a")
-	public WebElement SalesRepemailID;
-	
-	@FindBy(how = How.XPATH, using = "//section[contains(@id,'p3-all__sales-rep')]//div[3]")
-	public WebElement SalesRepMobNum;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Update Password')]")
-	public WebElement UpdatePasswordHeading;
-
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Company Information')]")
-	public WebElement CompanyInfoHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Sold To')]")
-	public WebElement SoldToHeading;
-
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Ship To')]")
-	public WebElement ShipToHeading;
-	
-	@FindBy(how = How.XPATH, using = "//span[@class='manage-users__text-page-label']")
-	public WebElement ManageUsersHeading;
-
-	@FindBy(how = How.XPATH, using = "//h3[contains(text(),'Invitations')]")
-	public WebElement InvitationHeadings;
-	
-	public ProfilePage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+public class ProfilePage extends BaseClass {
+
+	public Locator ToastMsgNameandContact;
+	public Locator ToastMsgPassword;
+	public Locator ToastMsgLongName;
+	public Locator ToastMsgPriPhoneNum;
+	public Locator ToastMsgSoldToAccount;
+	public Locator ToastMsgEditShipToAccount;
+	public Locator ToastMsgInvitation;
+	public Locator ErrorMsgInvalidPhnNum;
+	public Locator ErrorMsgLongName;
+	public Locator ErrorMsgWrongPass;
+	public Locator ErrorMsgMedSec;
+	public Locator ErrorMsgWeakSec;
+	public Locator ErrorMsgStrongSec;
+	public Locator ErrorMsgPassDonotMatch;
+	public Locator ErrorMsgPassDoMatch;
+	public Locator ErrorMsgTooShort;
+	public Locator CountryAddNewshipto;
+	public Locator NameandContactHeading;
+	public Locator ProfileHeading;
+	public Locator FirstNameAndLastNameLabel;
+	public Locator FirstNameAndLastNameTextBox;
+	public Locator FirstNameAndLastNameReqMsg;
+	public Locator CompanyNameTB;
+	public Locator CompanyNameLabel;
+	public Locator PositionLabel;
+	public Locator PositionDD;
+	public Locator PositionDD1;
+	public Locator PositionDD2;
+	public Locator PositionDD3;
+	public Locator PositionDD4;
+	public Locator PositionDD5;
+	public Locator PrimaryPhoneLabel;
+	public Locator PrimaryPhoneTB;
+	public Locator SecondaryPhoneLabel;
+	public Locator SecondaryPhoneTB;
+	public Locator ProfileCancelButton;
+	public Locator ProfileSaveButton;
+	public Locator NameandcontactRequiredLabel;
+	public Locator UpdatePassReqLabel;
+	public Locator OldPasswordTB;
+	public Locator NewPasswordTB;
+	public Locator ConfirmNewPasswordTB;
+	public Locator UpdatePasswordCancelButton;
+	public Locator UpdatePassSaveButton;
+	public Locator CommunicationPrefLink;
+	public Locator CommunicationPrefHeading;
+	public Locator CommunicationPrefiFrame;
+	public Locator SoldToEditCTA;
+	public Locator SoldToReqLabel;
+	public Locator SoldToDealerLabel;
+	public Locator SoldToDealerIDVal;
+	public Locator SoldToCustomerNumberLabel;
+	public Locator SoldToCustomerNumberVal;
+	public Locator SoldToCompanyNameLabel;
+	public Locator SoldToCompanyNameVal;
+	public Locator SoldToCompanyNameTB;
+	public Locator SoldToAddressLabel;
+	public Locator SoldToAddressVal;
+	public Locator SoldToAddressTB;
+	public Locator SoldToAddressReqLabel;
+	public Locator SoldToAddress2Label;
+	public Locator SoldToCityLabel;
+	public Locator SoldToCityVal;
+	public Locator SoldToCountryLabel;
+	public Locator SoldToCountryVal;
+	public Locator SoldToZipCodeLabel;
+	public Locator SoldToZipCodeVal;
+	public Locator SoldToStateLabel;
+	public Locator SoldToStateVal;
+	public Locator SoldToCancelButton;
+	public Locator SoldToSaveButton;
+	public Locator NewShipToAddButton;
+	public Locator ShipToNumberLabel;
+	public Locator ShipToNumberVal;
+	public Locator ShipToDealerExtLabel;
+	public Locator ShipToDealerExtVal;
+	public Locator ShipToCompNameLabel;
+	public Locator ShipToCompNameVal;
+	public Locator ShipToStateLabel;
+	public Locator ShipToStateVal;
+	public Locator EditShipToHeading;
+	public Locator EditShipToReqLabel;
+	public Locator EditShipToNumberLabel;
+	public Locator EditShipToNumberVal;
+	public Locator EditDealerExtIDVal;
+	public Locator EditDealerExtIDLabel;
+	public Locator EditShipToCompNameLabel;
+	public Locator EditShipToCompNameVal;
+	public Locator EditShipToAddressVal;
+	public Locator EditShipToAddressLabel;
+	public Locator EditShipToCityLabel;
+	public Locator EditShipToCityVal;
+	public Locator EditShipToCityTB;
+	public Locator EditShipToStateLabel;
+	public Locator EditShipToStateVal;
+	public Locator EditShipToZipCodeLabel;
+	public Locator EditShipToZipCodeVal;
+	public Locator EditShipToPencilIcon;
+	public Locator EditShipToCancelButton;
+	public Locator EditShipToAddButton;
+	public Locator AddShipToHeading;
+	public Locator AddNewShipToButton;
+	public Locator AddShipToReqLabel;
+	public Locator AddShipToCompNameLabel;
+	public Locator addShipToCompNameVal;
+	public Locator addShipToAddressVal;
+	public Locator addShipToAddressLabel;
+	public Locator addShipToCityLabel;
+	public Locator addShipToCityVal;
+	public Locator addShipToStateLabel;
+	public Locator addShipToStateVal;
+	public Locator addShipToZipCodeLabel;
+	public Locator addShipToZipCodeVal;
+	public Locator addShipToCountryLabel;
+	public Locator addShipToCountryVal;
+	public Locator addShipToCancelButton;
+	public Locator addShipToAddButton;
+	public Locator ManageUser1;
+	public Locator ManageUserEmail;
+	public Locator ManageUserRole1;
+	public Locator ManageUserAccessRights;
+	public Locator ManageUserStatus;
+	public Locator ManageUserEditButton;
+	public Locator ManageUserPopUPHeading;
+	public Locator ManageUserReqLabel;
+	public Locator ManageUserEmailAddLabel;
+	public Locator ManageUserEmailAddTB;
+	public Locator ManageUserPhoneTB;
+	public Locator ManageUserPhoneLabel;
+	public Locator ManageUserActiveStatus;
+	public Locator ManageUserDeactivateButton;
+	public Locator ManageUserPasswordLbl;
+	public Locator ManageUserResetButton;
+	public Locator ManageUserRole;
+	public Locator ManageUserCompanyAdminCheckBox;
+	public Locator ManageUserCompanySelectAdmText;
+	public Locator ManageUserCompanyEmpText;
+	public Locator ManageUserCompanyEmpCheckBox;
+	public Locator ManageUserDiagCheckBox;
+	public Locator ManageUserDiagText;
+	public Locator ManageUserAccessRightsLbl;
+	public Locator ManageUserAccessRightsDD;
+	public Locator ManageUserAccessRolesDD;
+	public Locator ManageUserAccessRightsDDFullaccess;
+	public Locator MUAccessRightsDDNoOrderingwithlimitedpricing;
+	public Locator MUAccessRightsDDNoOrderingorpricing;
+	public Locator MUAccessRightsDDNoOrderingwithpricing;
+	public Locator ManageUserPositionLbl;
+	public Locator ManageUserPositionDD;
+	public Locator ManageUserPositionDDPurchDirector;
+	public Locator ManageUserPositionDDSalesVP;
+	public Locator ManageUserPositionDDBranch;
+	public Locator ManageUserPositionDDMarketing;
+	public Locator ManageUserPositionDDService;
+	public Locator ManageUserPositionDDTech;
+	public Locator ManageUserCancelButton;
+	public Locator ManageUserSaveButton;
+	public Locator ManageUserDeactiveUserHeading;
+	public Locator ManageUserDeactiveUserText;
+	public Locator ManageUserDeactivateWindowButton;
+	public Locator ManageUserDeactivateWindowCancelButton;
+	public Locator ManageUserResetPassword;
+	public Locator ManageUserResetPasswordReqLbl;
+	public Locator ManageUserNewPassword;
+	public Locator ManageUserConfirmNewPassword;
+	public Locator ManageUserResetPWDCancelButton;
+	public Locator ManageUserResetPWDUpdateButton;
+	public Locator Invitationsrecordcount;
+	public Locator Invitationcard1;
+	public Locator InvitationcardEmail;
+	public Locator InvitationcardRole;
+	public Locator InvitationcardStatus;
+	public Locator InvitationcardDelButton;
+	public Locator InviteButton;
+	public Locator InviteUserheading;
+	public Locator InviteUserReqLabel;
+	public Locator InviteUserEmailAddLabel;
+	public Locator InviteUserEmailAddTB;
+	public Locator InviteUserConfEmailAddTB;
+	public Locator InviteUserAccount;
+	public Locator InviteUserAccountInfo;
+	public Locator InviteUserRole;
+	public Locator InviteUserRoleDD;
+	public Locator InviteUserRoleDDCompAdmin;
+	public Locator InviteUserRoleDDCompEmp;
+	public Locator InviteUserRoleDDDiag;
+	public Locator InviteUserAccessRights;
+	public Locator InviteUserAccessRightsDD;
+	public Locator InviteUserAccessRightsFullaccess;
+	public Locator InviteUserAccessRightsNoorderwithLimPricing;
+	public Locator InviteUserAccessRightsNoorderorPricing;
+	public Locator InviteUserAccessRightsNoorderWithPricing;
+	public Locator InviteUserCancelButton;
+	public Locator InviteUserInviteButton;
+	public Locator SalesRepHeading;
+	public Locator SalesRepName;
+	public Locator SalesRepemailID;
+	public Locator SalesRepMobNum;
+	public Locator UpdatePasswordHeading;
+	public Locator CompanyInfoHeading;
+	public Locator SoldToHeading;
+	public Locator ShipToHeading;
+	public Locator ManageUsersHeading;
+	public Locator InvitationHeadings;
+
+	public ProfilePage() {
+		ToastMsgNameandContact = page.locator("xpath=//div[contains(text(),'Name & contact information saved')]");
+		ToastMsgPassword = page.locator("xpath=//div[contains(text(),'Password Updated')]");
+		ToastMsgLongName = page.locator("xpath=//div[contains(.,'Name is too long')]");
+		ToastMsgPriPhoneNum = page.locator("xpath=//div[contains(.,'Invalid phone number')]");
+		ToastMsgSoldToAccount = page.locator("xpath=//div[contains(text(),'Sold-To information submitted to Liftmaster for approval.')]");
+		ToastMsgEditShipToAccount = page.locator("xpath=//div[text()='Ship-To information submitted to Liftmaster for approval.']");
+		ToastMsgInvitation = page.locator("xpath=//div[contains(text(),'Invitation Sent')]");
+		ErrorMsgInvalidPhnNum = page.locator("xpath=//span[contains(text(),'Invalid phone number')]");
+		ErrorMsgLongName = page.locator("xpath=//span[contains(text(),'Name is too long')]");
+		ErrorMsgWrongPass = page.locator("xpath=//span[contains(.,'Wrong Password')]");
+		ErrorMsgMedSec = page.locator("xpath=//span[contains(text(),'Medium Security')]");
+		ErrorMsgWeakSec = page.locator("xpath=//span[contains(text(),'Weak Security')]");
+		ErrorMsgStrongSec = page.locator("xpath=//span[contains(text(),'Strong Security')]");
+		ErrorMsgPassDonotMatch = page.locator("xpath=//span[contains(text(),'Passwords do not match')]");
+		ErrorMsgPassDoMatch = page.locator("xpath=//span[contains(text(),'Passwords do match')]");
+		ErrorMsgTooShort = page.locator("xpath=//span[contains(text(),'Too Short')]");
+		CountryAddNewshipto = page.locator("xpath=//div[@data-dropdown='p3-dropdown__addShipToAddressForm_country']//input[@value='US']//parent::label");
+		NameandContactHeading = page.locator("xpath=//h3[contains(text(),'Name & Contact')]");
+		ProfileHeading = page.locator("xpath=//h2[contains(text(),'Profile')]");
+		FirstNameAndLastNameLabel = page.locator("xpath=//span[contains(text(),'First and Last Name*')]");
+		FirstNameAndLastNameTextBox = page.locator("#account-form__name");
+		FirstNameAndLastNameReqMsg = page.locator("xpath=//input[@id='account-form__name']//parent::label//span[contains(text(),'Required')]");
+		CompanyNameTB = page.locator("#account-form__company");
+		CompanyNameLabel = page.locator("xpath=//input[@id='account-form__company']//following-sibling::span");
+		PositionLabel = page.locator("xpath=//span[contains(text(),'Position')]");
+		PositionDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__account-form-position']//div");
+		PositionDD1 = page.locator("xpath=(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[1]");
+		PositionDD2 = page.locator("xpath=(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[2]");
+		PositionDD3 = page.locator("xpath=(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[3]");
+		PositionDD4 = page.locator("xpath=(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[4]");
+		PositionDD5 = page.locator("xpath=(//div[@data-dropdown='p3-dropdown__account-form-position']//ul//li)[5]");
+		PrimaryPhoneLabel = page.locator("xpath=//span[contains(text(),'Primary Phone*')]");
+		PrimaryPhoneTB = page.locator("#account-form__primary-phone");
+		SecondaryPhoneLabel = page.locator("xpath=//span[contains(text(),'Secondary Phone')]");
+		SecondaryPhoneTB = page.locator("#account-form__secondary-phone");
+		ProfileCancelButton = page.locator("#myAccountProfileFormCancel");
+		ProfileSaveButton = page.locator("#myAccountProfileFormSave");
+		NameandcontactRequiredLabel = page.locator("xpath=//h3[contains(text(),'Name & Contact')]//following-sibling::p[contains(text(),'*Required')]");
+		UpdatePassReqLabel = page.locator("xpath=//h3[contains(text(),'Update Password')]//following-sibling::p[contains(text(),'* Required')]");
+		OldPasswordTB = page.locator("#updatePasswordForm__old-password");
+		NewPasswordTB = page.locator("#updatePasswordForm__new-password");
+		ConfirmNewPasswordTB = page.locator("#updatePasswordForm__confirm-new-password");
+		UpdatePasswordCancelButton = page.locator("#updatePasswordFormCancel");
+		UpdatePassSaveButton = page.locator("#updatePasswordFormSave");
+		CommunicationPrefLink = page.locator("#communicationPreferencesLink");
+		CommunicationPrefHeading = page.locator("xpath=//label[@for='piEmailPrefEmail']");
+		CommunicationPrefiFrame = page.locator("xpath=//iframe[contains(@src,'emailPreference')]");
+		SoldToEditCTA = page.locator("xpath=//button[contains(text(),'Edit')]");
+		SoldToReqLabel = page.locator("xpath=//h3[contains(text(),'Sold To')]//following-sibling::p");
+		SoldToDealerLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Partner ID')]");
+		SoldToDealerIDVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Partner ID')]//following-sibling::p");
+		SoldToCustomerNumberLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Customer Number')]");
+		SoldToCustomerNumberVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Customer Number')]//following-sibling::p");
+		SoldToCompanyNameLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Company Name')]");
+		SoldToCompanyNameVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Company Name')]//following-sibling::p");
+		SoldToCompanyNameTB = page.locator("#account-form__company-name");
+		SoldToAddressLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Address 1')]");
+		SoldToAddressVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Address 1')]//following-sibling::p");
+		SoldToAddressTB = page.locator("#account-form__address-1");
+		SoldToAddressReqLabel = page.locator("xpath=//form[@id='soldToAddressForm']//input[@placeholder='Address 1*']//parent::label//span[contains(text(),'Required')]");
+		SoldToAddress2Label = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Address 2')]");
+		SoldToCityLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'City')]");
+		SoldToCityVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'City')]//following-sibling::p");
+		SoldToCountryLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Country')]");
+		SoldToCountryVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Country')]//following-sibling::p");
+		SoldToZipCodeLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Zip Code')]");
+		SoldToZipCodeVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'Zip Code')]//following-sibling::p");
+		SoldToStateLabel = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'State')]");
+		SoldToStateVal = page.locator("xpath=//div[@class='p3-account__sold-to-view']//p[contains(text(),'State')]//following-sibling::p");
+		SoldToCancelButton = page.locator("#soldToAddressFormCancel");
+		SoldToSaveButton = page.locator("#soldToAddressFormSave");
+		NewShipToAddButton = page.locator("xpath=//button[@data-dialog='ship-to-add']");
+		ShipToNumberLabel = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Ship-to Number')]");
+		ShipToNumberVal = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Ship-to Number')]//following-sibling::p");
+		ShipToDealerExtLabel = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Partner ID')]");
+		ShipToDealerExtVal = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Partner ID')]//following-sibling::p");
+		ShipToCompNameLabel = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Company Name')]");
+		ShipToCompNameVal = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'Company Name')]//following-sibling::p");
+		ShipToStateLabel = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'State')]");
+		ShipToStateVal = page.locator("xpath=//div[@class='p3-account__company-info-ship-to-view']//p[contains(text(),'State')]//following-sibling::p");
+		EditShipToHeading = page.locator("xpath=//h1[text()='Edit Ship-To Address']");
+		EditShipToReqLabel = page.locator("xpath=//h1[text()='Edit Ship-To Address']//following-sibling::p[text()='* Required']");
+		EditShipToNumberLabel = page.locator("xpath=//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Ship-to Number')]");
+		EditShipToNumberVal = page.locator("xpath=//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Ship-to Number')]//following-sibling::p");
+		EditDealerExtIDVal = page.locator("xpath=//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Partner ID')]//following-sibling::p");
+		EditDealerExtIDLabel = page.locator("xpath=//div[@id='dialog-body__ship-to-edit']//p[contains(text(),'Partner ID')]");
+		EditShipToCompNameLabel = page.locator("xpath=//form[@id='editShipToAddressForm']//span[contains(text(),'Company Name*')]");
+		EditShipToCompNameVal = page.locator("xpath=//form[@id='editShipToAddressForm']//input[@placeholder='Company Name*']");
+		EditShipToAddressVal = page.locator("xpath=//form[@id='editShipToAddressForm']//input[@placeholder='Address 1*']");
+		EditShipToAddressLabel = page.locator("xpath=//form[@id='editShipToAddressForm']//span[contains(text(),'Address 1*')]");
+		EditShipToCityLabel = page.locator("xpath=//form[@id='editShipToAddressForm']//span[contains(text(),'City')]");
+		EditShipToCityVal = page.locator("xpath=//form[@id='editShipToAddressForm']//input[@id='add-ship-to-form__city']");
+		EditShipToCityTB = page.locator("xpath=//form[@id='editShipToAddressForm']//input[@id='add-ship-to-form__city']");
+		EditShipToStateLabel = page.locator("xpath=//form[@id='editShipToAddressForm']//span[contains(text(),'State*')]");
+		EditShipToStateVal = page.locator("xpath=//form[@id='editShipToAddressForm']//input[@value='US-AZ']//parent::label");
+		EditShipToZipCodeLabel = page.locator("xpath=//form[@id='editShipToAddressForm']//span[contains(text(),'Zip Code*')]");
+		EditShipToZipCodeVal = page.locator("xpath=//form[@id='editShipToAddressForm']//input[@id='add-ship-to-form__zip']");
+		EditShipToPencilIcon = page.locator("xpath=//button[@class='p3-button__icon p3-account__company-info-ship-to-edit-button']");
+		EditShipToCancelButton = page.locator("#editShipToAddressFormCancel");
+		EditShipToAddButton = page.locator("#editShipToAddressFormSave");
+		AddShipToHeading = page.locator("xpath=//h1[text()='Add Ship-To Address']");
+		AddNewShipToButton = page.locator("xpath=//button[normalize-space()='Add']");
+		AddShipToReqLabel = page.locator("xpath=//h1[text()='Add Ship-To Address']//following-sibling::p[text()='* Required']");
+		AddShipToCompNameLabel = page.locator("xpath=//form[@id='addShipToAddressForm']//span[contains(text(),'Company Name*')]");
+		addShipToCompNameVal = page.locator("xpath=//form[@id='addShipToAddressForm']//input[@placeholder='Company Name*']");
+		addShipToAddressVal = page.locator("xpath=//form[@id='addShipToAddressForm']//input[@placeholder='Address 1*']");
+		addShipToAddressLabel = page.locator("xpath=//form[@id='addShipToAddressForm']//span[contains(text(),'Address 1*')]");
+		addShipToCityLabel = page.locator("xpath=//form[@id='addShipToAddressForm']//span[contains(text(),'City')]");
+		addShipToCityVal = page.locator("xpath=//form[@id='addShipToAddressForm']//input[@id='add-ship-to-form__city']");
+		addShipToStateLabel = page.locator("xpath=//form[@id='addShipToAddressForm']//span[contains(text(),'State*')]");
+		addShipToStateVal = page.locator("xpath=//form[@id='addShipToAddressForm']//input[@value='US-AZ']//parent::label");
+		addShipToZipCodeLabel = page.locator("xpath=//form[@id='addShipToAddressForm']//span[contains(text(),'Zip Code*')]");
+		addShipToZipCodeVal = page.locator("xpath=//form[@id='addShipToAddressForm']//input[@id='add-ship-to-form__zip']");
+		addShipToCountryLabel = page.locator("xpath=//form[@id='addShipToAddressForm']//span[contains(text(),'Country*')]");
+		addShipToCountryVal = page.locator("xpath=//form[@id='addShipToAddressForm']//input[@value='US']//parent::label");
+		addShipToCancelButton = page.locator("#addShipToAddressFormCancel");
+		addShipToAddButton = page.locator("#addShipToAddressFormSave");
+		ManageUser1 = page.locator("xpath=//body/div[@class='p3-page']/main[@class='p3-account__main']/section[@class='container p3-account']/section[@id='p3-all__manage-users']/div[@class='manage-users__flex-container']/div[@class='manage-users__flex-right-section']/div[@class='pageable-items-list manage-users__flex-container-users-tablet']/div[1]");
+		ManageUserEmail = page.locator("xpath=//div[@class='manage-users__flex-right-section']//div[2]//div[1]//div[1]");
+		ManageUserRole1 = page.locator("xpath=(//div[@class='manage-users__user-table-cell manage-users__user-table-role-cell'])[1]");
+		ManageUserAccessRights = page.locator("xpath=(//div[@class='manage-users__user-table-cell manage-users__user-table-rights-cell'])[1]");
+		ManageUserStatus = page.locator("xpath=(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//p[contains(text(),'Status')])[1]");
+		ManageUserEditButton = page.locator("xpath=(//li[contains(@class,'p3-account__manage-users-user p3-account__card pageable-item')]//button)[1]");
+		ManageUserPopUPHeading = page.locator("xpath=//h1[contains(text(),'Edit User')]");
+		ManageUserReqLabel = page.locator("xpath=//h1[contains(text(),'Edit User')]//following-sibling::p[contains(text(),'* Required')]");
+		ManageUserEmailAddLabel = page.locator("xpath=//input[@id='edit-user-form__email']//following-sibling::span[contains(text(),'Email Address*')]");
+		ManageUserEmailAddTB = page.locator("#edit-user-form__email");
+		ManageUserPhoneTB = page.locator("#edit-user-form__phone");
+		ManageUserPhoneLabel = page.locator("xpath=//input[@id='edit-user-form__phone']//following-sibling::span[contains(text(),'Phone*')]");
+		ManageUserActiveStatus = page.locator("xpath=//div[@id='editUserStatusActiveSection']");
+		ManageUserDeactivateButton = page.locator("xpath=//div[@id='editUserStatusActiveSection']//button");
+		ManageUserPasswordLbl = page.locator("xpath=//div[@class='p3-account__edit-user-row']//p[contains(text(),'Password')]");
+		ManageUserResetButton = page.locator("xpath=//button[contains(text(),'Reset')]");
+		ManageUserRole = page.locator("xpath=//div[@class='p3-account__edit-user-row']//p[contains(text(),'Role*')]");
+		ManageUserCompanyAdminCheckBox = page.locator("xpath=//input[@value='b2badmingroup' and  @id='manageUserForm_role_0']");
+		ManageUserCompanySelectAdmText = page.locator("xpath=//div[@data-dropdown='p3-dropdown__manageUserForm_role']//div[@class='p3-dropdown__button']//strong[contains(text(),'Company Administrator')]");
+		ManageUserCompanyEmpText = page.locator("xpath=//div[@data-dropdown='p3-dropdown__manageUserForm_role']//span[@class='p3-dropdown__item-content']//strong[contains(text(),'Company Employee') and not (contains(text(),'Diagnostics'))]");
+		ManageUserCompanyEmpCheckBox = page.locator("xpath=//input[@value='b2bcustomergroup' and  @id='manageUserForm_role_1']");
+		ManageUserDiagCheckBox = page.locator("xpath=//input[@value='DIAGNOSTICS_DEALER' and  @id='manageUserForm_role_2']");
+		ManageUserDiagText = page.locator("xpath=//div[@data-dropdown='p3-dropdown__manageUserForm_role']//span[@class='p3-dropdown__item-content']//strong[contains(text(),'Company Employee with Diagnostics')]");
+		ManageUserAccessRightsLbl = page.locator("xpath=//div[@class='p3-account__edit-user-row']//p[contains(text(),'Access Rights*')]");
+		ManageUserAccessRightsDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__manageUserForm_accessRights']//div[@class='p3-dropdown__button']");
+		ManageUserAccessRolesDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__manageUserForm_role']//div[@class='p3-dropdown__button']");
+		ManageUserAccessRightsDDFullaccess = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_accessRights-0' and @value='fullAccess']");
+		MUAccessRightsDDNoOrderingwithlimitedpricing = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_accessRights-1' and @value='noOrdering']//parent::label//parent::li");
+		MUAccessRightsDDNoOrderingorpricing = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_accessRights-2' and @value='noOrderingOrPricing']//parent::label//parent::li");
+		MUAccessRightsDDNoOrderingwithpricing = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_accessRights-3' and @value='noOrderingWithPricing']//parent::label//parent::li");
+		ManageUserPositionLbl = page.locator("xpath=//p[contains(text(),'Position*')]");
+		ManageUserPositionDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__manageUserForm_position']//div[@class='p3-dropdown__button']");
+		ManageUserPositionDDPurchDirector = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_position-1' and @value='b2bposition_purchasing']//parent::label");
+		ManageUserPositionDDSalesVP = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_position-2' and @value='b2bposition_sales']//parent::label");
+		ManageUserPositionDDBranch = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_position-3' and @value='b2bposition_branch']//parent::label");
+		ManageUserPositionDDMarketing = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_position-4' and @value='b2bposition_marketing']//parent::label");
+		ManageUserPositionDDService = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_position-5' and @value='b2bposition_service']//parent::label");
+		ManageUserPositionDDTech = page.locator("xpath=//input[@id='p3-dropdown__manageUserForm_position-6' and @value='b2bposition_tech']//parent::label");
+		ManageUserCancelButton = page.locator("#manageUserFormCancel");
+		ManageUserSaveButton = page.locator("#manageUserFormSave");
+		ManageUserDeactiveUserHeading = page.locator("xpath=//div[@id='dialog-body__deactivate-user-m']//h1[@class='p3-account__heading-3 p3-mb-10'][normalize-space()='Deactivate User?']");
+		ManageUserDeactiveUserText = page.locator("xpath=//p[contains(text(),'Doing this will prevent customer aayush123@mailina')]");
+		ManageUserDeactivateWindowButton = page.locator("xpath=//div[@id='dialog-body__deactivate-user']//button[contains(text(),'Deactivate')]");
+		ManageUserDeactivateWindowCancelButton = page.locator("xpath=//div[@id='dialog-body__deactivate-user']//button[contains(text(),'Cancel')]");
+		ManageUserResetPassword = page.locator("xpath=//h1[contains(text(),'Reset Password')]");
+		ManageUserResetPasswordReqLbl = page.locator("xpath=//h1[contains(text(),'Reset Password')]//following-sibling::p");
+		ManageUserNewPassword = page.locator("#account-edit-user-form__new-password");
+		ManageUserConfirmNewPassword = page.locator("#account-edit-user-form__confirm-new-password");
+		ManageUserResetPWDCancelButton = page.locator("#customerResetPasswordFormClose");
+		ManageUserResetPWDUpdateButton = page.locator("#customerResetPasswordFormSave");
+		Invitationsrecordcount = page.locator("xpath=//h3[contains(text(),'Invitations')]//following-sibling::p");
+		Invitationcard1 = page.locator("xpath=/html/body/div[7]/div[1]/div[2]/div[2]/div[1]/div/div/div/h1");
+		InvitationcardEmail = page.locator("xpath=//*[@id='invite-user-form__email']");
+		InvitationcardRole = page.locator("xpath=//*[@data-id-key='issueInvitationForm_role']");
+		InvitationcardStatus = page.locator("xpath=(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//p[contains(text(),'Status')]");
+		InvitationcardDelButton = page.locator("xpath=(//li[@class='p3-account__invitation p3-account__card pageable-item '])[1]//button[@class='p3-button__icon p3-account__invitation-remove-button']");
+		InviteButton = page.locator("xpath=//section[@class='p3-account__invitations']//button[contains(text(),'Invite')]");
+		InviteUserheading = page.locator("xpath=//h1[contains(text(),'Invite User')]");
+		InviteUserReqLabel = page.locator("xpath=//h1[contains(text(),'Invite User')]//following-sibling::p[contains(text(),'* Required')]");
+		InviteUserEmailAddLabel = page.locator("xpath=//input[@id='invite-user-form__email']//following-sibling::span[contains(text(),'Email Address*')]");
+		InviteUserEmailAddTB = page.locator("#invite-user-form__email");
+		InviteUserConfEmailAddTB = page.locator("#invite-user-form__email-confirm");
+		InviteUserAccount = page.locator("xpath=//p[contains(text(),'Account*')]");
+		InviteUserAccountInfo = page.locator("xpath=//p[contains(text(),'Account*')]//parent::div//following-sibling::div");
+		InviteUserRole = page.locator("xpath=//p[contains(text(),'Role*')]");
+		InviteUserRoleDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__issueInvitationForm_role']//div[@class='p3-dropdown__button']");
+		InviteUserRoleDDCompAdmin = page.locator("xpath=//input[@id='p3-dropdown__issueInvitationForm_role-0' and @value='b2badmingroup']//parent::label");
+		InviteUserRoleDDCompEmp = page.locator("xpath=//div[@data-dropdown='p3-dropdown__issueInvitationForm_role']//div[@class='p3-dropdown__button']//strong[contains(text(),'Company Employee') and not (contains(text(),'Diagnostics'))]");
+		InviteUserRoleDDDiag = page.locator("xpath=//input[@id='p3-dropdown__issueInvitationForm_role-1' and @value='DIAGNOSTICS_DEALER']//parent::label");
+		InviteUserAccessRights = page.locator("xpath=//div[@class='p3-account__invite-user-row']//p[contains(text(),'Access Rights*')]");
+		InviteUserAccessRightsDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__issueInvitationForm_accessRights']//div");
+		InviteUserAccessRightsFullaccess = page.locator("xpath=//input[@id='p3-dropdown__issueInvitationForm_accessRights-0' and @value='fullAccess']//parent::label//parent::li");
+		InviteUserAccessRightsNoorderwithLimPricing = page.locator("xpath=//input[@id='p3-dropdown__issueInvitationForm_accessRights-1' and @value='noOrdering']//parent::label//parent::li");
+		InviteUserAccessRightsNoorderorPricing = page.locator("xpath=//input[@id='p3-dropdown__issueInvitationForm_accessRights-2' and @value='noOrderingOrPricing']//parent::label//parent::li");
+		InviteUserAccessRightsNoorderWithPricing = page.locator("xpath=//input[@id='p3-dropdown__issueInvitationForm_accessRights-3' and @value='noOrderingWithPricing']//parent::label//parent::li");
+		InviteUserCancelButton = page.locator("#issueInvitationFormCancel");
+		InviteUserInviteButton = page.locator("#issueInvitationFormSave");
+		SalesRepHeading = page.locator("xpath=//h3[contains(text(),'My Sales Rep')]");
+		SalesRepName = page.locator("xpath=//section[contains(@id,'p3-all__sales-rep')]//div[1]");
+		SalesRepemailID = page.locator("xpath=//section[contains(@id,'p3-all__sales-rep')]//div[2]//a");
+		SalesRepMobNum = page.locator("xpath=//section[contains(@id,'p3-all__sales-rep')]//div[3]");
+		UpdatePasswordHeading = page.locator("xpath=//h3[contains(text(),'Update Password')]");
+		CompanyInfoHeading = page.locator("xpath=//h2[contains(text(),'Company Information')]");
+		SoldToHeading = page.locator("xpath=//h3[contains(text(),'Sold To')]");
+		ShipToHeading = page.locator("xpath=//h3[contains(text(),'Ship To')]");
+		ManageUsersHeading = page.locator("xpath=//span[@class='manage-users__text-page-label']");
+		InvitationHeadings = page.locator("xpath=//h3[contains(text(),'Invitations')]");
 	}
 }

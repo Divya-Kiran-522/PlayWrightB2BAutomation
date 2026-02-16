@@ -2,23 +2,18 @@ package stepDefinitions;
 
 import java.util.Properties;
 
-import cucumber.api.java.en.And;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
+import io.cucumber.java.en.And;
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.OrderHistoryDetailsPage;
 import pageObjects.OrderHistoryPage;
 
 
 public class ValidationOfOrderHistory_CA extends BaseClass {
-	OrderHistoryPage orderHistoryPage = PageFactory.initElements(driver, OrderHistoryPage.class);
-	OrderHistoryDetailsPage orderHistoryDetailPage = PageFactory.initElements(driver, OrderHistoryDetailsPage.class);
-	Actions action = new Actions(driver);
-
+	OrderHistoryPage orderHistoryPage = new OrderHistoryPage();
+	OrderHistoryDetailsPage orderHistoryDetailPage = new OrderHistoryDetailsPage();
 	@Given("^User navigates to first order in the order history page$")
 	public void user_navigates_to_first_order_in_the_order_history_page() throws Throwable {
 	    isElementDisplayed(orderHistoryPage.OrderHistoryViewDetails,true);
@@ -65,8 +60,8 @@ public class ValidationOfOrderHistory_CA extends BaseClass {
 
 	@Then("^Verify return items link in order history page$")
 	public void verify_return_items_link_in_order_history_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account/orders");
-		Thread.sleep(3000);
+		page.navigate(configFileReader.getApplicationUrl()+"my-account/orders");
+		page.waitForTimeout(3000);
 		/*isElementDisplayed(orderHistoryPage.OrderHistoryToggel,true);
 		//jsClick(orderHistoryPage.OrderHistoryToggel);
 		action.moveToElement(orderHistoryPage.OrderHistoryToggel).build().perform();

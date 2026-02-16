@@ -1,13 +1,10 @@
 package runners;
 import baseClass.BaseClass;
-import baseClass.FileReaderManager;
-import com.cucumber.listener.Reporter;
-import cucumber.api.CucumberOptions;
-import cucumber.api.junit.Cucumber;
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.runner.RunWith;
-import java.io.File;
 import java.io.IOException;
 
 @RunWith(Cucumber.class)
@@ -15,8 +12,8 @@ import java.io.IOException;
 @CucumberOptions(
         features = "src/test/resources/features",
         glue = {"stepDefinitions"},
-        plugin = {"com.cucumber.listener.ExtentCucumberFormatter:target/cucumber-reports/report.html"},
-        tags = {"@Regression"},
+        plugin = {"pretty", "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
+        tags = "@ATC04",
         monochrome = true
 )
 
@@ -27,11 +24,6 @@ public class TestRunner {
     @BeforeClass
     public static void mainfunc() throws IOException {
         BaseClass.browserlaunch();
-    }
-
-    @AfterClass
-    public static void writeExtentReport() {
-        Reporter.loadXMLConfig(new File(FileReaderManager.getInstance().getConfigReader().getReportConfigPath()));
     }
 
     @AfterClass

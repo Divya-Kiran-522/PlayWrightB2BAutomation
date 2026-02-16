@@ -1,16 +1,12 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 public class ATC037EditShiptToAddressValidation extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
+	ProfilePage profilePage= new ProfilePage();
 
 	@Given("^user clicks on edit ship to address icon$")
 	public void user_clicks_on_edit_ship_to_address_icon() throws Throwable {
@@ -71,7 +67,7 @@ public class ATC037EditShiptToAddressValidation extends BaseClass {
 		profilePage.EditShipToAddButton.isEnabled();
 		ScrollToElement(profilePage.EditShipToAddButton);
 		jsClick(profilePage.EditShipToAddButton);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 	}
 
 	@Then("^verifies ship to address form success toast message$")
@@ -88,37 +84,37 @@ public class ATC037EditShiptToAddressValidation extends BaseClass {
 
 	@Then("^verifies web elements in email confirmation body for ship to email$")
 	public void verifies_web_elements_in_email_confirmation_body_for_ship_to_email() throws Throwable {
-		driver.switchTo().frame("html_msg_body");
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		isElementDisplayed("//span[contains(text(),'Changes to Ship To Address')]", true);
 		isElementDisplayed("//span[contains(text(),'Account Number:')]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'Old Information')]")));
+			page.locator("xpath=//span[contains(text(),'Old Information')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		} 
 		isElementDisplayed("//span[contains(text(),'Old Information')]", true);
 		isElementDisplayed("//span[contains(text(),'New Information')]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'Requested By:')]")));
+			page.locator("xpath=//span[contains(text(),'Requested By:')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		} 
 		isElementDisplayed("//span[contains(text(),'Requested By:')]", true);
 		isElementDisplayed("//span[contains(text(),'Requested By:')]//following-sibling::span", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")));
+
+			page.locator("xpath=//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		}
-		isElementDisplayed("//span[contains(text(),'2022 The Chamberlain Group LLC')]", true);
+		isElementDisplayed("//span[contains(text(),'2026 The Chamberlain Group LLC')]", true);
 		isElementDisplayed("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]", true);
-		driver.navigate().to(configFileReader.getApplicationUrl());
-	}	    
+		page.navigate(configFileReader.getApplicationUrl());
+	}
 }

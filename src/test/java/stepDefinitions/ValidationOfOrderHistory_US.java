@@ -2,13 +2,10 @@ package stepDefinitions;
 
 import java.util.Properties;
 
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.CheckoutPage;
 import pageObjects.HomePage;
 import pageObjects.LoginPage;
@@ -17,24 +14,21 @@ import pageObjects.PDPPage;
 
 
 public class ValidationOfOrderHistory_US extends BaseClass {
-	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
-	CheckoutPage checkout = PageFactory.initElements(driver, CheckoutPage.class);
-	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
-	OrderHistoryPage orderHistoryPage = PageFactory.initElements(driver, OrderHistoryPage.class);
-	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
-
-	Actions actions = new Actions(driver);
-	
+	PDPPage pdpPage = new PDPPage();
+	CheckoutPage checkout = new CheckoutPage();
+	HomePage homePage = new HomePage();
+	OrderHistoryPage orderHistoryPage = new OrderHistoryPage();
+	LoginPage loginpage = new LoginPage();
 	@Then("^User clicks on Order Status link in Homepage$")
 	public void user_clicks_on_Order_Status_link_in_Homepage() throws Throwable {
 
-		driver.navigate().to(configFileReader.getApplicationUrl()+"/my-account/orders");
+		page.navigate(configFileReader.getApplicationUrl()+"/my-account/orders");
 
 	}
 
 	@Given("^User clicks on Shipto Order Status link in Homepage$")
 	public void user_clicks_on_Shipto_Order_Status_link_in_Homepage() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"/my-account/orders");
+		page.navigate(configFileReader.getApplicationUrl()+"/my-account/orders");
 		pageLoadTimeout();
 	}
 	@Then("^Verfies order history heading$")
@@ -64,7 +58,7 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 
 	@Then("^Verify Order card elements$")
 	public void verify_Order_card_elements() throws Throwable {
-		/*Thread.sleep(3000);
+		/*page.waitForTimeout(3000);
 		isElementDisplayed(orderHistoryPage.OrderCardOrderNumber, true);
 		//isElementDisplayed(orderHistoryPage.OrderCardOrderNumberVal, true);
 		isElementDisplayed(orderHistoryPage.OrderCardPONumber, true);	
@@ -107,15 +101,14 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 
 	@Given("^User will log in as user having ship to accounts$")
 	public void user_will_log_in_as_user_having_ship_to_accounts() throws Throwable {
-		Thread.sleep(3000);
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		page.waitForTimeout(3000);
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		actions.moveToElement(loginpage.loginform).click();
-		driver.switchTo().frame("loginForm");
+		jsClick(loginpage.loginform);
 		sendKeys(loginpage.userName, "automationusershipto@mailinator.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
-		Thread.sleep(5000);
+		page.waitForTimeout(5000);
 	}
 
 	@Then("^User clicks on shipto filter option$")
@@ -133,7 +126,7 @@ public class ValidationOfOrderHistory_US extends BaseClass {
 	    String ordercount = getText(orderHistoryPage.FilterByCreatedStatusVal);
 	    ordercount = ordercount.substring(1, ordercount.length()-1);
 	    click(orderHistoryPage.FilterByCreatedCheckBox);
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 	    click(orderHistoryPage.OrderHistoryGoButton);
 	    int ordercountint = Integer.valueOf(ordercount);
 	    String ordercounttot = getText(orderHistoryPage.OrderHistoryTotOrders);

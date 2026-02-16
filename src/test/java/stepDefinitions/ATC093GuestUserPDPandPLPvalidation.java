@@ -1,32 +1,25 @@
 package stepDefinitions;
 
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.GuestUserPages;
 import pageObjects.HomePage;
 import pageObjects.ProfilePage;
 import pageObjects.StickyHeaderPage;
 
 public class ATC093GuestUserPDPandPLPvalidation extends BaseClass {
-	GuestUserPages guestUserPage= PageFactory.initElements(driver, GuestUserPages.class);
-	ProfilePage profilePage = PageFactory.initElements(driver, ProfilePage.class);
-	HomePage homepage = PageFactory.initElements(driver, HomePage.class);
+	GuestUserPages guestUserPage= new GuestUserPages();
+	ProfilePage profilePage = new ProfilePage();
+	HomePage homepage = new HomePage();
 	
 	@Then("^verifies become a partner link in PLP page$")
 	public void verifies_become_a_partner_link_in_PLP_page() throws Throwable {
-     if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
-			click(homepage.acceptCookies);
-		 }else{
+		if (page.locator("#onetrust-accept-btn-handler").count() > 0) {
+    		homepage.acceptCookies.click();
+		}else{
 		        
 		 }
 	  //  searchElementCTA("atomic-result-list[class='hydrated']", "div > div > a:nth-child(31) > atomic-result", "div > atomic-result-section-actions > result-product-cta-component", "section > div > div > a.coveo-link-external");
@@ -59,7 +52,7 @@ public class ATC093GuestUserPDPandPLPvalidation extends BaseClass {
 
 	@Given("^User is on HomePage$")
 	public void user_is_on_HomePage() throws Throwable {
-	    driver.navigate().to(configFileReader.getApplicationUrl());
+	    page.navigate(configFileReader.getApplicationUrl());
 	}
 	
 	@Then("^user verifies profile Section Name and contact web elements for guest user$")

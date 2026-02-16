@@ -1,22 +1,21 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
-import org.openqa.selenium.support.PageFactory;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.PDPPage;
 
 public class ATC061SingleSKUPDPOverviewSection extends BaseClass {
-	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
+	PDPPage pdpPage = new PDPPage();
 
 	@When("^User navigates to PDP page of product \"([^\"]*)\"$")
 	public void user_navigates_to_PDP_page_of_product(String arg1) throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"p/"+arg1);
+		page.navigate(configFileReader.getApplicationUrl()+"p/"+arg1);
 	}
 
 	@When("^User navigates to PDP page of SPM product \"([^\"]*)\"$")
 	public void user_navigates_to_PDP_page_of__SPM_product(String arg1) throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"ATS-Accessories/893MAX/p/"+arg1);
+		page.navigate(configFileReader.getApplicationUrl()+"ATS-Accessories/893MAX/p/"+arg1);
 	}
 
 	@Then("^Verifies Gallery section of PDP page$")
@@ -38,4 +37,3 @@ public class ATC061SingleSKUPDPOverviewSection extends BaseClass {
 	    isElementDisplayed(pdpPage.ProductAddToCartCTA, true);
 	}
 }
-

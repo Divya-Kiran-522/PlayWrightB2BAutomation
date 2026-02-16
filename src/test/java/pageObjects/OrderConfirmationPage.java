@@ -1,41 +1,21 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class OrderConfirmationPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Order Status')]")
-	public WebElement OrderStatusLink;
-	
-	@FindBy(how = How.CSS, using = "#globalMessages > section > div > div.p3-toast__message-wrapper > div")
-	public WebElement OrderConfMessageText;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Merci! Order')]")
-	public WebElement frOrderConfMessageText;
+public class OrderConfirmationPage extends BaseClass {
 
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Shipping & Delivery')]")
-	public WebElement Orderconfirmationpageheader;
+	public Locator OrderStatusLink;
+	public Locator OrderConfMessageText;
+	public Locator frOrderConfMessageText;
+	public Locator Orderconfirmationpageheader;
+	public Locator EstShipdate;
 
-
-	@FindBy(how = How.XPATH, using = "//p[@class = 'p3-product__estshipdate']")
-	public WebElement EstShipdate;
-
-	
-	public OrderConfirmationPage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public OrderConfirmationPage() {
+		OrderStatusLink = page.locator("xpath=//a[contains(text(),'Order Status')]");
+		OrderConfMessageText = page.locator("#globalMessages > section > div > div.p3-toast__message-wrapper > div");
+		frOrderConfMessageText = page.locator("xpath=//p[contains(text(),'Merci! Order')]");
+		Orderconfirmationpageheader = page.locator("xpath=//h2[contains(text(),'Shipping & Delivery')]");
+		EstShipdate = page.locator("xpath=//p[@class = 'p3-product__estshipdate']");
 	}
 }

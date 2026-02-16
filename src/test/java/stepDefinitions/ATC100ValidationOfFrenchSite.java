@@ -1,15 +1,11 @@
 package stepDefinitions;
 
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.CartPage;
 import pageObjects.CheckoutPage;
 import pageObjects.HomePage;
@@ -22,28 +18,28 @@ import pageObjects.ProfilePage;
 import pageObjects.StickyHeaderPage;
 
 public class ATC100ValidationOfFrenchSite extends BaseClass {
-	PLPPage plpPage = PageFactory.initElements(driver, PLPPage.class);
-	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
-	HomePage homepage = PageFactory.initElements(driver, HomePage.class);
-	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
-	CartPage cartPage = PageFactory.initElements(driver, CartPage.class);
-	CheckoutPage checkoutPage = PageFactory.initElements(driver, CheckoutPage.class);
-	OrderConfirmationPage orderConfirmationPage = PageFactory.initElements(driver, OrderConfirmationPage.class);
-	
+	PLPPage plpPage = new PLPPage();
+	LoginPage loginpage = new LoginPage();
+	HomePage homepage = new HomePage();
+	PDPPage pdpPage = new PDPPage();
+	CartPage cartPage = new CartPage();
+	CheckoutPage checkoutPage = new CheckoutPage();
+	OrderConfirmationPage orderConfirmationPage = new OrderConfirmationPage();
+
 	@Then("^Navigate to french site and login as user$")
 	public void navigate_to_french_site_and_login_as_user() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
-		driver.navigate().to("https://frca-liftmaster-partner-uat.onelink-translations.com/login");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
+		page.navigate("https://frca-liftmaster-partner-uat.onelink-translations.com/login");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
 	   click(loginpage.PartnerAccountSignInHeaderfr);
-	   jsClick(loginpage.signinButton);	    
+	   jsClick(loginpage.signinButton);
 	}
 
 	@Then("^verify log in success for french site$")
 	public void verify_log_in_success_for_french_site() throws Throwable {
-		isElementDisplayed(homepage.HeaderSearchTextBox, true);	    
+		isElementDisplayed(homepage.HeaderSearchTextBox, true);
 	}
 
 	@Then("^Verify Homepage header content$")
@@ -59,13 +55,13 @@ public class ATC100ValidationOfFrenchSite extends BaseClass {
 
 	@Then("^navigate to PLP page and verify PLP page$")
 	public void navigate_to_PLP_page_and_verify_PLP_page() throws Throwable {
-	    driver.navigate().to("https://frca-liftmaster-partner-uat.onelink-translations.com/c/15-11");
+	    page.navigate("https://frca-liftmaster-partner-uat.onelink-translations.com/c/15-11");
 	    //Verify products displayed in PLP page
 	}
 
 	@Then("^navigate to any PDP page and verify PDP page$")
 	public void navigate_to_any_PDP_page_and_verify_PDP_page() throws Throwable {
-	    driver.navigate().to("https://frca-liftmaster-partner-uat.onelink-translations.com/p/041A5507-7C");
+	    page.navigate("https://frca-liftmaster-partner-uat.onelink-translations.com/p/041A5507-7C");
 	    pageLoadTimeout();
 	    isElementDisplayed(pdpPage.ProductHeroImage, true);
 	    isElementDisplayed(pdpPage.ProductThumbnailImage, true);
@@ -87,12 +83,12 @@ public class ATC100ValidationOfFrenchSite extends BaseClass {
 
 	@Then("^Navigate to cart page$")
 	public void navigate_to_cart_page() throws Throwable {
-	    driver.navigate().to("https://frca-liftmaster-partner-uat.onelink-translations.com/cart");
+	    page.navigate("https://frca-liftmaster-partner-uat.onelink-translations.com/cart");
 	}
 
 	@Then("^Proceed to checkout page$")
 	public void proceed_to_checkout_page() throws Throwable {
-	    jsClick(cartPage.frCartPageCheckoutButton);	    
+	    jsClick(cartPage.frCartPageCheckoutButton);
 	}
 
 	@Then("^enter details in the check out page$")
@@ -108,8 +104,8 @@ public class ATC100ValidationOfFrenchSite extends BaseClass {
 
 	@Then("^Place the order in french site$")
 	public void place_the_order_in_french_site() throws Throwable {
-		Thread.sleep(2000);
-	    jsClick(checkoutPage.CheckoutStickyPlaceOrderButton); 
+		page.waitForTimeout(2000);
+	    jsClick(checkoutPage.CheckoutStickyPlaceOrderButton);
 	}
 
 	@Then("^verify order confirmation page for french site$")

@@ -1,254 +1,155 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class CartPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-page-cart__heading-title")
-	public WebElement CartPageTitle;
-	
-	@FindBy(how = How.XPATH, using = "//a[normalize-space()='Continue shopping']")
-	public WebElement RemoveItemsContinueShopping;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Remove Item(s) & View Cart')]")
-	public WebElement RemoveItemsViewCart;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'FOLLOWING ITEMS ARE NOT AVAILABLE IN CALIFORNIA')]")
-	public WebElement NonBBUModalHeader;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Non-battery backup openers are not available for sale or installation in California on or after July 1, 2019 per SB-969.')]")
-	public WebElement NonBBUModalStaticText;
-	
-	@FindBy(how = How.XPATH, using = "(//p[contains(@class,'p3-dialog__item-name')]//parent::li)[1]")
-	public WebElement NonBBUModalProductImage;
-	
-	@FindBy(how = How.XPATH, using = "(//p[contains(@class,'p3-dialog__item-name')]//parent::li)[2]")
-	public WebElement NonBBUModalProductImage2;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-page-cart__order-details-checkout-message")
-	public WebElement CartPageCheckOutMessage;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-page-cart__promo-code-title")
-	public WebElement CartPagePromoCodeTitle;
-	
-	@FindBy(how = How.ID, using = "p3-input__promo-code")
-	public WebElement CartPagePromoCodeTexBox;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Clear Cart')]")
-	public WebElement CartPageClearCartPopUPButton;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(@class,'p3-button__primary p3-page-cart__promo-apply-btn')]")
-	public WebElement CartPagePromoCodeApplyButton;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Checkout')]")
-	public WebElement CartPageCheckoutButton;
+public class CartPage extends BaseClass {
 
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Remove Item(s) & View Cart')]")
-	public WebElement RemoveItems;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Caisse')]")
-	public WebElement frCartPageCheckoutButton;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Finalizar la compra')]")
-	public WebElement espCartPageCheckoutButton;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Continue shopping')]")
-	public WebElement CartPageContinueshoppingLink;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(@data-dialog,'save-cart')]")
-	public WebElement CartPageSavecartIcon;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Save')]")
-	public WebElement SaveCartSaveTitle;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Save')]//following-sibling::span")
-	public WebElement SaveCartPOPUPReqLabel;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Your cart will be moved to your')]")
-	public WebElement SaveCartStaticText;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Your cart will be moved to your')]//following-sibling::a[contains(text(),'Saved Carts')]")
-	public WebElement SaveCartSavedCartsLink;
-	
-	@FindBy(how = How.ID, using = "save-cart-form__name")
-	public WebElement SaveCartCartNameTB;
-	
-	@FindBy(how = How.ID, using = "save-cart-form__description")
-	public WebElement SaveCartDescTB;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(text(),'Save Cart') and contains(@type,'submit')]")
-	public WebElement SaveCartSubmitButton;
-	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[1]/button[1]")
-	public WebElement AddJobName1;
+	public Locator CartPageTitle;
+	public Locator RemoveItemsContinueShopping;
+	public Locator RemoveItemsViewCart;
+	public Locator NonBBUModalHeader;
+	public Locator NonBBUModalStaticText;
+	public Locator NonBBUModalProductImage;
+	public Locator NonBBUModalProductImage2;
+	public Locator CartPageCheckOutMessage;
+	public Locator CartPagePromoCodeTitle;
+	public Locator CartPagePromoCodeTexBox;
+	public Locator CartPageClearCartPopUPButton;
+	public Locator CartPagePromoCodeApplyButton;
+	public Locator CartPageCheckoutButton;
+	public Locator RemoveItems;
+	public Locator frCartPageCheckoutButton;
+	public Locator espCartPageCheckoutButton;
+	public Locator CartPageContinueshoppingLink;
+	public Locator CartPageSavecartIcon;
+	public Locator SaveCartSaveTitle;
+	public Locator SaveCartPOPUPReqLabel;
+	public Locator SaveCartStaticText;
+	public Locator SaveCartSavedCartsLink;
+	public Locator SaveCartCartNameTB;
+	public Locator SaveCartDescTB;
+	public Locator SaveCartSubmitButton;
+	public Locator AddJobName1;
+	public Locator JobName2TB;
+	public Locator JobName1SaveButton;
+	public Locator JobNameMsg1;
+	public Locator CartPageClearcartIcon;
+	public Locator CartPageProductPriceTot1;
+	public Locator CartPageProductPriceTot2;
+	public Locator CartPageProductDelIcon1;
+	public Locator CartPageProductQTYBox1;
+	public Locator CartPageProductName1;
+	public Locator CartPageEachProdPrice1;
+	public Locator CartPageEachProdPrice2;
+	public Locator CartPageEachProdSummary1;
+	public Locator CartPageGallerImage1;
+	public Locator CartPageOrderTotal;
+	public Locator OrderTotalPrice;
+	public Locator NonBBU1;
+	public Locator UpdateCart1;
+	public Locator CDOProductIncluded1;
+	public Locator CDOProductIncluded2;
+	public Locator CDOProductParentSubComponent;
+	public Locator CDOProductChildSubComponent;
+	public Locator ParentSubcomp1Link;
+	public Locator ParentSubcomp2Link;
+	public Locator ParentSubcomp1Summ;
+	public Locator ParentSubcomp2Summ;
+	public Locator ParentSubcomp1QTY;
+	public Locator ParentSubcomp2QTY;
+	public Locator ChildSubcomp1Link;
+	public Locator ChildSubcomp2Link;
+	public Locator ChildSubcomp1Summ;
+	public Locator ChildSubcomp2Summ;
+	public Locator ChildSubcomp1QTY;
+	public Locator ChildSubcomp2QTY;
+	public Locator SavedCartToastMsg;
+	public Locator SavedCartLinkToastMsg;
+	public Locator SPMContractMessage;
+	public Locator SPMContractPriceText;
+	public Locator SPMContractPrice;
+	public Locator SPMMyPriceText;
+	public Locator SPMRailsContractPrice;
+	public Locator SPMRailsMYPrice;
+	public Locator Estdatemessage;
+	public Locator EstShiptodate;
+	public Locator SoldtoText;
+	public Locator SelectShipTo;
+	public Locator SoldtoUpdateCTA;
 
-	@FindBy(how = How.XPATH, using = "(//label[@class='p3-product__job-name-label']//input[@id='jobName1000'])")
-	public WebElement JobName2TB;
-
-	@FindBy(how = How.XPATH, using = "(//button[contains(@class,'p3-button__primary p3-product__job-name-save')][1])")
-	public WebElement JobName1SaveButton;
-	
-	@FindBy(how = How.XPATH, using = "(//span[contains(@class,'p3-product__job-name-message')][1])")
-	public WebElement JobNameMsg1;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(@data-dialog,'clear-cart')]")
-	public WebElement CartPageClearcartIcon;
-	
-	@FindBy(how = How.XPATH, using = "//p[@class='p3-product__my-price']")
-	public WebElement CartPageProductPriceTot1;
-	
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[5]/div[1]/div[2]/p[1]")
-	public WebElement CartPageProductPriceTot2;
-	
-	@FindBy(how = How.XPATH, using = "(//button[contains(@class,'p3-product__button-remove')])[1]")
-	public WebElement CartPageProductDelIcon1;
-	
-	@FindBy(how = How.XPATH, using = "(//input[contains(@class,'p3-product__quantity-input')])[1]")
-	public WebElement CartPageProductQTYBox1;
-	
-	@FindBy(how = How.XPATH, using = "(//a[contains(@class,'p3-product__name')])[1]")
-	public WebElement CartPageProductName1;
-	
-	@FindBy(how = How.XPATH, using = "(//p[contains(@class,'p3-product__my-price')][1])")
-	public WebElement CartPageEachProdPrice1;
-	
-	@FindBy(how = How.XPATH, using = "(//p[contains(@class,'p3-product__price')])[2]")
-	public WebElement CartPageEachProdPrice2;
-	
-	@FindBy(how = How.XPATH, using = "(//p[contains(@class,'p3-product__description')])[1]")
-	public WebElement CartPageEachProdSummary1;
-	
-	@FindBy(how = How.XPATH, using = "(//img[contains(@class,'p3-header__cart-dialog-product-preview-image')])[1]")
-	public WebElement CartPageGallerImage1;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Order Total *')]")
-	public WebElement CartPageOrderTotal;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Order Total *')]//following-sibling::span")
-	public WebElement OrderTotalPrice;
-	
-	@FindBy(how = How.XPATH, using = "//li[@class='p3-dropdown__item']")
-	public WebElement NonBBU1;
-	
-	@FindBy(how = How.XPATH, using = "(//button[contains(@name,'updateCart')])[1]")
-	public WebElement UpdateCart1;
-	
-	@FindBy(how = How.XPATH, using = "(//h3[contains(text(),'Included')])[1]")
-	public WebElement CDOProductIncluded1;
-	
-	@FindBy(how = How.XPATH, using = "(//h3[contains(text(),'Included')])[1]")
-	public WebElement CDOProductIncluded2;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[1]")
-	public WebElement CDOProductParentSubComponent;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[1]/div/div[2]/a")
-	public WebElement CDOProductChildSubComponent;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[2]/div/span[1]/b/a")
-	public WebElement ParentSubcomp1Link;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[3]/div/span[1]")
-	public WebElement ParentSubcomp2Link;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[2]/p")
-	public WebElement ParentSubcomp1Summ;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[3]/p")
-	public WebElement ParentSubcomp2Summ;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[1]//li[1]//div[@class='p3-product__subcomponent-quantity']")
-	public WebElement ParentSubcomp1QTY;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[1]//li[2]//div[@class='p3-product__subcomponent-quantity']")
-	public WebElement ParentSubcomp2QTY;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[1]/ul/li[2]/div/span[1]")
-	public WebElement ChildSubcomp1Link;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[2]//li[2]//a")
-	public WebElement ChildSubcomp2Link;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[2]//li[1]//p")
-	public WebElement ChildSubcomp1Summ;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[2]//li[2]//p")
-	public WebElement ChildSubcomp2Summ;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[2]//li[1]//div[@class='p3-product__subcomponent-quantity']")
-	public WebElement ChildSubcomp1QTY;
-	
-	@FindBy(how = How.XPATH, using = "(//ul[@class='p3-product__subcomponents'])[2]//li[2]//div[@class='p3-product__subcomponent-quantity']")
-	public WebElement ChildSubcomp2QTY;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(text(),'Cart saved. Go to')]")
-	public WebElement SavedCartToastMsg;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-toast__message']//a[contains(text(),'Saved Carts')]")
-	public WebElement SavedCartLinkToastMsg;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-count-container__discount-banner']")
-	public WebElement SPMContractMessage;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-product-card-preview__description--desktop-tablet-view']//div[@class='p3-product-card-preview__description--special-contract-flex-row']")
-	public WebElement SPMContractPriceText;
-
-	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[2]/div/div[2]/div[3]/div[1]")
-	public WebElement SPMRailContractPriceText;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-product-card-preview__description--desktop-tablet-view']//div[@class='p3-product-card-preview__description--price']")
-	public WebElement SPMContractPrice;
-
-	@FindBy(how = How.XPATH, using = "/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[1]/div[2]")
-	public WebElement SPMMyPriceText;
-
-	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[4]/div/div[2]/div[2]/div[1]")
-	public WebElement SPMRailsYourPriceText;
-	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[4]/div/div[2]/div[2]/div[2]/div[3]")
-	public WebElement SPMYourPrice;
-
-	@FindBy(how = How.XPATH, using = "//*[@id=\"updateCartForm\"]/section/main/div[3]/div/div/ul/li[1]/div[2]/ul/li[3]/h3")
-	public WebElement SPMRailsHeader;
-
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-price']")
-	public WebElement SPMRailsContractPrice;
-
-	@FindBy(how = How.XPATH, using = "//span[@class='p3-product-card__price-row--price modified-to-hide-spm']")
-	public WebElement SPMRailsMYPrice;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-page-checkout-est-ship-disclaimer-single print-cart__state-est-ship-date-disclaimer']")
-	public WebElement Estdatemessage;
-
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-product_cart_estshipdate '])[1]")
-	public WebElement EstShiptodate;
-
-	@FindBy(how = How.XPATH, using = "//div[@class = 'est-ship-text-secondary']")
-	public WebElement SoldtoText;
-
-	@FindBy(how = How.XPATH, using = "//select[@id = 'addressDataId']")
-	public WebElement SelectShipTo;
-
-	@FindBy(how = How.XPATH, using = "//button[@id = 'saveShipAddressButton']")
-	public WebElement SoldtoUpdateCTA;
-
-
-
-
-	public CartPage(WebDriver driver) {
-		this.driver = driver;
-		wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public CartPage() {
+		CartPageTitle = page.locator(".p3-page-cart__heading-title");
+		RemoveItemsContinueShopping = page.locator("xpath=//a[normalize-space()='Continue shopping']");
+		RemoveItemsViewCart = page.locator("xpath=//button[contains(text(),'Remove Item(s) & View Cart')]");
+		NonBBUModalHeader = page.locator("xpath=//h4[contains(text(),'FOLLOWING ITEMS ARE NOT AVAILABLE IN CALIFORNIA')]");
+		NonBBUModalStaticText = page.locator("xpath=//p[contains(text(),'Non-battery backup openers are not available for sale or installation in California on or after July 1, 2019 per SB-969.')]");
+		NonBBUModalProductImage = page.locator("xpath=(//p[contains(@class,'p3-dialog__item-name')]//parent::li)[1]");
+		NonBBUModalProductImage2 = page.locator("xpath=(//p[contains(@class,'p3-dialog__item-name')]//parent::li)[2]");
+		CartPageCheckOutMessage = page.locator(".p3-page-cart__order-details-checkout-message");
+		CartPagePromoCodeTitle = page.locator(".p3-page-cart__promo-code-title");
+		CartPagePromoCodeTexBox = page.locator("#p3-input__promo-code");
+		CartPageClearCartPopUPButton = page.locator("xpath=//button[contains(text(),'Clear Cart')]");
+		CartPagePromoCodeApplyButton = page.locator("xpath=//button[contains(@class,'p3-button__primary p3-page-cart__promo-apply-btn')]");
+		CartPageCheckoutButton = page.locator("xpath=//button[contains(text(),'Checkout')]");
+		RemoveItems = page.locator("xpath=//button[contains(text(),'Remove Item(s) & View Cart')]");
+		frCartPageCheckoutButton = page.locator("xpath=//button[contains(text(),'Caisse')]");
+		espCartPageCheckoutButton = page.locator("xpath=//button[contains(text(),'Finalizar la compra')]");
+		CartPageContinueshoppingLink = page.locator("xpath=//a[contains(text(),'Continue shopping')]");
+		CartPageSavecartIcon = page.locator("xpath=//button[contains(@data-dialog,'save-cart')]");
+		SaveCartSaveTitle = page.locator("xpath=//h4[contains(text(),'Save')]");
+		SaveCartPOPUPReqLabel = page.locator("xpath=//h4[contains(text(),'Save')]//following-sibling::span");
+		SaveCartStaticText = page.locator("xpath=//p[contains(text(),'Your cart will be moved to your')]");
+		SaveCartSavedCartsLink = page.locator("xpath=//p[contains(text(),'Your cart will be moved to your')]//following-sibling::a[contains(text(),'Saved Carts')]");
+		SaveCartCartNameTB = page.locator("#save-cart-form__name");
+		SaveCartDescTB = page.locator("#save-cart-form__description");
+		SaveCartSubmitButton = page.locator("xpath=//button[contains(text(),'Save Cart') and contains(@type,'submit')]");
+		AddJobName1 = page.locator("xpath=/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[2]/div[2]/div[1]/button[1]");
+		JobName2TB = page.locator("xpath=(//label[@class='p3-product__job-name-label']//input[@id='jobName1000'])");
+		JobName1SaveButton = page.locator("xpath=(//button[contains(@class,'p3-button__primary p3-product__job-name-save')][1])");
+		JobNameMsg1 = page.locator("xpath=(//span[contains(@class,'p3-product__job-name-message')][1])");
+		CartPageClearcartIcon = page.locator("xpath=//button[contains(@data-dialog,'clear-cart')]");
+		CartPageProductPriceTot1 = page.locator("xpath=//p[@class='p3-product__my-price']");
+		CartPageProductPriceTot2 = page.locator("xpath=/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[5]/div[1]/div[2]/p[1]");
+		CartPageProductDelIcon1 = page.locator("xpath=(//button[contains(@class,'p3-product__button-remove')])[1]");
+		CartPageProductQTYBox1 = page.locator("xpath=(//input[contains(@class,'p3-product__quantity-input')])[1]");
+		CartPageProductName1 = page.locator("xpath=(//a[contains(@class,'p3-product__name')])[1]");
+		CartPageEachProdPrice1 = page.locator("xpath=(//p[contains(@class,'p3-product__my-price')][1])");
+		CartPageEachProdPrice2 = page.locator("xpath=(//p[contains(@class,'p3-product__price')])[2]");
+		CartPageEachProdSummary1 = page.locator("xpath=(//p[contains(@class,'p3-product__description')])[1]");
+		CartPageGallerImage1 = page.locator("xpath=(//img[contains(@class,'p3-header__cart-dialog-product-preview-image')])[1]");
+		CartPageOrderTotal = page.locator("xpath=//span[contains(text(),'Order Total *')]");
+		OrderTotalPrice = page.locator("xpath=//span[contains(text(),'Order Total *')]//following-sibling::span");
+		NonBBU1 = page.locator("xpath=//li[@class='p3-dropdown__item']");
+		UpdateCart1 = page.locator("xpath=(//button[contains(@name,'updateCart')])[1]");
+		CDOProductIncluded1 = page.locator("xpath=(//h3[contains(text(),'Included')])[1]");
+		CDOProductIncluded2 = page.locator("xpath=(//h3[contains(text(),'Included')])[1]");
+		CDOProductParentSubComponent = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[1]");
+		CDOProductChildSubComponent = page.locator("xpath=//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[1]/div/div[2]/a");
+		ParentSubcomp1Link = page.locator("xpath=//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[2]/div/span[1]/b/a");
+		ParentSubcomp2Link = page.locator("xpath=//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[3]/div/span[1]");
+		ParentSubcomp1Summ = page.locator("xpath=//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[2]/p");
+		ParentSubcomp2Summ = page.locator("xpath=//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[2]/ul/li[3]/p");
+		ParentSubcomp1QTY = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[1]//li[1]//div[@class='p3-product__subcomponent-quantity']");
+		ParentSubcomp2QTY = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[1]//li[2]//div[@class='p3-product__subcomponent-quantity']");
+		ChildSubcomp1Link = page.locator("xpath=//*[@id='updateCartForm']/section/main/div[2]/div/div/ul/li[1]/ul/li[2]/div/span[1]");
+		ChildSubcomp2Link = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[2]//li[2]//a");
+		ChildSubcomp1Summ = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[2]//li[1]//p");
+		ChildSubcomp2Summ = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[2]//li[2]//p");
+		ChildSubcomp1QTY = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[2]//li[1]//div[@class='p3-product__subcomponent-quantity']");
+		ChildSubcomp2QTY = page.locator("xpath=(//ul[@class='p3-product__subcomponents'])[2]//li[2]//div[@class='p3-product__subcomponent-quantity']");
+		SavedCartToastMsg = page.locator("xpath=//div[contains(text(),'Cart saved. Go to')]");
+		SavedCartLinkToastMsg = page.locator("xpath=//div[@class='p3-toast__message']//a[contains(text(),'Saved Carts')]");
+		SPMContractMessage = page.locator("xpath=//div[@class='p3-count-container__discount-banner']");
+		SPMContractPriceText = page.locator("xpath=//div[@class='p3-product-card-preview__description--desktop-tablet-view']//div[@class='p3-product-card-preview__description--special-contract-flex-row']");
+		SPMContractPrice = page.locator("xpath=//div[@class='p3-product-card-preview__description--desktop-tablet-view']//div[@class='p3-product-card-preview__description--price']");
+		SPMMyPriceText = page.locator("xpath=/html[1]/body[1]/div[2]/form[1]/section[1]/main[1]/div[3]/div[1]/div[1]/ul[1]/li[1]/div[1]/div[1]/div[2]/div[1]/div[2]");
+		SPMRailsContractPrice = page.locator("xpath=//span[@class='p3-product-card__price-row--price modified-to-hide-price']");
+		SPMRailsMYPrice = page.locator("xpath=//span[@class='p3-product-card__price-row--price modified-to-hide-spm']");
+		Estdatemessage = page.locator("xpath=//div[@class='p3-page-checkout-est-ship-disclaimer-single print-cart__state-est-ship-date-disclaimer']");
+		EstShiptodate = page.locator("xpath=(//div[@class='p3-product_cart_estshipdate '])[1]");
+		SoldtoText = page.locator("xpath=//div[@class = 'est-ship-text-secondary']");
+		SelectShipTo = page.locator("xpath=//select[@id = 'addressDataId']");
+		SoldtoUpdateCTA = page.locator("xpath=//button[@id = 'saveShipAddressButton']");
 	}
 }

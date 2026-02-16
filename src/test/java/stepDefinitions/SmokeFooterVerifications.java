@@ -1,28 +1,22 @@
 package stepDefinitions;
 
-import java.util.Properties;
-
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
 import baseClass.ConfigFileReader;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.HomePage;
 
 
 public class SmokeFooterVerifications extends BaseClass {
 
-	HomePage homepage = PageFactory.initElements(driver, HomePage.class);
-	
+	HomePage homepage = new HomePage();
+
 	@Then("^User verifies Announcements link$")
 	public void user_verifies_Announcements_link() throws Throwable {
-		
-		JavascriptExecutor js=(JavascriptExecutor)driver; 
-		js.executeScript("window.scrollTo(0, document.body.scrollHeight)");
-		
+
+		page.evaluate("window.scrollTo(0, document.body.scrollHeight)");
+
 	    isElementDisplayed(homepage.AnnouncementsFooterLink, true);
 	}
 
@@ -82,10 +76,9 @@ public class SmokeFooterVerifications extends BaseClass {
 	@Then("^User verifies copyright message$")
 	public void user_verifies_copyright_message() throws Throwable {
 		isElementDisplayed(homepage.FooterCopyright, true);
-		JavascriptExecutor js = (JavascriptExecutor)driver;
-		js.executeScript("arguments[0].scrollIntoView();", homepage.MyAccountLink);
+		page.evaluate("(el) => el.scrollIntoView()", homepage.MyAccountLink);
 	}
 
 
-	
+
 }

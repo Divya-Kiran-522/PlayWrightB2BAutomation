@@ -1,38 +1,19 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class FacetsSectionPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.LINK_TEXT, using = "Register Your Product")
-	public WebElement registerYourProductLink;
-	
-	@FindBy(how = How.ID, using = "country-dropdown-link")
-	public WebElement countryDropdownLink;
-	
-	@FindBy(how = How.CLASS_NAME, using = "current-lang")
-	public WebElement currentCountry;
-	
-	@FindBy(how = How.XPATH, using = "//body")
-	public WebElement pageBody;
-	
-	public FacetsSectionPage(WebDriver driver) {
-		// TODO Auto-generated constructor stub
+public class FacetsSectionPage extends BaseClass {
 
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public Locator registerYourProductLink;
+	public Locator countryDropdownLink;
+	public Locator currentCountry;
+	public Locator pageBody;
+
+	public FacetsSectionPage() {
+		registerYourProductLink = page.locator("xpath=//a[text()='Register Your Product']");
+		countryDropdownLink = page.locator("#country-dropdown-link");
+		currentCountry = page.locator(".current-lang");
+		pageBody = page.locator("xpath=//body");
 	}
 }

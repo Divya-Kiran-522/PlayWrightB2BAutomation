@@ -2,12 +2,10 @@ package stepDefinitions;
 
 import java.util.Random;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.CartPage;
 import pageObjects.CheckoutPage;
 import pageObjects.HomePage;
@@ -15,12 +13,12 @@ import pageObjects.PDPPage;
 import pageObjects.SaveCartPage;
 
 public class ATC073CheckoutPageShippingValidation extends BaseClass {
-	CartPage cartPage= PageFactory.initElements(driver, CartPage.class);
-	CheckoutPage checkoutPage = PageFactory.initElements(driver, CheckoutPage.class);
-	
+	CartPage cartPage= new CartPage();
+	CheckoutPage checkoutPage = new CheckoutPage();
+
 	@Given("^Proceeds to checkoutpage$")
 	public void proceeds_to_checkoutpage() throws Throwable {
-	    jsClick(cartPage.CartPageCheckoutButton);	    
+	    jsClick(cartPage.CartPageCheckoutButton);
 	}
 
 	@Given("^verifies shipping delivery web elements$")
@@ -43,7 +41,7 @@ public class ATC073CheckoutPageShippingValidation extends BaseClass {
 
 	@Then("^verify page navigation from checkout page to my account page$")
 	public void verify_page_navigation_from_checkout_page_to_my_account_page() throws Throwable {
-	    	    
+
 	}
 
 	@Then("^click on back to cart and verify user is on cart page$")
@@ -51,7 +49,7 @@ public class ATC073CheckoutPageShippingValidation extends BaseClass {
 	    jsClick(checkoutPage.BackToCartLink);
 	    verifypageURL("/cart");
 	}
-	
+
 	@Given("^verifies each delivery option in checkout page$")
 	public void verifies_each_delivery_option_in_checkout_page() throws Throwable {
 		ScrollToElement(checkoutPage.SelectShippingMethodLabel);

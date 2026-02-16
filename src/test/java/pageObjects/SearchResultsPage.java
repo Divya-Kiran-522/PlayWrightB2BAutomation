@@ -1,146 +1,93 @@
 package pageObjects;
 
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+public class SearchResultsPage extends BaseClass {
 
-public class SearchResultsPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-plp__search-term")
-	public WebElement SearchText;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__heading']//span[@class='p3-plp__search-message']")
-	public WebElement SearchResultsPriceDisc;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__heading']//li[contains(text(),'Products')]//span)[1]")
-	public WebElement SearchResultsProductTabcount;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__heading']//li[contains(text(),'Resources')]//span)[1]")
-	public WebElement SearchResultsResourcesTabcount;
-	
-	@FindBy(how = How.XPATH, using = "//div[contains(@class,'p3-plp__heading')]//span[contains(text(),'All prices shown are')]//parent::li")
-	public WebElement PriceDiscText;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]")
-	public WebElement FacetCategoryLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]")
-	public WebElement FacetPriceLabel;
-	
-	@FindBy(how = How.XPATH, using = "//*[@id='search']/div[2]/atomic-result-list//div/div/div[1]/atomic-result")
-	public WebElement FirstProduct;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[1]")
-	public WebElement CategoryFacet1CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[2]")
-	public WebElement CategoryFacet2CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[3]")
-	public WebElement CategoryFacet3CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//span[1])[1]")
-	public WebElement CategoryFacet1Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//span[1])[2]")
-	public WebElement CategoryFacet2Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//span[1])[3]")
-	public WebElement CategoryFacet3Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//input)[1]")
-	public WebElement PriceFacet1CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//input)[2]")
-	public WebElement PriceFacet2CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//input)[3]")
-	public WebElement PriceFacet3CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//span[1])[1]")
-	public WebElement PriceFacet1Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//span[1])[2]")
-	public WebElement PriceFacet2Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//span[1])[3]")
-	public WebElement PriceFacet3Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//span[1])[1]")
-	public WebElement RailLengthFacet1Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//span[1])[2]")
-	public WebElement RailLengthFacet2Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//span[1])[3]")
-	public WebElement RailLengthFacet3Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//input)[1]")
-	public WebElement RailLengthFacet1CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//input)[2]")
-	public WebElement RailLengthFacet2CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//input)[3]")
-	public WebElement RailLengthFacet3CheckBox;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//img")
-	public WebElement FirstProdImage;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//h2")
-	public WebElement FirstProdName;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//div[@class='p3-plp__product-description']")
-	public WebElement FirstProdSummary;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@class,'p3-plp__tabs-content')]//li[@class='p3-plp__product-item'])[1]//span[contains(@class,'price')]")
-	public WebElement FirstProdPrice;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//button")
-	public WebElement FirstProdCTA;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//input")
-	public WebElement FirstProdQTYBox;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]")
-	public WebElement LiteratureTypeLabel;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]//following-sibling::ul//li//span[1])[1]")
-	public WebElement LiteratureTypeFacet1Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]//following-sibling::ul//li//span[1])[2]")
-	public WebElement LiteratureTypeFacet2Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]//following-sibling::ul//li//span[1])[3]")
-	public WebElement LiteratureTypeFacet3Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')])[1]")
-	public WebElement AssetTypeLabel;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')]//following-sibling::ul//li//span[1])[1]")
-	public WebElement AssetTypeFacet1Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')]//following-sibling::ul//li//span[1])[2]")
-	public WebElement AssetTypeFacet2Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')]//following-sibling::ul//li//span[1])[3]")
-	public WebElement AssetTypeFacet3Label;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-plp__tabs']//button[contains(text(),'Show more')])[1]")
-	public WebElement AssetTypeShowMore;
-	
-	public SearchResultsPage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public Locator SearchText;
+	public Locator SearchResultsPriceDisc;
+	public Locator SearchResultsProductTabcount;
+	public Locator SearchResultsResourcesTabcount;
+	public Locator PriceDiscText;
+	public Locator FacetCategoryLabel;
+	public Locator FacetPriceLabel;
+	public Locator FirstProduct;
+	public Locator CategoryFacet1CheckBox;
+	public Locator CategoryFacet2CheckBox;
+	public Locator CategoryFacet3CheckBox;
+	public Locator CategoryFacet1Label;
+	public Locator CategoryFacet2Label;
+	public Locator CategoryFacet3Label;
+	public Locator PriceFacet1CheckBox;
+	public Locator PriceFacet2CheckBox;
+	public Locator PriceFacet3CheckBox;
+	public Locator PriceFacet1Label;
+	public Locator PriceFacet2Label;
+	public Locator PriceFacet3Label;
+	public Locator RailLengthFacet1Label;
+	public Locator RailLengthFacet2Label;
+	public Locator RailLengthFacet3Label;
+	public Locator RailLengthFacet1CheckBox;
+	public Locator RailLengthFacet2CheckBox;
+	public Locator RailLengthFacet3CheckBox;
+	public Locator FirstProdImage;
+	public Locator FirstProdName;
+	public Locator FirstProdSummary;
+	public Locator FirstProdPrice;
+	public Locator FirstProdCTA;
+	public Locator FirstProdQTYBox;
+	public Locator LiteratureTypeLabel;
+	public Locator LiteratureTypeFacet1Label;
+	public Locator LiteratureTypeFacet2Label;
+	public Locator LiteratureTypeFacet3Label;
+	public Locator AssetTypeLabel;
+	public Locator AssetTypeFacet1Label;
+	public Locator AssetTypeFacet2Label;
+	public Locator AssetTypeFacet3Label;
+	public Locator AssetTypeShowMore;
+
+	public SearchResultsPage() {
+		SearchText = page.locator(".p3-plp__search-term");
+		SearchResultsPriceDisc = page.locator("xpath=//div[@class='p3-plp__heading']//span[@class='p3-plp__search-message']");
+		SearchResultsProductTabcount = page.locator("xpath=(//div[@class='p3-plp__heading']//li[contains(text(),'Products')]//span)[1]");
+		SearchResultsResourcesTabcount = page.locator("xpath=(//div[@class='p3-plp__heading']//li[contains(text(),'Resources')]//span)[1]");
+		PriceDiscText = page.locator("xpath=//div[contains(@class,'p3-plp__heading')]//span[contains(text(),'All prices shown are')]//parent::li");
+		FacetCategoryLabel = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]");
+		FacetPriceLabel = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]");
+		FirstProduct = page.locator("xpath=//*[@id='search']/div[2]/atomic-result-list//div/div/div[1]/atomic-result");
+		CategoryFacet1CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[1]");
+		CategoryFacet2CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[2]");
+		CategoryFacet3CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//input)[3]");
+		CategoryFacet1Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//span[1])[1]");
+		CategoryFacet2Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//span[1])[2]");
+		CategoryFacet3Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Category')]//following-sibling::ul//li//span[1])[3]");
+		PriceFacet1CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//input)[1]");
+		PriceFacet2CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//input)[2]");
+		PriceFacet3CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//input)[3]");
+		PriceFacet1Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//span[1])[1]");
+		PriceFacet2Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//span[1])[2]");
+		PriceFacet3Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Price')]//following-sibling::ul//li//span[1])[3]");
+		RailLengthFacet1Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//span[1])[1]");
+		RailLengthFacet2Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//span[1])[2]");
+		RailLengthFacet3Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//span[1])[3]");
+		RailLengthFacet1CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//input)[1]");
+		RailLengthFacet2CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//input)[2]");
+		RailLengthFacet3CheckBox = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Rail Length')]//following-sibling::ul//li//input)[3]");
+		FirstProdImage = page.locator("xpath=(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//img");
+		FirstProdName = page.locator("xpath=(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//h2");
+		FirstProdSummary = page.locator("xpath=(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//div[@class='p3-plp__product-description']");
+		FirstProdPrice = page.locator("xpath=(//div[contains(@class,'p3-plp__tabs-content')]//li[@class='p3-plp__product-item'])[1]//span[contains(@class,'price')]");
+		FirstProdCTA = page.locator("xpath=(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//button");
+		FirstProdQTYBox = page.locator("xpath=(//div[@class='p3-plp__tabs-content']//li[@class='p3-plp__product-item'])[1]//input");
+		LiteratureTypeLabel = page.locator("xpath=//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]");
+		LiteratureTypeFacet1Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]//following-sibling::ul//li//span[1])[1]");
+		LiteratureTypeFacet2Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]//following-sibling::ul//li//span[1])[2]");
+		LiteratureTypeFacet3Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Document type')]//following-sibling::ul//li//span[1])[3]");
+		AssetTypeLabel = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')])[1]");
+		AssetTypeFacet1Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')]//following-sibling::ul//li//span[1])[1]");
+		AssetTypeFacet2Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')]//following-sibling::ul//li//span[1])[2]");
+		AssetTypeFacet3Label = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Asset type')]//following-sibling::ul//li//span[1])[3]");
+		AssetTypeShowMore = page.locator("xpath=(//div[@class='p3-plp__tabs']//button[contains(text(),'Show more')])[1]");
 	}
 }

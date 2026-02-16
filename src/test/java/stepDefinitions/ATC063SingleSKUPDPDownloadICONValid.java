@@ -1,21 +1,18 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.PDPPage;
 
 public class ATC063SingleSKUPDPDownloadICONValid extends BaseClass {
-	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
+	PDPPage pdpPage = new PDPPage();
 
 	@Then("^User clicks on download icon$")
 	public void user_clicks_on_download_icon() throws Throwable {
 	    ScrollToElement(pdpPage.ProductHeroImage);
 		jsClick(pdpPage.ProductGalleryDownloadIcon);
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 	}
 
 	@Then("^user verifies elements in download pop up section$")
@@ -29,4 +26,3 @@ public class ATC063SingleSKUPDPDownloadICONValid extends BaseClass {
 	    isElementDisplayed(pdpPage.Logo3Heading, true);
 	}
 }
-

@@ -1,15 +1,10 @@
 package stepDefinitions;
 
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.HomePage;
 import pageObjects.LoginPage;
 import pageObjects.PDPPage;
@@ -17,7 +12,7 @@ import pageObjects.SearchResultsPage;
 import pageObjects.StickyHeaderPage;
 
 public class ATC089MyAccountStickyHeaderValidation extends BaseClass {
-	StickyHeaderPage stickyPage = PageFactory.initElements(driver, StickyHeaderPage.class);
+	StickyHeaderPage stickyPage = new StickyHeaderPage();
 
 	@Given("^Scroll to bottom for sticky navigation$")
 	public void scroll_to_bottom_for_sticky_navigation() throws Throwable {

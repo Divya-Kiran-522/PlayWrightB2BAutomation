@@ -1,334 +1,215 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class HomePage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'My Account')]")
-	public WebElement MyAccountLink;
+public class HomePage extends BaseClass {
 
-	@FindBy(how = How.XPATH, using = "//div[@class='threeA']")
-	public WebElement HeroBanner;
+	public Locator MyAccountLink;
+	public Locator HeroBanner;
+	public Locator Profile;
+	public Locator acceptCookies;
+	public Locator HeaderToastClosePopUP;
+	public Locator AnnouncementsFooterLink;
+	public Locator ContactUSFooterLink;
+	public Locator PartnerSupportFooterLink;
+	public Locator FAQFooterLink;
+	public Locator LegalDiscFooterLink;
+	public Locator PrivacyPolicyFooterLink;
+	public Locator LoginpagePrivacyPolicyFooterLink;
+	public Locator SocialTermsFooterLink;
+	public Locator PolicyandProcedureFooterLink;
+	public Locator TermsandConditionFooterLink;
+	public Locator DonotSellMyPersonalInfoFooterLink;
+	public Locator FooterYouTubeLink;
+	public Locator FooterFaceboobLink;
+	public Locator FooterInstagramLink;
+	public Locator FooterTwitterLink;
+	public Locator FooterCopyright;
+	public Locator LiftMasterLogo;
+	public Locator HeaderSearchTextBox;
+	public Locator PartnerProgramsMenu;
+	public Locator ProductsMenu;
+	public Locator PartsMenu;
+	public Locator myQconnectivitysolutionsMenu;
+	public Locator ResourcesMenu;
+	public Locator Orderstatuslink;
+	public Locator HeaderbannerOrderstatus;
+	public Locator ProfileMenu;
+	public Locator OrderstatuslinkNew;
+	public Locator OrderlinkNew;
+	public Locator HeaderGarageDoorOpenerSystemsLink;
+	public Locator HeaderCommercialDoorOperatorSystemsLink;
+	public Locator HeaderGateDoorOperatorSystemsLink;
+	public Locator HeaderAccessControlSystemsLink;
+	public Locator HeaderAllAccessoriesLink;
+	public Locator HeaderMostOrderedLink;
+	public Locator PartsGarageDoorOpenerPartsLink;
+	public Locator PartsCommercialDoorPartsLink;
+	public Locator PartsGateOperatorPartsLink;
+	public Locator PartsAccessControlPartsLink;
+	public Locator PartsMenuAllPartsLink;
+	public Locator PartnerProgramsTab;
+	public Locator PartnerCnctHeading;
+	public Locator AboutPconnectLink;
+	public Locator PartnerRewardsHeading;
+	public Locator ConnectToMyQKey;
+	public Locator ConnectToKeyForTech;
+	public Locator PartnerDiscHeader;
+	public Locator QAandFreeFreight;
+	public Locator GDOLink;
+	public Locator CDOLink;
+	public Locator GateOperatorsLink;
+	public Locator AccessControlSystemsLink;
+	public Locator AllAccessoriesLink;
+	public Locator MostOrderedProductsLink;
+	public Locator ProductsAndAccessoriesPriceLink;
+	public Locator ProductTab;
+	public Locator PartsTab;
+	public Locator GDOPartsLink;
+	public Locator CDOPartsLink;
+	public Locator GateOperatorPartsLink;
+	public Locator AccessControlPartsLink;
+	public Locator AllPartsLink;
+	public Locator PartsPriceListLink;
+	public Locator myQConnectivitySolutionTab;
+	public Locator myQSmartHomeLink;
+	public Locator InGarageDeliveryLink;
+	public Locator myQSmartCommAccessLink;
+	public Locator myQSmartFacilityAccessLink;
+	public Locator ResourcesTab;
+	public Locator SalesMarketingHeader;
+	public Locator CommServiceSolutionLink;
+	public Locator CoOpAdvProgramLink;
+	public Locator LiftMasterMerchandCollLink;
+	public Locator LMLogoDownloadsLink;
+	public Locator TechnicalTab;
+	public Locator ProductandServiceLink;
+	public Locator MasterCodeResetUtitlityLink;
+	public Locator TrainingHeading;
+	public Locator TrainingVideosLink;
+	public Locator LiveOnDemandWebinarsLink;
+	public Locator TrainingAcademyLinks;
+	public Locator SafetyHeading;
+	public Locator CommercialSafetyLink;
+	public Locator GarageSafetyLink;
+	public Locator frOrderStatusLink;
+	public Locator frquickOrderLink;
+	public Locator frMiniCartFlyer;
+	public Locator frPartnerProgmTab;
+	public Locator frProductsTab;
+	public Locator frPartsTab;
+	public Locator frResources;
+	public Locator espOrderStatusLink;
+	public Locator espquickOrderLink;
+	public Locator espMiniCartFlyer;
+	public Locator espPartnerProgmTab;
+	public Locator espProductsTab;
+	public Locator espPartsTab;
+	public Locator espResources;
 
-	@FindBy(how = How.XPATH, using = "//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']")
-	public WebElement Profile;
-
-	
-	@FindBy(how = How.ID, using = "onetrust-accept-btn-handler")
-	public WebElement acceptCookies;
-	
-	@FindBy(how = How.XPATH, using = "//button[@class='p3-toast__close']")
-	public WebElement HeaderToastClosePopUP;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Announcements')]")
-	public WebElement AnnouncementsFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Contact Us')]")
-	public WebElement ContactUSFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Partner Support')]")
-	public WebElement PartnerSupportFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'FAQ')]")
-	public WebElement FAQFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Legal Disclaimer')]")
-	public WebElement LegalDiscFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Policy')]")
-	public WebElement PrivacyPolicyFooterLink;
-
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Notice')]")
-	public WebElement LoginpagePrivacyPolicyFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Social Terms & Conditions')]")
-	public WebElement SocialTermsFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Policies & Procedures')]")
-	public WebElement PolicyandProcedureFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Terms & Conditions') and @title = 'Terms & Conditions']")
-	public WebElement TermsandConditionFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Do Not Sell My Personal Information')]//parent::div")
-	public WebElement DonotSellMyPersonalInfoFooterLink;
-	
-	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'YouTube')]//parent::a")
-	public WebElement FooterYouTubeLink;
-	
-	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'Facebook')]//parent::a")
-	public WebElement FooterFaceboobLink;
-	
-	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'Instagram')]//parent::a")
-	public WebElement FooterInstagramLink;
-	
-	@FindBy(how = How.XPATH, using = "//img[contains(@alt,'Twitter')]//parent::a")
-	public WebElement FooterTwitterLink;
-	
-	@FindBy(how = How.XPATH, using = "//p[@class='p3-footer__copyright col-xs-12 col-lg-6']")
-	public WebElement FooterCopyright;
-	
-	@FindBy(how = How.XPATH, using = "//img[@class='p3-header__navigation-logo']")
-	public WebElement LiftMasterLogo;
-	
-	@FindBy(how = How.TAG_NAME, using = "atomic-search-box")
-	public WebElement HeaderSearchTextBox;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Partner Programs']")
-	public WebElement PartnerProgramsMenu;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Products']//parent::a[contains(@href,'products')]")
-	public WebElement ProductsMenu;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Parts']//parent::a[contains(@href,'parts')]")
-	public WebElement PartsMenu;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='myQ Connectivity Solutions']")
-	public WebElement myQconnectivitysolutionsMenu;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Resources']")
-	public WebElement ResourcesMenu;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-header__navigation-my-account-block']//div//div//a[normalize-space()='Order History']")
-	public WebElement Orderstatuslink;
-
-	@FindBy(how = How.CSS, using = "a[role='button']")
-	public WebElement HeaderbannerOrderstatus;
-
-
-	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[@id='p3-header-navigation-secondary-container']/div[2]/ul[1]/li[1]/button[1]")
-	public WebElement ProfileMenu;
-
-	//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']
-
-	@FindBy(how = How.XPATH, using = "//img[@alt='Order Status']//parent::a")
-	public WebElement OrderstatuslinkNew;
-
-	@FindBy(how = How.CSS, using = "body > div:nth-child(3) > div:nth-child(4) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) > a:nth-child(1)")
-	public WebElement OrderlinkNew;
-
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Door Opener Systems')]//parent::li")
-	public WebElement HeaderGarageDoorOpenerSystemsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Commercial Door Operator Systems')]//parent::li")
-	public WebElement HeaderCommercialDoorOperatorSystemsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Gate Operator Systems')]//parent::li")
-	public WebElement HeaderGateDoorOperatorSystemsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Access Control Systems')]//parent::li")
-	public WebElement HeaderAccessControlSystemsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'All Accessories')]//parent::li")
-	public WebElement HeaderAllAccessoriesLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'My Most Ordered Products')]//parent::li")
-	public WebElement HeaderMostOrderedLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Door Opener Parts')]//parent::li")
-	public WebElement PartsGarageDoorOpenerPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Commercial Door Operator Parts')]//parent::li")
-	public WebElement PartsCommercialDoorPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Gate Operator Parts')]//parent::li")
-	public WebElement PartsGateOperatorPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Access Control Parts')]//parent::li")
-	public WebElement PartsAccessControlPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'All Parts')]//parent::li")
-	public WebElement PartsMenuAllPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//h3[@class='p3-header__navigation-primary-item-title no-link']")
-	public WebElement PartnerProgramsTab;
-	
-	@FindBy(how = How.XPATH, using = "//h3[normalize-space()='Partner Connect']")
-	public WebElement PartnerCnctHeading;
-	
-	@FindBy(how = How.XPATH, using = "//a[normalize-space()='About Partner Connect']")
-	public WebElement AboutPconnectLink;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Rewards')]")
-	public WebElement PartnerRewardsHeading;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'About myQ Diagnostics')]")
-	public WebElement ConnectToMyQKey;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Connect to Key for Technicians')]")
-	public WebElement ConnectToKeyForTech;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Partner Discounts')]")
-	public WebElement PartnerDiscHeader;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Quantity Discount & Free Freight')]")
-	public WebElement QAandFreeFreight;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Door Opener Systems')]")
-	public WebElement GDOLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Commercial Door Operator Systems')]")
-	public WebElement CDOLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Gate Operator Systems')]")
-	public WebElement GateOperatorsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Access Control Systems')]")
-	public WebElement AccessControlSystemsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'All Accessories')]")
-	public WebElement AllAccessoriesLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'My Most Ordered Products')]")
-	public WebElement MostOrderedProductsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Products & Accessories Price Lists')]")
-	public WebElement ProductsAndAccessoriesPriceLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[@id='mainNavProductsItem']")
-	public WebElement ProductTab;
-	
-	@FindBy(how = How.XPATH, using = "//a[@id='mainNavPartsTopItem']")
-	public WebElement PartsTab;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Door Opener Parts')]")
-	public WebElement GDOPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Commercial Door Operator Parts')]")
-	public WebElement CDOPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Gate Operator Parts')]")
-	public WebElement GateOperatorPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Access Control Parts')]")
-	public WebElement AccessControlPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'All Parts')]")
-	public WebElement AllPartsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Service Parts Resources')]")
-	public WebElement PartsPriceListLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[@id='mainNavMyQConnectivitySolutionsTopItem']")
-	public WebElement myQConnectivitySolutionTab;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'myQ Smart Home')]")
-	public WebElement myQSmartHomeLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'In-Garage Delivery')]")
-	public WebElement InGarageDeliveryLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'myQ Smart Community Access')]")
-	public WebElement myQSmartCommAccessLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'myQ Smart Facility Access')]")
-	public WebElement myQSmartFacilityAccessLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[@id='mainNavResourcesTopItem']")
-	public WebElement ResourcesTab;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Sales & Marketing')]")
-	public WebElement SalesMarketingHeader;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Commercial Services & Solutions')]")
-	public WebElement CommServiceSolutionLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Co Op Advertising Program')]")
-	public WebElement CoOpAdvProgramLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'LiftMaster Merchandise & Collateral')]")
-	public WebElement LiftMasterMerchandCollLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'LiftMaster Logo Downloads')]")
-	public WebElement LMLogoDownloadsLink;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Technical')]")
-	public WebElement TechnicalTab;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Product and Service Bulletins')]")
-	public WebElement ProductandServiceLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Master Code Reset Utility')]")
-	public WebElement MasterCodeResetUtitlityLink;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Training')]")
-	public WebElement TrainingHeading;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Training Videos')]")
-	public WebElement TrainingVideosLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Live and On-Demand Webinars')]")
-	public WebElement LiveOnDemandWebinarsLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Training Academy')]")
-	public WebElement TrainingAcademyLinks;
-
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Safety')]")
-	public WebElement SafetyHeading;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Commercial Safety')]")
-	public WebElement CommercialSafetyLink;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Garage Safety')]")
-	public WebElement GarageSafetyLink;
-	
-	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[1]/div[2]/ul[1]/li[2]/a[1]")
-	public WebElement frOrderStatusLink;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(.,'Commande rapide')]")
-	public WebElement frquickOrderLink;
-	//header/nav[@id='headerNavSection']/div[1]/div[2]/ul[1]/li[3]/button[1]
-	@FindBy(how = How.XPATH, using = "//button[contains(@class,'p3-header__navigation-cart p3-button__text miniCart')]")
-	public WebElement frMiniCartFlyer;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Programmes partenaires')]")
-	public WebElement frPartnerProgmTab;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Produits')]")
-	public WebElement frProductsTab;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Pièces')]")
-	public WebElement frPartsTab;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Ressources')]")
-	public WebElement frResources;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(.,'Estado del pedido')]")
-	public WebElement espOrderStatusLink;
-	
-	@FindBy(how = How.XPATH, using = "//header/nav[@id='headerNavSection']/div[1]/div[2]/ul[1]/li[3]/button[1]")
-	public WebElement espquickOrderLink;
-	
-	@FindBy(how = How.XPATH, using = "//button[contains(@class,'p3-header__navigation-cart p3-button__text miniCart')]")
-	public WebElement espMiniCartFlyer;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Programas de socios')]")
-	public WebElement espPartnerProgmTab;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Productos')]")
-	public WebElement espProductsTab;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Refacciones')]")
-	public WebElement espPartsTab;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Recursos')]")
-	public WebElement espResources;
-	
-	public HomePage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public HomePage() {
+		MyAccountLink = page.locator("xpath=//img[contains(@alt,'My Account')]");
+		HeroBanner = page.locator("xpath=//div[@class='threeA']");
+		Profile = page.locator("xpath=//li[@class='p3-header__navigation-secondary-item p3-header__navigation-primary-item--collapsed visible-lg']");
+		acceptCookies = page.locator("#onetrust-accept-btn-handler");
+		HeaderToastClosePopUP = page.locator("xpath=//button[@class='p3-toast__close']");
+		AnnouncementsFooterLink = page.locator("xpath=//a[contains(text(),'Announcements')]");
+		ContactUSFooterLink = page.locator("xpath=//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Contact Us')]");
+		PartnerSupportFooterLink = page.locator("xpath=//a[contains(text(),'Partner Support')]");
+		FAQFooterLink = page.locator("xpath=//a[contains(text(),'FAQ')]");
+		LegalDiscFooterLink = page.locator("xpath=//a[contains(text(),'Legal Disclaimer')]");
+		PrivacyPolicyFooterLink = page.locator("xpath=//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Policy')]");
+		LoginpagePrivacyPolicyFooterLink = page.locator("xpath=//div[@class='p3-footer__navigation-item-wrapper']//a[contains(text(),'Privacy Notice')]");
+		SocialTermsFooterLink = page.locator("xpath=//a[contains(text(),'Social Terms & Conditions')]");
+		PolicyandProcedureFooterLink = page.locator("xpath=//a[contains(text(),'Policies & Procedures')]");
+		TermsandConditionFooterLink = page.locator("xpath=//a[contains(text(),'Terms & Conditions') and @title = 'Terms & Conditions']");
+		DonotSellMyPersonalInfoFooterLink = page.locator("xpath=//a[contains(text(),'Do Not Sell My Personal Information')]//parent::div");
+		FooterYouTubeLink = page.locator("xpath=//img[contains(@alt,'YouTube')]//parent::a");
+		FooterFaceboobLink = page.locator("xpath=//img[contains(@alt,'Facebook')]//parent::a");
+		FooterInstagramLink = page.locator("xpath=//img[contains(@alt,'Instagram')]//parent::a");
+		FooterTwitterLink = page.locator("xpath=//img[contains(@alt,'Twitter')]//parent::a");
+		FooterCopyright = page.locator("xpath=//p[@class='p3-footer__copyright col-xs-12 col-lg-6']");
+		LiftMasterLogo = page.locator("xpath=//img[@class='p3-header__navigation-logo']");
+		HeaderSearchTextBox = page.locator("atomic-search-box");
+		PartnerProgramsMenu = page.locator("xpath=//span[text()='Partner Programs']");
+		ProductsMenu = page.locator("xpath=//span[text()='Products']//parent::a[contains(@href,'products')]");
+		PartsMenu = page.locator("xpath=//span[text()='Parts']//parent::a[contains(@href,'parts')]");
+		myQconnectivitysolutionsMenu = page.locator("xpath=//span[text()='myQ Connectivity Solutions']");
+		ResourcesMenu = page.locator("xpath=//span[text()='Resources']");
+		Orderstatuslink = page.locator("xpath=//div[@class='p3-header__navigation-my-account-block']//div//div//a[normalize-space()='Order History']");
+		HeaderbannerOrderstatus = page.locator("a[role='button']");
+		ProfileMenu = page.locator("xpath=//header/nav[@id='headerNavSection']/div[@id='p3-header-navigation-secondary-container']/div[2]/ul[1]/li[1]/button[1]");
+		OrderstatuslinkNew = page.locator("xpath=//img[@alt='Order Status']//parent::a");
+		OrderlinkNew = page.locator("body > div:nth-child(3) > div:nth-child(4) > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(2) > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) > a:nth-child(1)");
+		HeaderGarageDoorOpenerSystemsLink = page.locator("xpath=//a[contains(text(),'Garage Door Opener Systems')]//parent::li");
+		HeaderCommercialDoorOperatorSystemsLink = page.locator("xpath=//a[contains(text(),'Commercial Door Operator Systems')]//parent::li");
+		HeaderGateDoorOperatorSystemsLink = page.locator("xpath=//a[contains(text(),'Gate Operator Systems')]//parent::li");
+		HeaderAccessControlSystemsLink = page.locator("xpath=//a[contains(text(),'Access Control Systems')]//parent::li");
+		HeaderAllAccessoriesLink = page.locator("xpath=//a[contains(text(),'All Accessories')]//parent::li");
+		HeaderMostOrderedLink = page.locator("xpath=//a[contains(text(),'My Most Ordered Products')]//parent::li");
+		PartsGarageDoorOpenerPartsLink = page.locator("xpath=//a[contains(text(),'Garage Door Opener Parts')]//parent::li");
+		PartsCommercialDoorPartsLink = page.locator("xpath=//a[contains(text(),'Commercial Door Operator Parts')]//parent::li");
+		PartsGateOperatorPartsLink = page.locator("xpath=//a[contains(text(),'Gate Operator Parts')]//parent::li");
+		PartsAccessControlPartsLink = page.locator("xpath=//a[contains(text(),'Access Control Parts')]//parent::li");
+		PartsMenuAllPartsLink = page.locator("xpath=//a[contains(text(),'All Parts')]//parent::li");
+		PartnerProgramsTab = page.locator("xpath=//h3[@class='p3-header__navigation-primary-item-title no-link']");
+		PartnerCnctHeading = page.locator("xpath=//h3[normalize-space()='Partner Connect']");
+		AboutPconnectLink = page.locator("xpath=//a[normalize-space()='About Partner Connect']");
+		PartnerRewardsHeading = page.locator("xpath=//h4[contains(text(),'Partner Rewards')]");
+		ConnectToMyQKey = page.locator("xpath=//a[contains(text(),'About myQ Diagnostics')]");
+		ConnectToKeyForTech = page.locator("xpath=//a[contains(text(),'Connect to Key for Technicians')]");
+		PartnerDiscHeader = page.locator("xpath=//h4[contains(text(),'Partner Discounts')]");
+		QAandFreeFreight = page.locator("xpath=//a[contains(text(),'Quantity Discount & Free Freight')]");
+		GDOLink = page.locator("xpath=//a[contains(text(),'Garage Door Opener Systems')]");
+		CDOLink = page.locator("xpath=//a[contains(text(),'Commercial Door Operator Systems')]");
+		GateOperatorsLink = page.locator("xpath=//a[contains(text(),'Gate Operator Systems')]");
+		AccessControlSystemsLink = page.locator("xpath=//a[contains(text(),'Access Control Systems')]");
+		AllAccessoriesLink = page.locator("xpath=//a[contains(text(),'All Accessories')]");
+		MostOrderedProductsLink = page.locator("xpath=//a[contains(text(),'My Most Ordered Products')]");
+		ProductsAndAccessoriesPriceLink = page.locator("xpath=//a[contains(text(),'Products & Accessories Price Lists')]");
+		ProductTab = page.locator("xpath=//a[@id='mainNavProductsItem']");
+		PartsTab = page.locator("xpath=//a[@id='mainNavPartsTopItem']");
+		GDOPartsLink = page.locator("xpath=//a[contains(text(),'Garage Door Opener Parts')]");
+		CDOPartsLink = page.locator("xpath=//a[contains(text(),'Commercial Door Operator Parts')]");
+		GateOperatorPartsLink = page.locator("xpath=//a[contains(text(),'Gate Operator Parts')]");
+		AccessControlPartsLink = page.locator("xpath=//a[contains(text(),'Access Control Parts')]");
+		AllPartsLink = page.locator("xpath=//a[contains(text(),'All Parts')]");
+		PartsPriceListLink = page.locator("xpath=//a[contains(text(),'Service Parts Resources')]");
+		myQConnectivitySolutionTab = page.locator("xpath=//a[@id='mainNavMyQConnectivitySolutionsTopItem']");
+		myQSmartHomeLink = page.locator("xpath=//a[contains(text(),'myQ Smart Home')]");
+		InGarageDeliveryLink = page.locator("xpath=//a[contains(text(),'In-Garage Delivery')]");
+		myQSmartCommAccessLink = page.locator("xpath=//a[contains(text(),'myQ Smart Community Access')]");
+		myQSmartFacilityAccessLink = page.locator("xpath=//a[contains(text(),'myQ Smart Facility Access')]");
+		ResourcesTab = page.locator("xpath=//a[@id='mainNavResourcesTopItem']");
+		SalesMarketingHeader = page.locator("xpath=//h4[contains(text(),'Sales & Marketing')]");
+		CommServiceSolutionLink = page.locator("xpath=//a[contains(text(),'Commercial Services & Solutions')]");
+		CoOpAdvProgramLink = page.locator("xpath=//a[contains(text(),'Co Op Advertising Program')]");
+		LiftMasterMerchandCollLink = page.locator("xpath=//a[contains(text(),'LiftMaster Merchandise & Collateral')]");
+		LMLogoDownloadsLink = page.locator("xpath=//a[contains(text(),'LiftMaster Logo Downloads')]");
+		TechnicalTab = page.locator("xpath=//h4[contains(text(),'Technical')]");
+		ProductandServiceLink = page.locator("xpath=//a[contains(text(),'Product and Service Bulletins')]");
+		MasterCodeResetUtitlityLink = page.locator("xpath=//a[contains(text(),'Master Code Reset Utility')]");
+		TrainingHeading = page.locator("xpath=//h4[contains(text(),'Training')]");
+		TrainingVideosLink = page.locator("xpath=//a[contains(text(),'Training Videos')]");
+		LiveOnDemandWebinarsLink = page.locator("xpath=//a[contains(text(),'Live and On-Demand Webinars')]");
+		TrainingAcademyLinks = page.locator("xpath=//a[contains(text(),'Training Academy')]");
+		SafetyHeading = page.locator("xpath=//h4[contains(text(),'Safety')]");
+		CommercialSafetyLink = page.locator("xpath=//a[contains(text(),'Commercial Safety')]");
+		GarageSafetyLink = page.locator("xpath=//a[contains(text(),'Garage Safety')]");
+		frOrderStatusLink = page.locator("xpath=//header/nav[@id='headerNavSection']/div[1]/div[2]/ul[1]/li[2]/a[1]");
+		frquickOrderLink = page.locator("xpath=//button[contains(.,'Commande rapide')]");
+		frMiniCartFlyer = page.locator("xpath=//button[contains(@class,'p3-header__navigation-cart p3-button__text miniCart')]");
+		frPartnerProgmTab = page.locator("xpath=//span[contains(text(),'Programmes partenaires')]");
+		frProductsTab = page.locator("xpath=//span[contains(text(),'Produits')]");
+		frPartsTab = page.locator("xpath=//span[contains(text(),'Pièces')]");
+		frResources = page.locator("xpath=//span[contains(text(),'Ressources')]");
+		espOrderStatusLink = page.locator("xpath=//a[contains(.,'Estado del pedido')]");
+		espquickOrderLink = page.locator("xpath=//header/nav[@id='headerNavSection']/div[1]/div[2]/ul[1]/li[3]/button[1]");
+		espMiniCartFlyer = page.locator("xpath=//button[contains(@class,'p3-header__navigation-cart p3-button__text miniCart')]");
+		espPartnerProgmTab = page.locator("xpath=//span[contains(text(),'Programas de socios')]");
+		espProductsTab = page.locator("xpath=//span[contains(text(),'Productos')]");
+		espPartsTab = page.locator("xpath=//span[contains(text(),'Refacciones')]");
+		espResources = page.locator("xpath=//span[contains(text(),'Recursos')]");
 	}
 }

@@ -1,26 +1,21 @@
 package stepDefinitions;
 
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.HomePage;
 import pageObjects.SearchResultsPage;
 import pageObjects.StickyHeaderPage;
 
 public class ATC091StickyNavigationPartnerPortal extends BaseClass {
-	StickyHeaderPage stickyPage = PageFactory.initElements(driver, StickyHeaderPage.class);
-	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	StickyHeaderPage stickyPage = new StickyHeaderPage();
+	HomePage homePage = new HomePage();
 	
 	@Then("^Verifies sticky header in PLP page$")
 	public void verifies_sticky_header_in_PLP_page() throws Throwable {
 	    scrollBottom();
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    isElementDisplayed(stickyPage.CDOStickyTitle, true);
 	    //isElementDisplayed(stickyPage.PLPStickyPriceDisc, true);
 	    searchElementDisplayed("atomic-query-summary[class='hydrated']", "div[part='container']");
@@ -30,7 +25,7 @@ public class ATC091StickyNavigationPartnerPortal extends BaseClass {
 	@Then("^Verifies sticky header in Gate Parts PLP page$")
 	public void Verifies_sticky_header_in_Gate_Parts_PLP_page() throws Throwable {
 		scrollBottom();
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		isElementDisplayed(stickyPage.GatePartsStickytitle, true);
 		//isElementDisplayed(stickyPage.PLPStickyPriceDisc, true);
 		searchElementDisplayed("atomic-query-summary[class='hydrated']", "div[part='container']");
@@ -39,14 +34,14 @@ public class ATC091StickyNavigationPartnerPortal extends BaseClass {
 	
 	@When("^User search for product \"([^\"]*)\" in PP$")
 	public void user_search_for_product_in_PP(String arg1) throws Throwable {
-	    driver.navigate().to(configFileReader.getApplicationUrl());
+	    page.navigate(configFileReader.getApplicationUrl());
 	    searchText("CAPXLV");
 	}
 	
 	@Then("^verifies sticky header in search results page$")
 	public void verifies_sticky_header_in_search_results_page() throws Throwable {
 		scrollBottom();
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		searchElementDisplayed("atomic-query-summary[class='hydrated']", "div[part='container']");
 		isElementDisplayed(stickyPage.PLPStickyPriceDisc, true);
 		searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab']");
@@ -85,7 +80,7 @@ public class ATC091StickyNavigationPartnerPortal extends BaseClass {
 
 	@When("^User navigates to saved carts page$")
 	public void user_navigates_to_saved_carts_page() throws Throwable {
-	    driver.navigate().to(configFileReader.getApplicationUrl()+"my-account/saved-carts");
+	    page.navigate(configFileReader.getApplicationUrl()+"my-account/saved-carts");
 	}
 
 	@Then("^verifies sticky header in saved carts page$")

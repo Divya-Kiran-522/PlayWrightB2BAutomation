@@ -1,13 +1,12 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import org.openqa.selenium.support.PageFactory;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 public class ATC040InviteUservalidation extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
+	ProfilePage profilePage= new ProfilePage();
 
 	@Then("^User scrolls to Invite user section and verify header elements$")
 	public void user_scrolls_to_Invite_user_section_and_verify_header_elements() throws Throwable {
@@ -21,7 +20,7 @@ public class ATC040InviteUservalidation extends BaseClass {
 		click(profilePage.InviteButton);
 		isElementDisplayed(profilePage.Invitationcard1, true);
 		isElementDisplayed(profilePage.InvitationcardEmail, true);
-		isElementDisplayed(profilePage.InvitationcardRole, true); 
+		isElementDisplayed(profilePage.InvitationcardRole, true);
 		//isElementDisplayed(profilePage.InvitationcardStatus, true);
 		//isElementDisplayed(profilePage.InvitationcardDelButton, true);
 	}
@@ -37,7 +36,7 @@ public class ATC040InviteUservalidation extends BaseClass {
 	public void user_verifies_Email_address_and_Confirm_email_address_TextBox() throws Throwable {
 		isElementDisplayed(profilePage.InviteUserEmailAddTB, true);
 		isElementDisplayed(profilePage.InviteUserConfEmailAddTB, true);
-			    
+
 	}
 
 	@Then("^verifies Account section in invite user form$")

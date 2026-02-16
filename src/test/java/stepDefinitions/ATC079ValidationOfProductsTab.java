@@ -1,20 +1,20 @@
 package stepDefinitions;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.HomePage;
 
 public class ATC079ValidationOfProductsTab extends BaseClass {
-	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	HomePage homePage = new HomePage();
 	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^Hover on product tab and verify GDO header link$")
 	public void hover_on_product_tab_and_verify_GDO_header_link() throws Throwable {
-		driver.navigate().to(pdpurl+"products");
-		driver.navigate().back();
+		page.navigate(pdpurl+"products");
+		page.goBack(new Page.GoBackOptions().setWaitUntil(WaitUntilState.LOAD));
 		explicitWaitVisible(homePage.ProductTab);
 		elementHover(homePage.ProductTab);
 	    jsClick(homePage.GDOLink);
@@ -41,7 +41,7 @@ public class ATC079ValidationOfProductsTab extends BaseClass {
 	@Then("^Hover on product tab and verify Gate operators header link$")
 	public void hover_on_product_tab_and_verify_Gate_operators_header_link() throws Throwable {
 		elementHover(homePage.ProductTab);
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 	    jsClick(homePage.GateOperatorsLink);    
 	}
 
@@ -54,7 +54,7 @@ public class ATC079ValidationOfProductsTab extends BaseClass {
 	@Then("^Hover on product tab and verify Access control systems header link$")
 	public void hover_on_product_tab_and_verify_Access_control_systems_header_link() throws Throwable {
 		elementHover(homePage.ProductTab);
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 	    jsClick(homePage.AccessControlSystemsLink);    
 	}
 
@@ -67,7 +67,7 @@ public class ATC079ValidationOfProductsTab extends BaseClass {
 	@Then("^Hover on product tab and verify All Accessories header link$")
 	public void hover_on_product_tab_and_verify_All_Accessories_header_link() throws Throwable {
 		elementHover(homePage.ProductTab);
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 	    jsClick(homePage.AllAccessoriesLink);	    
 	}
 
@@ -80,7 +80,7 @@ public class ATC079ValidationOfProductsTab extends BaseClass {
 	@Then("^Hover on product tab and verify My Most Ordered Products header link$")
 	public void hover_on_product_tab_and_verify_My_Most_Ordered_Products_header_link() throws Throwable {
 		elementHover(homePage.ProductTab);
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 	    jsClick(homePage.MostOrderedProductsLink);    
 	}
 
@@ -93,7 +93,7 @@ public class ATC079ValidationOfProductsTab extends BaseClass {
 	@Then("^Hover on product tab and verify Products Prices List header link$")
 	public void hover_on_product_tab_and_verify_Products_Prices_List_header_link() throws Throwable {
 		elementHover(homePage.ProductTab);
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 	    jsClick(homePage.ProductsAndAccessoriesPriceLink);   
 	}
 

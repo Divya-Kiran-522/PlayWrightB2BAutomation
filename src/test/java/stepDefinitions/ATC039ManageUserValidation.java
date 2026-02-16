@@ -1,24 +1,20 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.LoginPage;
 import pageObjects.ProfilePage;
 import pageObjects.UserFilteringPage;
 
 public class ATC039ManageUserValidation extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
-	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
-	pageObjects.UserFilteringPage UserFilteringPage = PageFactory.initElements(driver, UserFilteringPage.class);
-	
+	ProfilePage profilePage= new ProfilePage();
+	LoginPage loginpage = new LoginPage();
+	pageObjects.UserFilteringPage UserFilteringPage = new UserFilteringPage();
+
 	@Given("^User will log in as US registered user$")
 	public void user_will_log_in_as_US_registered_user() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
 	   sendKeys(loginpage.userName, "automationuseruspt@mailinator.com");
 	   sendKeys(loginpage.password, "Test@123");
@@ -89,12 +85,12 @@ public class ATC039ManageUserValidation extends BaseClass {
 	public void verifies_position_drop_down_elememnts() throws Throwable {
 		jsClick(profilePage.ManageUserPositionLbl);
 		isElementDisplayed(profilePage.ManageUserPositionLbl, true);
-	    jsClick(profilePage.ManageUserPositionDD);  
+	    jsClick(profilePage.ManageUserPositionDD);
 	    isElementDisplayed(profilePage.ManageUserPositionDDPurchDirector, true);
 	    isElementDisplayed(profilePage.ManageUserPositionDDSalesVP, true);
 	    isElementDisplayed(profilePage.ManageUserPositionDDBranch, true);
 	    isElementDisplayed(profilePage.ManageUserPositionDDMarketing, true);
-	    Thread.sleep(1000);
+	    page.waitForTimeout(1000);
 		isElementDisplayed(profilePage.ManageUserPositionDDService, true);
 		isElementDisplayed(profilePage.ManageUserPositionDDTech, true);
 	}
@@ -104,9 +100,9 @@ public class ATC039ManageUserValidation extends BaseClass {
 		jsClick(profilePage.ManageUserPositionLbl);
 		isElementDisplayed(profilePage.ManageUserPositionLbl, true);
 		isElementDisplayed(profilePage.ManageUserCancelButton, true);
-		isElementDisplayed(profilePage.ManageUserSaveButton, true);		
+		isElementDisplayed(profilePage.ManageUserSaveButton, true);
 	}
-	
+
 	@Given("^click on reset password and verify password window$")
 	public void click_on_reset_password_and_verify_password_window() throws Throwable {
 	    ScrollToElement(profilePage.ManageUserResetButton);
@@ -137,16 +133,16 @@ public class ATC039ManageUserValidation extends BaseClass {
 	    isElementDisplayed(profilePage.MUAccessRightsDDNoOrderingwithlimitedpricing, true);
 	    jsClick(profilePage.MUAccessRightsDDNoOrderingwithlimitedpricing);
 	    isElementDisplayed(profilePage.ManageUserCancelButton, true);
-		isElementDisplayed(profilePage.ManageUserSaveButton, true);	
+		isElementDisplayed(profilePage.ManageUserSaveButton, true);
 	}
 
 	@Given("^select options from position dropdwn$")
 	public void select_options_from_position_dropdwn() throws Throwable {
 		jsClick(profilePage.ManageUserPositionLbl);
 		isElementDisplayed(profilePage.ManageUserPositionLbl, true);
-	    jsClick(profilePage.ManageUserPositionDD);  
+	    jsClick(profilePage.ManageUserPositionDD);
 	    jsClick(profilePage.ManageUserPositionDDSalesVP);
-	    jsClick(profilePage.ManageUserPositionDD);  
+	    jsClick(profilePage.ManageUserPositionDD);
 	    jsClick(profilePage.ManageUserPositionDDMarketing);
 	}
 

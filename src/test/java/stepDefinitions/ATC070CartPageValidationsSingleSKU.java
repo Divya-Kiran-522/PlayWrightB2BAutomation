@@ -1,28 +1,25 @@
 package stepDefinitions;
 
-
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.CartPage;
 import pageObjects.HomePage;
 import pageObjects.PDPPage;
 
 public class ATC070CartPageValidationsSingleSKU extends BaseClass {
-	CartPage cartPage= PageFactory.initElements(driver, CartPage.class);
-	PDPPage pdpPage=PageFactory.initElements(driver, PDPPage.class);
-	HomePage homePage =PageFactory.initElements(driver, HomePage.class);
+	CartPage cartPage= new CartPage();
+	PDPPage pdpPage= new PDPPage();
+	HomePage homePage = new HomePage();
 	float initialeachprice;
-	
+
 	@Then("^user add Products to cart \"([^\"]*)\" \"([^\"]*)\"$")
 	public void user_add_Products_to_cart(String arg1, String arg2) throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+arg1);
-		Thread.sleep(2000);
+		page.navigate(configFileReader.getApplicationUrl()+arg1);
+		page.waitForTimeout(2000);
 		jsClick(pdpPage.ProductAddToCartCTA);
-		driver.navigate().to(configFileReader.getApplicationUrl()+arg2);
-		Thread.sleep(2000);
+		page.navigate(configFileReader.getApplicationUrl()+arg2);
+		page.waitForTimeout(2000);
 		jsClick(pdpPage.ProductAddToCartCTA);
 	}
 
@@ -55,7 +52,7 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 
 	@Given("^user navigates to cart page$")
 	public void user_navigates_to_cart_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"cart");	    
+		page.navigate(configFileReader.getApplicationUrl()+"cart");
 	}
 
 	@Then("^click on Save cart in cart page and verify Save cart pop up and its elements$")
@@ -65,15 +62,15 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 	    isElementDisplayed(cartPage.SaveCartPOPUPReqLabel, true);
 	    isElementDisplayed(cartPage.SaveCartCartNameTB, true);
 	    isElementDisplayed(cartPage.SaveCartDescTB, true);
-	    isElementDisplayed(cartPage.SaveCartSubmitButton, true);	    
+	    isElementDisplayed(cartPage.SaveCartSubmitButton, true);
 	}
 
 	@Then("^user adds job name and save it$")
 	public void user_adds_job_name_and_save_it() throws Throwable {
 	    /*jsClick(cartPage.AddJobName1);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		sendKeys(cartPage.JobName2TB,"AutomationTest1");
-		Thread.sleep(2000);
+		page.waitForTimeout(2000);
 		isElementDisplayed(cartPage.JobName1SaveButton, true);
 		jsClick(cartPage.JobName1SaveButton);
 	    //isElementDisplayed(cartPage.JobNameMsg1, true);*/
@@ -83,28 +80,28 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 	@Then("^Verify each price and total price for a single SKU product$")
 	public void verify_each_price_and_total_price_for_a_single_SKU_product() throws Throwable {
 	    isElementDisplayed(cartPage.CartPageEachProdPrice1, true);
-	    String initialeachpricestr = cartPage.CartPageEachProdPrice1.getText();
+	    String initialeachpricestr = cartPage.CartPageEachProdPrice1.textContent();
 	    String[] eachpricestr = initialeachpricestr.split(" ");
 	    String eachpricestrnew = eachpricestr[0];
 	    eachpricestrnew = eachpricestrnew.substring(1);
 	    initialeachprice = Float.parseFloat(eachpricestrnew);
 	    System.out.println(initialeachpricestr);
-	    isElementDisplayed(cartPage.CartPageProductPriceTot1, true);	    
+	    isElementDisplayed(cartPage.CartPageProductPriceTot1, true);
 	}
 
 	@Then("^user change the quantity of a single SKU product$")
 	public void user_change_the_quantity_of_a_single_SKU_product() throws Throwable {
 	    sendKeys(cartPage.CartPageProductQTYBox1, "3");
 	    jsClick(cartPage.CartPageProductPriceTot1);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    jsClick(cartPage.UpdateCart1);
 	    pageLoadTimeout();
 	}
 
 	@Then("^verify total price changed in Cart$")
 	public void verify_total_price_changed_in_Cart() throws Throwable {
-		Thread.sleep(3000);
-	    String totpricechangeStr = cartPage.CartPageProductPriceTot1.getText();
+		page.waitForTimeout(3000);
+	    String totpricechangeStr = cartPage.CartPageProductPriceTot1.textContent();
 	    totpricechangeStr = totpricechangeStr.substring(1);
 	    float totpricechange = Float.parseFloat(totpricechangeStr);
 	    float newinitialeachprice= initialeachprice+initialeachprice+initialeachprice;
@@ -117,15 +114,15 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 
 	@Then("^Verifies total price of all the products$")
 	public void Verifies_total_price_of_all_the_products() throws Throwable {
-		/*String totpricechangeStrt = cartPage.CartPageProductPriceTot1.getText();
+		/*String totpricechangeStrt = cartPage.CartPageProductPriceTot1.textContent();
 	    totpricechangeStrt = totpricechangeStrt.substring(1);
 	    float totpricechanget = Float.parseFloat(totpricechangeStrt);
-	    String totpricechangeStrt2 = cartPage.CartPageProductPriceTot2.getText();
+	    String totpricechangeStrt2 = cartPage.CartPageProductPriceTot2.textContent();
 	    totpricechangeStrt2 = totpricechangeStrt2.substring(1);
 	    float totpricechanget2 = Float.parseFloat(totpricechangeStrt2);
 	    float totpriceeach = totpricechanget2 + totpricechanget;
 	    int totpriceeachint = (int) totpriceeach;
-		String OrdertotStrt = cartPage.OrderTotalPrice.getText();
+		String OrdertotStrt = cartPage.OrderTotalPrice.textContent();
 		OrdertotStrt = OrdertotStrt.substring(1);
 	    float Ordertott = Float.parseFloat(OrdertotStrt);
 	    int Ordertottint = (int) Ordertott;
@@ -133,7 +130,7 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 	    	throw new Exception("Order total do not match the product totals price combined");
 	    }*/
 	}
-	
+
 	@Then("^Click on product and verify user navigated to PDP page$")
 	public void click_on_product_and_verify_user_navigated_to_PDP_page() throws Throwable {
 	    jsClick(cartPage.CartPageProductName1);
@@ -145,7 +142,7 @@ public class ATC070CartPageValidationsSingleSKU extends BaseClass {
 	    jsClick(cartPage.CartPageCheckoutButton);
 	    verifypageURL("heckout/multi/delivery-address/add");
 	}
-	
+
 	@Then("^delete first product$")
 	public void delete_first_product() throws Throwable {
 		jsClick(cartPage.CartPageProductDelIcon1);

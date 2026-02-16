@@ -1,53 +1,49 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.HomePage;
 import pageObjects.PLPPage;
 
 public class ATC058GatePartsPLPPage extends BaseClass {
-	PLPPage plpPage = PageFactory.initElements(driver, PLPPage.class);
-	HomePage homepage = PageFactory.initElements(driver, HomePage.class);
+	PLPPage plpPage = new PLPPage();
+	HomePage homepage = new HomePage();
 
 	@When("^User navigates to Gate Parts PLP page$")
 	public void user_navigates_to_Gate_Parts_PLP_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"c/9");	    
+		page.navigate(configFileReader.getApplicationUrl()+"c/9");
 	}
 
 	@Then("^Verifies header elements in Gate Parts PLP page$")
 	public void verifies_header_elements_in_Gate_Parts_PLP_page() throws Throwable {
-		isElementDisplayed(plpPage.GatePartsTitle, true);	
+		isElementDisplayed(plpPage.GatePartsTitle, true);
 		isElementDisplayed(plpPage.PriceDisclaimerPLP, true);
 	    //searchElementDisplayed("atomic-tab[id='tab-products']", "button[part='tab tab--active']");
 	}
 
 	@Then("^Verifies fourth product card and its attributes in Gate Parts PLP page$")
 	public void verifies_fourth_product_card_and_its_attributes_in_Gate_Parts_PLP_page() throws Throwable {
-         if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
+         if(page.locator("xpath=//*[@id='onetrust-accept-btn-handler']").all().size() > 0){
+
 			click(homepage.acceptCookies);
 		 }else{
-		        
+
 		 }
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-field-condition[class='field hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title[class='hydrated']");
 		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-title-metadata[class='hydrated']");
-		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-actions[class='hydrated']");	
+		searchProductCardDetails("atomic-result-list[class='hydrated']", "div > div > div:nth-child(1) > a", "atomic-result-section-actions[class='hydrated']");
 	}
 
 	@Then("^User verifies category facet section in Gate Parts PLP page$")
 	public void user_verifies_category_facet_section_in_Gate_Parts_PLP_page() throws Throwable {
-         if(!driver.findElements(By.id("onetrust-accept-btn-handler")).isEmpty()){
-			
+         if(page.locator("xpath=//*[@id='onetrust-accept-btn-handler']").all().size() > 0){
+
 			click(homepage.acceptCookies);
 		 }else{
-		        
+
 		 }
 		searchFacet("atomic-category-facet[class='hydrated']", "div[part='facet']");
 	}
@@ -62,4 +58,3 @@ public class ATC058GatePartsPLPPage extends BaseClass {
 		searchFacetClick("atomic-category-facet[class='hydrated']", "button[part='label-button']");
 	}
 }
-

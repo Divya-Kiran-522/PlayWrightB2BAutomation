@@ -1,14 +1,13 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Then;
 import org.junit.Assert;
-import org.openqa.selenium.support.PageFactory;
 import pageObjects.UserFilteringPage;
 
 public class ATC039ManageUsersSearch_ManageUserFormValidation extends BaseClass {
 
-    UserFilteringPage UserFilteringPage = PageFactory.initElements(driver, UserFilteringPage.class);
+    UserFilteringPage UserFilteringPage = new UserFilteringPage();
 
     @Then("^Search user and verify no result applied without hitting Apply button \"([^\"]*)\"$")
     public void Search_user_and_verify_no_result_applied_without_hitting_Apply_button(String arg1) throws Throwable {
@@ -122,7 +121,7 @@ public class ATC039ManageUsersSearch_ManageUserFormValidation extends BaseClass 
         click(UserFilteringPage.editButton);
         //String registeredUserAccountDetails = getText(pageObjects.UserFilteringPage.registeredAccountDetails);
         verifywebelementcontents(UserFilteringPage.registeredAccountDetails, loggedInUserAccNo, true);
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify error message diplayed when entered account number does not belong to the logged in user$")

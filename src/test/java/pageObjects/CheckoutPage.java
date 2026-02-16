@@ -1,302 +1,195 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class CheckoutPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
+public class CheckoutPage extends BaseClass {
 
+	public Locator Checkoutpageheader;
+	public Locator ShippingandDeliverySaveButton;
+	public Locator GuestAddnewAddress;
+	public Locator PaymentSectionCardType;
+	public Locator NonBBUErrorMessage;
+	public Locator PaymentSectionCardNumber;
+	public Locator PaymentSectionExpMonth;
+	public Locator PaymentSectionExpYear;
+	public Locator PaymentSectionCVV;
+	public Locator PaymentSectionCardName;
+	public Locator PaymentSectionSaveButton;
+	public Locator CheckoutStickyPlaceOrderButton;
+	public Locator ReviewDetailsJobNameTextBox;
+	public Locator ReviewDetailsPONumberTextBox;
+	public Locator frReviewDetailsPONumberTextBox;
+	public Locator ReviewDetailsAttentionOfTextBox;
+	public Locator frReviewDetailsAttentionOfTextBox;
+	public Locator CheckoutPageHeader;
+	public Locator frCheckoutPageHeader;
+	public Locator DropShipAddressFirstName;
+	public Locator AddDropshipAddressLink;
+	public Locator DropShipAddressLastName;
+	public Locator DropShipAddressCountryName;
+	public Locator DropShipAddressLine1;
+	public Locator DropShipAddressLine2;
+	public Locator DropShipAddressCityName;
+	public Locator SelectCAState;
+	public Locator DropShipAddressStateDD;
+	public Locator DropShipAddressPostalCode;
+	public Locator DropShipAddressSaveButton;
+	public Locator DropShipAddressCancelButton;
+	public Locator DropShipAddressFirstNameLabel;
+	public Locator DropShipAddressLastNameLabel;
+	public Locator DropShipAddressCountryNameLabel;
+	public Locator DropShipAddressAddress1Label;
+	public Locator DropShipAddressCityNameLabel;
+	public Locator DropShipAddressStateNameLabel;
+	public Locator DropShipAddressPostalCodeLabel;
+	public Locator DropShipAddressRequiredLabel;
+	public Locator DropShipAddressHeaderLabel;
+	public Locator ShippingandDeliveryHeading;
+	public Locator SelectShipToAddLabel;
+	public Locator MyAccountLabel;
+	public Locator MyAccountLink;
+	public Locator ShipToAddress1;
+	public Locator SelectDropShipLabel;
+	public Locator DropShipAddText;
+	public Locator SelectShippingMethodLabel;
+	public Locator Pro3;
+	public Locator Pro3Desc;
+	public Locator Pro3EligibleStates;
+	public Locator TwoDayAir;
+	public Locator TwoDayAirDesc;
+	public Locator ThreeDayAir;
+	public Locator ThreeDayAirDesc;
+	public Locator GroundDesc;
+	public Locator Ground;
+	public Locator GroundShippingZone;
+	public Locator CommonCarrierTL;
+	public Locator CommonCarrierTLDesc;
+	public Locator CustomerPickUP;
+	public Locator CustomerPickUPDesc;
+	public Locator AccountPaymentLabel;
+	public Locator ReviewOrderLabel;
+	public Locator reviewContentMsg;
+	public Locator reviewContentMsgLink;
+	public Locator ShippingFromCheckoutLabel;
+	public Locator ProductNameCheckoutPage;
+	public Locator ProductDescCheckoutPage;
+	public Locator ProductEachPriceCheckoutPage;
+	public Locator ProductQTYCheckoutPage;
+	public Locator ProductTotPrice;
+	public Locator SummaryPlaceOrderBtn;
+	public Locator OrderTotalLabel;
+	public Locator OrderTotalPrice;
+	public Locator OrderTotStickyMsg;
+	public Locator BackToCartLink;
+	public Locator BillingAddress;
+	public Locator BillingAddresMsg;
+	public Locator BillingAddresCheckBox;
+	public Locator BillingAddressFname;
+	public Locator BillingCountryDD;
+	public Locator BillingAddresCountrySelect;
+	public Locator BillingAddLane1;
+	public Locator BillingAddLane2;
+	public Locator BillingAddCity;
+	public Locator BillingAddStateDD;
+	public Locator BillingAddStateDD1;
+	public Locator BillingAddZipCode;
+	public Locator BillingAddSaveBtn;
+	public Locator PaymentLabel;
+	public Locator EstShipdate;
 
-	@FindBy(how = How.XPATH, using = "//h1[@class='p3-page-checkout__header-title']")
-	public WebElement Checkoutpageheader;
-	@FindBy(how = How.ID, using = "deliveryDetailsFormSave")
-	public WebElement ShippingandDeliverySaveButton;
-	
-	@FindBy(how = How.ID, using = "addGuestAddressButton")
-	public WebElement GuestAddnewAddress;
-	
-	@FindBy(how = How.XPATH, using = "//select[@id='c-ct']")
-	public WebElement PaymentSectionCardType;
-	
-	@FindBy(how = How.XPATH, using = "//div[@class='p3-dialog__non-bbu-error']")
-	public WebElement NonBBUErrorMessage;
-	
-	@FindBy(how = How.ID, using = "c-cardnumber")
-	public WebElement PaymentSectionCardNumber;
-	
-	@FindBy(how = How.ID, using = "c-exmth")
-	public WebElement PaymentSectionExpMonth;
-	
-	@FindBy(how = How.ID, using = "c-exyr")
-	public WebElement PaymentSectionExpYear;
-	
-	@FindBy(how = How.ID, using = "c-cvv")
-	public WebElement PaymentSectionCVV;
-	
-	@FindBy(how = How.ID, using = "c-cardname")
-	public WebElement PaymentSectionCardName;
-	
-	@FindBy(how = How.ID, using = "paymentDetailsFormSave")
-	public WebElement PaymentSectionSaveButton;
-	
-	@FindBy(how = How.XPATH, using = "//button[@id='summaryStepPlaceOrderBtn']")
-	public WebElement CheckoutStickyPlaceOrderButton;
-	
-	@FindBy(how = How.NAME, using = "JobName")
-	public WebElement ReviewDetailsJobNameTextBox;
-	
-	@FindBy(how = How.XPATH, using = "//input[contains(@placeholder,'PO Number')]")
-	public WebElement ReviewDetailsPONumberTextBox;
-	
-	@FindBy(how = How.NAME, using = "purchaseOrderNumber")
-	public WebElement frReviewDetailsPONumberTextBox;
-	
-	@FindBy(how = How.XPATH, using = "//input[contains(@placeholder,'Attention of')]")
-	public WebElement ReviewDetailsAttentionOfTextBox;
-	
-	@FindBy(how = How.NAME, using = "AttentionOf")
-	public WebElement frReviewDetailsAttentionOfTextBox;
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Checkout')]")
-	public WebElement CheckoutPageHeader;
-
-
-	
-	@FindBy(how = How.XPATH, using = "//h1[contains(text(),'Caisse')]")
-	public WebElement frCheckoutPageHeader;
-	
-	@FindBy(how = How.NAME, using = "firstName")
-	public WebElement DropShipAddressFirstName;
-	
-	@FindBy(how = How.XPATH, using = "//button[@id='addDropshipAddressButton']//span[text()='Add drop-ship address']")
-	public WebElement AddDropshipAddressLink;
-	
-	@FindBy(how = How.NAME, using = "lastName")
-	public WebElement DropShipAddressLastName;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Select Country']")
-	public WebElement DropShipAddressCountryName;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__manage-address-address-one")
-	public WebElement DropShipAddressLine1;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__manage-address-address-two")
-	public WebElement DropShipAddressLine2;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__manage-address-city")
-	public WebElement DropShipAddressCityName;
-	
-	@FindBy(how = How.XPATH, using = "//input[@value='US-CA']//parent::label")
-	public WebElement SelectCAState;
-	
-	@FindBy(how = How.CLASS_NAME, using = "p3-dropdown__button")
-	public WebElement DropShipAddressStateDD;
-	
-	@FindBy(how = How.NAME, using = "postcode")
-	public WebElement DropShipAddressPostalCode;
-	
-	@FindBy(how = How.ID, using = "deliveryAddressFormSave")
-	public WebElement DropShipAddressSaveButton;
-	
-	@FindBy(how = How.ID, using = "deliveryAddressFormCancel")
-	public WebElement DropShipAddressCancelButton;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='First Name *']")
-	public WebElement DropShipAddressFirstNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Last Name *']")
-	public WebElement DropShipAddressLastNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__deliveryAddressForm_country']")
-	public WebElement DropShipAddressCountryNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Address 1 *']")
-	public WebElement DropShipAddressAddress1Label;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='City *']")
-	public WebElement DropShipAddressCityNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__deliveryAddressForm_region']")
-	public WebElement DropShipAddressStateNameLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='Postal Code *']")
-	public WebElement DropShipAddressPostalCodeLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[text()='* Required']")
-	public WebElement DropShipAddressRequiredLabel;
-	
-	@FindBy(how = How.XPATH, using = "//h4[text()='Add Address']")
-	public WebElement DropShipAddressHeaderLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Shipping & Delivery')]")
-	public WebElement ShippingandDeliveryHeading;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Select Ship-To Address')]")
-	public WebElement SelectShipToAddLabel;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(.,'to add a new Ship-To address for LiftMaster approval')]")
-	public WebElement MyAccountLabel;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'My Account')]")
-	public WebElement MyAccountLink;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-page-checkout__ship-to-section-body'])[1]")
-	public WebElement ShipToAddress1;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Select drop-ship address')]")
-	public WebElement SelectDropShipLabel;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'Shipping to a drop-ship address will result in a fee of 25% of the order total')]")
-	public WebElement DropShipAddText;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Select Shipping Method')]")
-	public WebElement SelectShippingMethodLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Pro 3')]")
-	public WebElement Pro3;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Pro 3')]//following-sibling::span")
-	public WebElement Pro3Desc;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'See eligible states')]")
-	public WebElement Pro3EligibleStates;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Two-Day Air')]")
-	public WebElement TwoDayAir;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Two-Day Air')]//following-sibling::span")
-	public WebElement TwoDayAirDesc;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Three-Day Air')]")
-	public WebElement ThreeDayAir;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Three-Day Air')]//following-sibling::span")
-	public WebElement ThreeDayAirDesc;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Ground')]//following-sibling::span")
-	public WebElement GroundDesc;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Ground')]")
-	public WebElement Ground;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Shipping Zone Map')]")
-	public WebElement GroundShippingZone;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Common Carrier - TL')]")
-	public WebElement CommonCarrierTL;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Common Carrier - TL')]//following-sibling::span")
-	public WebElement CommonCarrierTLDesc;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Customer Pickup')]")
-	public WebElement CustomerPickUP;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Customer Pickup')]//following-sibling::span")
-	public WebElement CustomerPickUPDesc;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Account Payment')]")
-	public WebElement AccountPaymentLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Review Order')]")
-	public WebElement ReviewOrderLabel;
-	
-	@FindBy(how = How.XPATH, using = "//p[@class='p3-page-checkout__review-content-message']")
-	public WebElement reviewContentMsg;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'LiftMaster Policies and Procedures')]")
-	public WebElement reviewContentMsgLink;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'Shipping from:')]")
-	public WebElement ShippingFromCheckoutLabel;
-	
-	@FindBy(how = How.XPATH, using = "(//a[@class='p3-product__name'])[1]")
-	public WebElement ProductNameCheckoutPage;
-	
-	@FindBy(how = How.XPATH, using = "(//p[@class='p3-product__description'])[1]")
-	public WebElement ProductDescCheckoutPage;
-	
-	@FindBy(how = How.XPATH, using = "(//p[@class='p3-product__my-price'])[1]")
-	public WebElement ProductEachPriceCheckoutPage;
-	
-	@FindBy(how = How.XPATH, using = "(//div[@class='p3-product-card-preview__description--qty-checkout'])[1]")
-	public WebElement ProductQTYCheckoutPage;
-	
-	@FindBy(how = How.XPATH, using = "(//div[contains(@class,'p3-product__total-price')])[1]//p[@class='p3-product__my-price']")
-	public WebElement ProductTotPrice;
-	
-	@FindBy(how = How.ID, using = "summaryStepPlaceOrderBtn")
-	public WebElement SummaryPlaceOrderBtn;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Order Total *')]")
-	public WebElement OrderTotalLabel;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Order Total *')]//following-sibling::span")
-	public WebElement OrderTotalPrice;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'No shipping costs or tax are included in the total')]")
-	public WebElement OrderTotStickyMsg;
-	
-	@FindBy(how = How.XPATH, using = "//a[contains(text(),'Back to cart')]")
-	public WebElement BackToCartLink;
-	
-	@FindBy(how = How.XPATH, using = "//h4[contains(text(),'Billing Address')]")
-	public WebElement BillingAddress;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'If your Credit Card billing address is different than your delivery address, please use this form to enter a different billing address')]")
-	public WebElement BillingAddresMsg;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Enter a different billing address')]")
-	public WebElement BillingAddresCheckBox;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__billing-address-first-last-name")
-	public WebElement BillingAddressFname;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__paymentDetailsForm_country']//div[@class='p3-dropdown__button']")
-	public WebElement BillingCountryDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__paymentDetailsForm_country-0']//parent::label")
-	public WebElement BillingAddresCountrySelect;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__billing-address-address-one")
-	public WebElement BillingAddLane1;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__billing-address-address-two")
-	public WebElement BillingAddLane2;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__billing-address-city")
-	public WebElement BillingAddCity;
-	
-	@FindBy(how = How.XPATH, using = "//div[@data-dropdown='p3-dropdown__paymentDetailsForm_region']//div[@class='p3-dropdown__button']")
-	public WebElement BillingAddStateDD;
-	
-	@FindBy(how = How.XPATH, using = "//input[@id='p3-dropdown__paymentDetailsForm_region-0']//parent::label")
-	public WebElement BillingAddStateDD1;
-	
-	@FindBy(how = How.ID, using = "p3-checkout-form__billing-address-zip-code")
-	public WebElement BillingAddZipCode;
-	
-	@FindBy(how = How.ID, using = "paymentDetailsFormSave")
-	public WebElement BillingAddSaveBtn;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Payment')]")
-	public WebElement PaymentLabel;
-
-	@FindBy(how = How.XPATH, using = "//p[@class = 'p3-product__estshipdate']")
-	public WebElement EstShipdate;
-	
-	public CheckoutPage(WebDriver driver) {
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public CheckoutPage() {
+		Checkoutpageheader = page.locator("xpath=//h1[@class='p3-page-checkout__header-title']");
+		ShippingandDeliverySaveButton = page.locator("#deliveryDetailsFormSave");
+		GuestAddnewAddress = page.locator("#addGuestAddressButton");
+		PaymentSectionCardType = page.locator("xpath=//select[@id='c-ct']");
+		NonBBUErrorMessage = page.locator("xpath=//div[@class='p3-dialog__non-bbu-error']");
+		PaymentSectionCardNumber = page.locator("#c-cardnumber");
+		PaymentSectionExpMonth = page.locator("#c-exmth");
+		PaymentSectionExpYear = page.locator("#c-exyr");
+		PaymentSectionCVV = page.locator("#c-cvv");
+		PaymentSectionCardName = page.locator("#c-cardname");
+		PaymentSectionSaveButton = page.locator("#paymentDetailsFormSave");
+		CheckoutStickyPlaceOrderButton = page.locator("xpath=//button[@id='summaryStepPlaceOrderBtn']");
+		ReviewDetailsJobNameTextBox = page.locator("[name='JobName']");
+		ReviewDetailsPONumberTextBox = page.locator("xpath=//input[contains(@placeholder,'PO Number')]");
+		frReviewDetailsPONumberTextBox = page.locator("[name='purchaseOrderNumber']");
+		ReviewDetailsAttentionOfTextBox = page.locator("xpath=//input[contains(@placeholder,'Attention of')]");
+		frReviewDetailsAttentionOfTextBox = page.locator("[name='AttentionOf']");
+		CheckoutPageHeader = page.locator("xpath=//h1[contains(text(),'Checkout')]");
+		frCheckoutPageHeader = page.locator("xpath=//h1[contains(text(),'Caisse')]");
+		DropShipAddressFirstName = page.locator("[name='firstName']");
+		AddDropshipAddressLink = page.locator("xpath=//button[@id='addDropshipAddressButton']//span[text()='Add drop-ship address']");
+		DropShipAddressLastName = page.locator("[name='lastName']");
+		DropShipAddressCountryName = page.locator("xpath=//span[text()='Select Country']");
+		DropShipAddressLine1 = page.locator("#p3-checkout-form__manage-address-address-one");
+		DropShipAddressLine2 = page.locator("#p3-checkout-form__manage-address-address-two");
+		DropShipAddressCityName = page.locator("#p3-checkout-form__manage-address-city");
+		SelectCAState = page.locator("xpath=//input[@value='US-CA']//parent::label");
+		DropShipAddressStateDD = page.locator(".p3-dropdown__button");
+		DropShipAddressPostalCode = page.locator("[name='postcode']");
+		DropShipAddressSaveButton = page.locator("#deliveryAddressFormSave");
+		DropShipAddressCancelButton = page.locator("#deliveryAddressFormCancel");
+		DropShipAddressFirstNameLabel = page.locator("xpath=//span[text()='First Name *']");
+		DropShipAddressLastNameLabel = page.locator("xpath=//span[text()='Last Name *']");
+		DropShipAddressCountryNameLabel = page.locator("xpath=//div[@data-dropdown='p3-dropdown__deliveryAddressForm_country']");
+		DropShipAddressAddress1Label = page.locator("xpath=//span[text()='Address 1 *']");
+		DropShipAddressCityNameLabel = page.locator("xpath=//span[text()='City *']");
+		DropShipAddressStateNameLabel = page.locator("xpath=//div[@data-dropdown='p3-dropdown__deliveryAddressForm_region']");
+		DropShipAddressPostalCodeLabel = page.locator("xpath=//span[text()='Postal Code *']");
+		DropShipAddressRequiredLabel = page.locator("xpath=//span[text()='* Required']");
+		DropShipAddressHeaderLabel = page.locator("xpath=//h4[text()='Add Address']");
+		ShippingandDeliveryHeading = page.locator("xpath=//span[contains(text(),'Shipping & Delivery')]");
+		SelectShipToAddLabel = page.locator("xpath=//h4[contains(text(),'Select Ship-To Address')]");
+		MyAccountLabel = page.locator("xpath=//p[contains(.,'to add a new Ship-To address for LiftMaster approval')]");
+		MyAccountLink = page.locator("xpath=//a[contains(text(),'My Account')]");
+		ShipToAddress1 = page.locator("xpath=(//div[@class='p3-page-checkout__ship-to-section-body'])[1]");
+		SelectDropShipLabel = page.locator("xpath=//h4[contains(text(),'Select drop-ship address')]");
+		DropShipAddText = page.locator("xpath=//p[contains(text(),'Shipping to a drop-ship address will result in a fee of 25% of the order total')]");
+		SelectShippingMethodLabel = page.locator("xpath=//h4[contains(text(),'Select Shipping Method')]");
+		Pro3 = page.locator("xpath=//span[contains(text(),'Pro 3')]");
+		Pro3Desc = page.locator("xpath=//span[contains(text(),'Pro 3')]//following-sibling::span");
+		Pro3EligibleStates = page.locator("xpath=//span[contains(text(),'See eligible states')]");
+		TwoDayAir = page.locator("xpath=//span[contains(text(),'Two-Day Air')]");
+		TwoDayAirDesc = page.locator("xpath=//span[contains(text(),'Two-Day Air')]//following-sibling::span");
+		ThreeDayAir = page.locator("xpath=//span[contains(text(),'Three-Day Air')]");
+		ThreeDayAirDesc = page.locator("xpath=//span[contains(text(),'Three-Day Air')]//following-sibling::span");
+		GroundDesc = page.locator("xpath=//span[contains(text(),'Ground')]//following-sibling::span");
+		Ground = page.locator("xpath=//span[contains(text(),'Ground')]");
+		GroundShippingZone = page.locator("xpath=//a[contains(text(),'Shipping Zone Map')]");
+		CommonCarrierTL = page.locator("xpath=//span[contains(text(),'Common Carrier - TL')]");
+		CommonCarrierTLDesc = page.locator("xpath=//span[contains(text(),'Common Carrier - TL')]//following-sibling::span");
+		CustomerPickUP = page.locator("xpath=//span[contains(text(),'Customer Pickup')]");
+		CustomerPickUPDesc = page.locator("xpath=//span[contains(text(),'Customer Pickup')]//following-sibling::span");
+		AccountPaymentLabel = page.locator("xpath=//span[contains(text(),'Account Payment')]");
+		ReviewOrderLabel = page.locator("xpath=//span[contains(text(),'Review Order')]");
+		reviewContentMsg = page.locator("xpath=//p[@class='p3-page-checkout__review-content-message']");
+		reviewContentMsgLink = page.locator("xpath=//a[contains(text(),'LiftMaster Policies and Procedures')]");
+		ShippingFromCheckoutLabel = page.locator("xpath=//h2[contains(text(),'Shipping from:')]");
+		ProductNameCheckoutPage = page.locator("xpath=(//a[@class='p3-product__name'])[1]");
+		ProductDescCheckoutPage = page.locator("xpath=(//p[@class='p3-product__description'])[1]");
+		ProductEachPriceCheckoutPage = page.locator("xpath=(//p[@class='p3-product__my-price'])[1]");
+		ProductQTYCheckoutPage = page.locator("xpath=(//div[@class='p3-product-card-preview__description--qty-checkout'])[1]");
+		ProductTotPrice = page.locator("xpath=(//div[contains(@class,'p3-product__total-price')])[1]//p[@class='p3-product__my-price']");
+		SummaryPlaceOrderBtn = page.locator("#summaryStepPlaceOrderBtn");
+		OrderTotalLabel = page.locator("xpath=//span[contains(text(),'Order Total *')]");
+		OrderTotalPrice = page.locator("xpath=//span[contains(text(),'Order Total *')]//following-sibling::span");
+		OrderTotStickyMsg = page.locator("xpath=//span[contains(text(),'No shipping costs or tax are included in the total')]");
+		BackToCartLink = page.locator("xpath=//a[contains(text(),'Back to cart')]");
+		BillingAddress = page.locator("xpath=//h4[contains(text(),'Billing Address')]");
+		BillingAddresMsg = page.locator("xpath=//p[contains(text(),'If your Credit Card billing address is different than your delivery address, please use this form to enter a different billing address')]");
+		BillingAddresCheckBox = page.locator("xpath=//span[contains(text(),'Enter a different billing address')]");
+		BillingAddressFname = page.locator("#p3-checkout-form__billing-address-first-last-name");
+		BillingCountryDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__paymentDetailsForm_country']//div[@class='p3-dropdown__button']");
+		BillingAddresCountrySelect = page.locator("xpath=//input[@id='p3-dropdown__paymentDetailsForm_country-0']//parent::label");
+		BillingAddLane1 = page.locator("#p3-checkout-form__billing-address-address-one");
+		BillingAddLane2 = page.locator("#p3-checkout-form__billing-address-address-two");
+		BillingAddCity = page.locator("#p3-checkout-form__billing-address-city");
+		BillingAddStateDD = page.locator("xpath=//div[@data-dropdown='p3-dropdown__paymentDetailsForm_region']//div[@class='p3-dropdown__button']");
+		BillingAddStateDD1 = page.locator("xpath=//input[@id='p3-dropdown__paymentDetailsForm_region-0']//parent::label");
+		BillingAddZipCode = page.locator("#p3-checkout-form__billing-address-zip-code");
+		BillingAddSaveBtn = page.locator("#paymentDetailsFormSave");
+		PaymentLabel = page.locator("xpath=//span[contains(text(),'Payment')]");
+		EstShipdate = page.locator("xpath=//p[@class = 'p3-product__estshipdate']");
 	}
 }

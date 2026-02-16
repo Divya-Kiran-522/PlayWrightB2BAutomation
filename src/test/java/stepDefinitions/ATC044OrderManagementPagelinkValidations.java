@@ -1,11 +1,8 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.MyTemplatesPage;
 import pageObjects.OrderHistoryPage;
 import pageObjects.OrderManagementPage;
@@ -16,16 +13,16 @@ import pageObjects.WarrantyClaimPage;
 
 public class ATC044OrderManagementPagelinkValidations extends BaseClass {
 	
-	OrderManagementPage orderManagementPage = PageFactory.initElements(driver, OrderManagementPage.class);
-	OrderHistoryPage orderHistoryPage = PageFactory.initElements(driver, OrderHistoryPage.class);
-	RGAPage rgaPage = PageFactory.initElements(driver, RGAPage.class);
-	SaveCartPage saveCartPage = PageFactory.initElements(driver, SaveCartPage.class);
-	WarrantyClaimPage warrantyClaimPage = PageFactory.initElements(driver, WarrantyClaimPage.class);
-	MyTemplatesPage myTemplatesPage = PageFactory.initElements(driver, MyTemplatesPage.class);
+	OrderManagementPage orderManagementPage = new OrderManagementPage();
+	OrderHistoryPage orderHistoryPage = new OrderHistoryPage();
+	RGAPage rgaPage = new RGAPage();
+	SaveCartPage saveCartPage = new SaveCartPage();
+	WarrantyClaimPage warrantyClaimPage = new WarrantyClaimPage();
+	MyTemplatesPage myTemplatesPage = new MyTemplatesPage();
 	
 	@Given("^User navigate to Order Management page$")
 	public void user_navigate_to_Order_Management_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"order-management");
+		page.navigate(configFileReader.getApplicationUrl()+"order-management");
 	}
 
 	@Then("^User verifies Web elements in order management page$")
@@ -56,7 +53,7 @@ public class ATC044OrderManagementPagelinkValidations extends BaseClass {
 		jsClick(orderManagementPage.ReturnHistoryLink);
 	    verifypageURL("return-orders/history");
 	    isElementDisplayed(rgaPage.RGAHistoryTitle, true);
-	    driver.navigate().to(configFileReader.getApplicationUrl()+"order-management");
+	    page.navigate(configFileReader.getApplicationUrl()+"order-management");
 	    click(orderManagementPage.OrderManagementRGASubmissionPageLink);
 	    isElementDisplayed(rgaPage.RGAPageTitle, true);
 	    isElementDisplayed(rgaPage.RGAPageShipTOTitle, true);
@@ -66,10 +63,10 @@ public class ATC044OrderManagementPagelinkValidations extends BaseClass {
 	@Then("^user verifies Submit claim link and navigation$")
 	public void user_verifies_Submit_claim_link_and_navigation() throws Throwable {
 		jsClick(orderManagementPage.WarrantyClaimLink);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		scrollBottom();
 	    jsClick(warrantyClaimPage.WarrantyClaimCheckMark);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    jsClick(warrantyClaimPage.WarrantyClaimCheckNextButton);
 	    isElementDisplayed(warrantyClaimPage.WarrantyClaimTitle, true);
 	    verifypageURL("/warranty-claim");

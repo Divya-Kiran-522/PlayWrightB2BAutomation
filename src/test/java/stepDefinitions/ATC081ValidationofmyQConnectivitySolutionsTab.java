@@ -1,25 +1,23 @@
 package stepDefinitions;
 
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.HomePage;
 
 public class ATC081ValidationofmyQConnectivitySolutionsTab extends BaseClass {
-	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
-	Actions action = new Actions(driver);
+	HomePage homePage = new HomePage();
 	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^Hover on parts tab and verify myq Smart Home header link$")
 	public void hover_on_parts_tab_and_verify_myq_Smart_Home_header_link() throws Throwable {
-		driver.navigate().to(pdpurl+"myQ-connectivity-solutions");
-		driver.navigate().back();
+		page.navigate(pdpurl+"myQ-connectivity-solutions");
+		page.goBack(new Page.GoBackOptions().setWaitUntil(WaitUntilState.LOAD));
 		explicitWaitVisible(homePage.myQConnectivitySolutionTab);
 		elementHover(homePage.myQConnectivitySolutionTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.myQSmartHomeLink); 
 	}
 
@@ -32,7 +30,7 @@ public class ATC081ValidationofmyQConnectivitySolutionsTab extends BaseClass {
 	@Then("^Hover on parts tab and verify In Garage Delivery header link$")
 	public void hover_on_parts_tab_and_verify_In_Garage_Delivery_header_link() throws Throwable {
 		elementHover(homePage.myQConnectivitySolutionTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.InGarageDeliveryLink);	    
 	}
 
@@ -45,7 +43,7 @@ public class ATC081ValidationofmyQConnectivitySolutionsTab extends BaseClass {
 	@Then("^Hover on parts tab and verify myQ Smart Community Access header link$")
 	public void hover_on_parts_tab_and_verify_myQ_Smart_Community_Access_header_link() throws Throwable {
 		elementHover(homePage.myQConnectivitySolutionTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.myQSmartCommAccessLink);	    
 	}
 
@@ -58,7 +56,7 @@ public class ATC081ValidationofmyQConnectivitySolutionsTab extends BaseClass {
 	@Then("^Hover on parts tab and verify myQ Smart Facility Access header link$")
 	public void hover_on_parts_tab_and_verify_myQ_Smart_Facility_Access_header_link() throws Throwable {
 		elementHover(homePage.myQConnectivitySolutionTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.myQSmartFacilityAccessLink);	    
 	}
 

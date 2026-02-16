@@ -1,12 +1,8 @@
 package stepDefinitions;
 
-
-
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.OrderHistoryDetailsPage;
 import pageObjects.OrderHistoryPage;
 import pageObjects.OrderManagementPage;
@@ -17,16 +13,16 @@ import pageObjects.WarrantyClaimPage;
 
 public class SmokeOrderManagementVerifications extends BaseClass {
 	String URLOrderManagement = configFileReader.getApplicationUrl();
-	OrderManagementPage orderManagementPage = PageFactory.initElements(driver, OrderManagementPage.class);
-	SaveCartPage saveCartpage = PageFactory.initElements(driver, SaveCartPage.class);
-	OrderHistoryPage orderHistoryPage = PageFactory.initElements(driver, OrderHistoryPage.class);
-	OrderHistoryDetailsPage orderHistoryDetailPage = PageFactory.initElements(driver, OrderHistoryDetailsPage.class);
-	WarrantyClaimPage warrantyClaimPage = PageFactory.initElements(driver, WarrantyClaimPage.class);
-	RGAPage rgaPage =PageFactory.initElements(driver, RGAPage.class);
-	
+	OrderManagementPage orderManagementPage = new OrderManagementPage();
+	SaveCartPage saveCartpage = new SaveCartPage();
+	OrderHistoryPage orderHistoryPage = new OrderHistoryPage();
+	OrderHistoryDetailsPage orderHistoryDetailPage = new OrderHistoryDetailsPage();
+	WarrantyClaimPage warrantyClaimPage = new WarrantyClaimPage();
+	RGAPage rgaPage = new RGAPage();
+
 	@Then("^User will navigate to order management page$")
 	public void user_will_navigate_to_order_management_page() throws Throwable {
-		driver.navigate().to(URLOrderManagement+"order-management");
+		page.navigate(URLOrderManagement+"order-management");
 	}
 
 	@Then("^User verifies elements present in order management page$")
@@ -40,7 +36,7 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 
 	@Given("^user navigates to saved cart page$")
 	public void user_navigates_to_saved_cart_page() throws Throwable {
-	    click(orderManagementPage.OrderManagementSavedCartLink);	    
+	    click(orderManagementPage.OrderManagementSavedCartLink);
 	}
 
 	@Then("^User verifies elements in saved cart page$")
@@ -51,7 +47,7 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 
 	@Given("^user navigates to Order history page$")
 	public void user_navigates_to_Order_history_page() throws Throwable {
-	    click(orderManagementPage.OrderManagementOrderHistoryLink);	    
+	    click(orderManagementPage.OrderManagementOrderHistoryLink);
 	}
 
 	@Then("^User verifies elements in Order history page$")
@@ -77,15 +73,15 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 
 	@Given("^user navigates to Warranty claim  page$")
 	public void user_navigates_to_Warranty_claim_page() throws Throwable {
-	    jsClick(orderManagementPage.OrderManagementSubmitClaimLink);	    
+	    jsClick(orderManagementPage.OrderManagementSubmitClaimLink);
 	}
 
 	@Given("^user clicks on check box$")
 	public void user_clicks_on_check_box() throws Throwable {
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		scrollBottom();
 	    jsClick(warrantyClaimPage.WarrantyClaimCheckMark);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    jsClick(warrantyClaimPage.WarrantyClaimCheckNextButton);
 	}
 
@@ -98,7 +94,7 @@ public class SmokeOrderManagementVerifications extends BaseClass {
 
 	@Given("^user navigates to RGA submission  page$")
 	public void user_navigates_to_RGA_submission_page() throws Throwable {
-	    click(orderManagementPage.OrderManagementRGASubmissionPageLink);	    
+	    click(orderManagementPage.OrderManagementRGASubmissionPageLink);
 	}
 
 	@Then("^User verifies main elements in RGA submission page$")

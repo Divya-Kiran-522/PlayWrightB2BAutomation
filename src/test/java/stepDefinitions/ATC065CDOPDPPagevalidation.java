@@ -1,14 +1,11 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
+import io.cucumber.java.en.Then;
 import pageObjects.PDPPage;
 
 public class ATC065CDOPDPPagevalidation extends BaseClass {
-	PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
-	Actions action = new Actions(driver);
+	PDPPage pdpPage = new PDPPage();
 
 
 	@Then("^user verifies web elements in CDO PDP page$")
@@ -29,7 +26,7 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 	    isElementDisplayed(pdpPage.CDOProductStartingatLabel, true);
 	    isElementDisplayed(pdpPage.CDOproductPrice, true);
 	    //isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);
-		driver.navigate().refresh();
+		page.reload();
 	    //isElementDisplayed(pdpPage.ProductQTYBox, true);
 	    isElementDisplayed(pdpPage.ProductAddToCartCTA, true);
 	}
@@ -44,12 +41,12 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 	    jsClick(pdpPage.THorsePowerLabel3);
 	    isElementDisplayed(pdpPage.SpecialModificationLabel, true);
 	    jsClick(pdpPage.DAMPENVButton);
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 	    jsClick(pdpPage.HostHanding);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		/*jsClick(pdpPage.ModificationDD);
 		jsClick(pdpPage.Option3);
-	    //Thread.sleep(2000);
+	    //page.waitForTimeout(2000);
 	    //jsClick(pdpPage.Modification2);
 	    //jsClick(pdpPage.Modification2Option1);*/
 	}
@@ -62,7 +59,7 @@ public class ATC065CDOPDPPagevalidation extends BaseClass {
 		isElementDisplayed(pdpPage.TDoorHeight, true);
 	    /*isElementDisplayed(pdpPage.FIModifications, true);
 	    jsClick(pdpPage.FIModificationsLabel);
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 	    jsClick(pdpPage.FIModificationsLabel1);
 	    isElementDisplayed(pdpPage.productPrice, true);
 	    isElementDisplayed(pdpPage.ProductPriceDisclaimer, true);

@@ -1,18 +1,14 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.PDPPage;
 
 import java.util.List;
 
 public class ATC104ValidationofRailsProductonPDPPageforCAUser extends BaseClass {
-    PDPPage pdpPage = PageFactory.initElements(driver, PDPPage.class);
+    PDPPage pdpPage = new PDPPage();
 
     @Then("^User verifies BuilderSPM section for product with rails$")
     public void user_verifies_BuilderSPM_section_for_product_with_rails() throws Throwable {
@@ -39,10 +35,9 @@ public class ATC104ValidationofRailsProductonPDPPageforCAUser extends BaseClass 
 
     @Then("^User Validates Rails Section for above product$")
     public void user_Validates_Rails_Section_for_above_product() throws Throwable {
-        By mySelector = By.xpath("//header/div[2]/div[2]/div[1]/div[4]/div[1]/section[4]");
-        List<WebElement> myElements = driver.findElements(mySelector);
-        for(WebElement e : myElements) {
-            System.out.println(e.getText());
+        var myElements = page.locator("xpath=//header/div[2]/div[2]/div[1]/div[4]/div[1]/section[4]").all();
+        for(var e : myElements) {
+            System.out.println(e.textContent());
         }
 
     }

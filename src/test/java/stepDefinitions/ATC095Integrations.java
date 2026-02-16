@@ -1,15 +1,11 @@
 package stepDefinitions;
 
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.support.PageFactory;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.ContentLandingPage;
 import pageObjects.GuestUserPages;
 import pageObjects.HomePage;
@@ -17,11 +13,11 @@ import pageObjects.ProfilePage;
 import pageObjects.StickyHeaderPage;
 
 public class ATC095Integrations extends BaseClass {
-	ContentLandingPage contentLandingPage= PageFactory.initElements(driver, ContentLandingPage.class);
+	ContentLandingPage contentLandingPage= new ContentLandingPage();
 
 	@Then("^User navigates to co op advertising page$")
 	public void user_navigates_to_co_op_advertising_page() throws Throwable {
-	   	driver.navigate().to(configFileReader.getApplicationUrl()+"co-op-program");
+	   	page.navigate(configFileReader.getApplicationUrl()+"co-op-program");
 	}
 
 	@Then("^verfies balihoo CTA$")
@@ -31,7 +27,7 @@ public class ATC095Integrations extends BaseClass {
 
 	@Given("^User navigates to Liftmaster Merchandise page$")
 	public void user_navigates_to_Liftmaster_Merchandise_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"merchandise-collateral");
+		page.navigate(configFileReader.getApplicationUrl()+"merchandise-collateral");
 	}
 
 	@Then("^verifies shop now button$")
@@ -47,7 +43,7 @@ public class ATC095Integrations extends BaseClass {
 
 	@Given("^User navigates to partner connect page$")
 	public void user_navigates_to_partner_connect_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"connect");
+		page.navigate(configFileReader.getApplicationUrl()+"connect");
 	}
 
 	@Then("^click on liftmaster partner rewards$")
@@ -63,7 +59,7 @@ public class ATC095Integrations extends BaseClass {
 
 	@Given("^User navigates to support page$")
 	public void user_navigates_to_support_page() throws Throwable {
-	   	 driver.navigate().to("https://support.partner.liftmaster.com/s");
+	   	 page.navigate("https://support.partner.liftmaster.com/s");
 	}
 
 	@Given("^verifies partner support page$")
@@ -73,8 +69,8 @@ public class ATC095Integrations extends BaseClass {
 
 	@Given("^User navigates to guest register page$")
 	public void user_navigates_to_guest_register_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
-		driver.navigate().to(configFileReader.getApplicationUrl()+"guestregister");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
+		page.navigate(configFileReader.getApplicationUrl()+"guestregister");
 	}
 
 	@Then("^verifies captch option in registration page$")

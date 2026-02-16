@@ -2,23 +2,21 @@ package stepDefinitions;
 
 import java.util.Properties;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.PDPPage;
 
 
 public class SmokePDPPageValidation extends BaseClass {
 	
 	String appurlPDP = configFileReader.getApplicationUrl();
-	PDPPage pDPage = PageFactory.initElements(driver, PDPPage.class);
+	PDPPage pDPage = new PDPPage();
 	   
 	@Then("^User will navigate to single SKU product PDP page \"([^\"]*)\"$")
 	public void user_will_navigate_to_single_SKU_product_PDP_page(String arg1) throws Throwable {
-		 driver.navigate().to(appurlPDP+arg1);
+		 page.navigate(appurlPDP+arg1);
 		 CompareExactText(pDPage.ProductTitle, arg1);
 	}
 
@@ -39,7 +37,7 @@ public class SmokePDPPageValidation extends BaseClass {
 
 	@Given("^User will navigate to GDO product PDP page \"([^\"]*)\"$")
 	public void user_will_navigate_to_GDO_product_PDP_page(String arg1) throws Throwable {
-		 driver.navigate().to(appurlPDP+arg1);
+		 page.navigate(appurlPDP+arg1);
 		 CompareExactText(pDPage.ProductTitle, arg1);
 	}
 
@@ -62,7 +60,7 @@ public class SmokePDPPageValidation extends BaseClass {
 
 	@Given("^User will navigate to CDO product PDP page \"([^\"]*)\"$")
 	public void user_will_navigate_to_CDO_product_PDP_page(String arg1) throws Throwable {
-		 driver.navigate().to(appurlPDP+arg1);
+		 page.navigate(appurlPDP+arg1);
 	}
 
 	@Given("^Verify Product Name Price CTA Summary Gallery Image Price disclaimer for CDO$")

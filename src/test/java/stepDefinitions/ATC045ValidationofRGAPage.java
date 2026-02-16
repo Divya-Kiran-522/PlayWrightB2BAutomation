@@ -1,12 +1,8 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.MyTemplatesPage;
 import pageObjects.OrderHistoryPage;
 import pageObjects.OrderManagementPage;
@@ -16,11 +12,11 @@ import pageObjects.SaveCartPage;
 import pageObjects.WarrantyClaimPage;
 
 public class ATC045ValidationofRGAPage extends BaseClass {
-	RGAPage rgaPage = PageFactory.initElements(driver, RGAPage.class);
+	RGAPage rgaPage = new RGAPage();
 
 	@Given("^User navigate to RGA page$")
 	public void user_navigate_to_RGA_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"rga");	    
+		page.navigate(configFileReader.getApplicationUrl()+"rga");	    
 	}
 
 	@Then("^User verifies Web elements in RGA form page$")
@@ -97,7 +93,7 @@ public class ATC045ValidationofRGAPage extends BaseClass {
 	    jsClick(rgaPage.AddAddressButton);
 	    jsClick(rgaPage.ShipToAddressSelect);
 	    jsClick(rgaPage.RGAShipToSaveButton);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	}
 
 	@Then("^User fills all mandatory fields in RGA form$")
@@ -141,24 +137,23 @@ public class ATC045ValidationofRGAPage extends BaseClass {
 
 	@Then("^verifies web elements in email confirmation body for RGA confirmation email$")
 	public void verifies_web_elements_in_email_confirmation_body_for_RGA_confirmation_email() throws Throwable {
-		driver.switchTo().frame("html_msg_body");
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		isElementDisplayed("//span[contains(text(),'LiftMaster Returned Goods Authorization')]", true);
 		isElementDisplayed("//span[contains(.,'Thank you for your return request. It is currently being processed. You should expect to see your RGA acknowledgement within 24 hours. Please save this email copy for your records.')]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'Sold-To Information')]")));
+			page.locator("xpath=//span[contains(text(),'Sold-To Information')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		} 
 		isElementDisplayed("//span[contains(text(),'Sold-To Information')]", true);
 		isElementDisplayed("//span[contains(text(),'Ship-To Information')]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'Return Goods Request Information')]")));
+			page.locator("xpath=//span[contains(text(),'Return Goods Request Information')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		} 
 		isElementDisplayed("//strong[contains(text(),'Requested By')]", true);
 		isElementDisplayed("//strong[contains(text(),'Original Order Number')]", true);
@@ -166,26 +161,26 @@ public class ATC045ValidationofRGAPage extends BaseClass {
 		isElementDisplayed("//strong[contains(text(),'Notes/Special Instructions')]", true);
 		isElementDisplayed("//strong[contains(text(),'Notes/Special Instructions')]//parent::span//following-sibling::span", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("(//strong[contains(text(),'Material/Part#:')])[1]")));
+			page.locator("xpath=//span[contains(text(),'Material/Part#:')])[1]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		}
 		isElementDisplayed("(//strong[contains(text(),'Quantity')])[1]", true);
 		isElementDisplayed("(//strong[contains(text(),'Return Reason Code')])[1]", true);
 		isElementDisplayed("(//strong[contains(text(),'Return Reason Symptom')])[1]", true);
 		isElementDisplayed("(//strong[contains(text(),'Serial#')])[1]", true);
 		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")));
+			page.locator("xpath=//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")
+					.evaluate("el => el.scrollIntoView(true)");
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
+			page.navigate(configFileReader.getApplicationUrl());
 		}
 		isElementDisplayed("//span[contains(text(),'The Chamberlain Group LLC')]", true);
 		isElementDisplayed("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]", true);
-		driver.navigate().to(configFileReader.getApplicationUrl());	    
+		page.navigate(configFileReader.getApplicationUrl());	    
 	}
 
 	@Given("^User clicks on save item button and click on add another RGA button$")
@@ -199,7 +194,7 @@ public class ATC045ValidationofRGAPage extends BaseClass {
 	public void user_fills_RGA_for_another_item_to_return() throws Throwable {
 		sendKeys(rgaPage.MaterialVal, "1234567");
 	    jsClick(rgaPage.ReturnReasonDD);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 	    jsClick(rgaPage.ReturnReasonDD3);
 	    sendKeys(rgaPage.QtyTB, "5");
 	    sendKeys(rgaPage.SerialNumTB, "123456");
@@ -209,7 +204,7 @@ public class ATC045ValidationofRGAPage extends BaseClass {
 	    jsClick(rgaPage.AddAnotherRGA);
 	    sendKeys(rgaPage.MaterialVal, "12345678");
 	    jsClick(rgaPage.ReturnReasonDD);
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 	    jsClick(rgaPage.ReturnReasonDD3);
 	    sendKeys(rgaPage.QtyTB, "50");
 	    sendKeys(rgaPage.SerialNumTB, "1234567");

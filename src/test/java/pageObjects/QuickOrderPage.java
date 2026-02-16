@@ -1,72 +1,41 @@
 package pageObjects;
 
-import java.time.Duration;
-
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
+import com.microsoft.playwright.*;
 import baseClass.BaseClass;
 
-public class QuickOrderPage extends BaseClass{
-	
-	WebDriver driver;
-	WebDriverWait wait;
-	
-	@FindBy(how = How.LINK_TEXT, using = "Register Your Product")
-	public WebElement registerYourProductLink;
-	
-	@FindBy(how = How.ID, using = "quickOrderSearch")
-	public WebElement QuickOrderTextBox;
-	
-	@FindBy(how = How.ID, using = "quickOrderButton")
-	public WebElement QuickOrderAddToCart;
-	
-	@FindBy(how = How.CLASS_NAME, using = "current-lang")
-	public WebElement currentCountry;
-	
-	@FindBy(how = How.XPATH, using = "//button[@data-tealium-eyebrow-label= 'Quick Order']")
-	public WebElement QuickOrderPopUP;
+public class QuickOrderPage extends BaseClass {
 
-	@FindBy(how = How.XPATH, using = "//ul[@class='p3-header__navigation-secondary']//button[@data-tealium-eyebrow-label= 'Quick Order']")
-	public WebElement QuickOrderPopUP1;
+	public Locator registerYourProductLink;
+	public Locator QuickOrderTextBox;
+	public Locator QuickOrderAddToCart;
+	public Locator currentCountry;
+	public Locator QuickOrderPopUP;
+	public Locator QuickOrderPopUP1;
+	public Locator QuickOrderPopUP2;
+	public Locator QuickOrderWidgetTitle;
+	public Locator QuickOrdercloseicon;
+	public Locator QuickOrderTextBoxTitle;
+	public Locator QuickOrderQTYBoxTitle;
+	public Locator QuickOrderQTYBox;
+	public Locator QuickOrderSuccessMessage;
+	public Locator QuickOrderErrorMessage;
+	public Locator QuickOrderErrorMessageSpecialCharacters;
 
-	@FindBy(how = How.XPATH, using = "//button[normalize-space()='Quick Order']")
-	public WebElement QuickOrderPopUP2;
-
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'QUICK ORDER')]")
-	public WebElement QuickOrderWidgetTitle;
-	
-	@FindBy(how = How.XPATH, using = "//h2[contains(text(),'QUICK ORDER')]/following-sibling::button")
-	public WebElement QuickOrdercloseicon;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'Part, Accessory or Model Number')]")
-	public WebElement QuickOrderTextBoxTitle;
-	
-	@FindBy(how = How.XPATH, using = "//span[contains(text(),'QTY')]")
-	public WebElement QuickOrderQTYBoxTitle;
-	
-	@FindBy(how = How.ID, using = "quickOrderQty")
-	public WebElement QuickOrderQTYBox;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'has been added to your cart')]")
-	public WebElement QuickOrderSuccessMessage;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'No exact match found; please try the search bar.')]")
-	public WebElement QuickOrderErrorMessage;
-	
-	@FindBy(how = How.XPATH, using = "//p[contains(text(),'LiftMaster product numbers should not have special characters other than dashes or underscores. Please check your entry and try again.')]")
-	public WebElement QuickOrderErrorMessageSpecialCharacters;
-	
-	public QuickOrderPage(WebDriver driver) {
-		// TODO Auto-generated constructor stub
-
-		this.driver = driver;
-		new WebDriverWait(driver, Duration.ofSeconds(30));
-		PageFactory.initElements(this.driver, this);
+	public QuickOrderPage() {
+		registerYourProductLink = page.locator("xpath=//a[text()='Register Your Product']");
+		QuickOrderTextBox = page.locator("#quickOrderSearch");
+		QuickOrderAddToCart = page.locator("#quickOrderButton");
+		currentCountry = page.locator(".current-lang");
+		QuickOrderPopUP = page.locator("xpath=//button[@data-tealium-eyebrow-label= 'Quick Order']");
+		QuickOrderPopUP1 = page.locator("xpath=//ul[@class='p3-header__navigation-secondary']//button[@data-tealium-eyebrow-label= 'Quick Order']");
+		QuickOrderPopUP2 = page.locator("xpath=//button[normalize-space()='Quick Order']");
+		QuickOrderWidgetTitle = page.locator("xpath=//h2[contains(text(),'QUICK ORDER')]");
+		QuickOrdercloseicon = page.locator("xpath=//h2[contains(text(),'QUICK ORDER')]/following-sibling::button");
+		QuickOrderTextBoxTitle = page.locator("xpath=//span[contains(text(),'Part, Accessory or Model Number')]");
+		QuickOrderQTYBoxTitle = page.locator("xpath=//span[contains(text(),'QTY')]");
+		QuickOrderQTYBox = page.locator("#quickOrderQty");
+		QuickOrderSuccessMessage = page.locator("xpath=//p[contains(text(),'has been added to your cart')]");
+		QuickOrderErrorMessage = page.locator("xpath=//p[contains(text(),'No exact match found; please try the search bar.')]");
+		QuickOrderErrorMessageSpecialCharacters = page.locator("xpath=//p[contains(text(),'LiftMaster product numbers should not have special characters other than dashes or underscores. Please check your entry and try again.')]");
 	}
 }

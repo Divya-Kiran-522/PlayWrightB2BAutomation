@@ -2,12 +2,10 @@ package stepDefinitions;
 
 import java.util.Random;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.CartPage;
 import pageObjects.CheckoutPage;
 import pageObjects.HomePage;
@@ -15,13 +13,13 @@ import pageObjects.PDPPage;
 import pageObjects.SaveCartPage;
 
 public class ATC075CheckoutPageReviewSection extends BaseClass {
-	CheckoutPage checkoutPage = PageFactory.initElements(driver, CheckoutPage.class);
+	CheckoutPage checkoutPage = new CheckoutPage();
 
 	@Then("^Verify account payment label$")
 	public void verify_account_payment_label() throws Throwable {
-		Thread.sleep(4000);
+		page.waitForTimeout(4000);
 		pageLoadTimeout();
-	    isElementDisplayed(checkoutPage.AccountPaymentLabel, true);	    
+	    isElementDisplayed(checkoutPage.AccountPaymentLabel, true);
 	}
 
 	@Then("^the verify review section web elements$")
@@ -37,7 +35,7 @@ public class ATC075CheckoutPageReviewSection extends BaseClass {
 	public void click_on_liftmaster_policies_and_procedures_and_verify_page_navigation() throws Throwable {
 	    jsClick(checkoutPage.reviewContentMsgLink);
 	    verifypageURL("/policies-and-procedures");
-	    driver.navigate().back();
+	    page.goBack();
 	    pageLoadTimeout();
 	}
 
@@ -55,15 +53,15 @@ public class ATC075CheckoutPageReviewSection extends BaseClass {
 	    isElementDisplayed(checkoutPage.OrderTotStickyMsg, true);
 	    isElementDisplayed(checkoutPage.CheckoutStickyPlaceOrderButton, true);
 	}
-	
+
 	@Then("^User clicks on payment label and get back to payment section$")
 	public void User_clicks_on_payment_label_and_get_back_to_payment_section() throws Throwable {
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 		jsClick(checkoutPage.PaymentLabel);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    pageLoadTimeout();
 	}
-	
+
 	@Then("^user Adds address in the billing address section$")
 	public void user_Adds_address_in_the_billing_address_section() throws Throwable {
 	    isElementDisplayed(checkoutPage.BillingAddress, true);
@@ -80,8 +78,8 @@ public class ATC075CheckoutPageReviewSection extends BaseClass {
 	    sendKeys(checkoutPage.BillingAddZipCode, "48843");
 	    isElementDisplayed(checkoutPage.BillingAddLane1, true);
 	    click(checkoutPage.BillingAddLane1);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    jsClick(checkoutPage.BillingAddSaveBtn);
-	    Thread.sleep(5000);
+	    page.waitForTimeout(5000);
 	}
 }

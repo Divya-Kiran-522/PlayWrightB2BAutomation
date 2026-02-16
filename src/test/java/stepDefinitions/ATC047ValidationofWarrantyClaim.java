@@ -1,20 +1,16 @@
 package stepDefinitions;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.WarrantyClaimPage;
 
 public class ATC047ValidationofWarrantyClaim extends BaseClass {
-	WarrantyClaimPage WCPage = PageFactory.initElements(driver, WarrantyClaimPage.class);
+	WarrantyClaimPage WCPage = new WarrantyClaimPage();
 
 	@Given("^User navigate to Terms and conditions of Warranty claim page$")
 	public void user_navigate_to_Terms_and_conditions_of_Warranty_claim_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"warranty-claim");
+		page.navigate(configFileReader.getApplicationUrl()+"warranty-claim");
 	}
 
 	@Then("^User verifies web elements in Terms and conditions of Warranty claim page$")
@@ -27,11 +23,11 @@ public class ATC047ValidationofWarrantyClaim extends BaseClass {
 
 	@Given("^User navigate to Warranty claim page$")
 	public void user_navigate_to_Warranty_claim_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"warranty-claim");
-		Thread.sleep(3000);
+		page.navigate(configFileReader.getApplicationUrl()+"warranty-claim");
+		page.waitForTimeout(3000);
 		scrollBottom();
 	    jsClick(WCPage.WarrantyClaimCheckMark);
-	    Thread.sleep(3000);
+	    page.waitForTimeout(3000);
 	    jsClick(WCPage.WarrantyClaimCheckNextButton);
 	}
 
@@ -106,39 +102,35 @@ public class ATC047ValidationofWarrantyClaim extends BaseClass {
 
 	@Then("^verifies web elements in email confirmation body for Warranty claim confirmation email$")
 	public void verifies_web_elements_in_email_confirmation_body_for_Warranty_claim_confirmation_email() throws Throwable {
-		driver.switchTo().frame("html_msg_body");
-		Thread.sleep(3000);
+		page.waitForTimeout(3000);
 		isElementDisplayed("//span[contains(text(),'Warranty Support Claim')]", true);
 		isElementDisplayed("//a[contains(text(),'Denise.Racana@liftmaster.com')]", true);
-		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//a[contains(text(),'Denise.Racana@liftmaster.com')]")));
+		/*try {
+			page.evaluate("arguments[0].scrollIntoView(true);"),'Denise.Racana@liftmaster.com')]"));
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
-		} 
+			page.navigate(configFileReader.getApplicationUrl());
+		} */
 		isElementDisplayed("//span[contains(text(),'Claim Number:')]", true);
 		isElementDisplayed("//span[contains(text(),'Dealer ID:')]", true);
 		isElementDisplayed("//span[contains(text(),' THE CHAMBERLAIN GROUP LLC ')]", true);
 		isElementDisplayed("//strong[contains(text(),'Contact Email Address')]", true);
-		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//strong[contains(text(),'Contact Email Address')]")));
+		/*try {
+			page.evaluate("arguments[0].scrollIntoView(true);"),'Contact Email Address')]"));
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
-		} 
+			page.navigate(configFileReader.getApplicationUrl());
+		} */
 		isElementDisplayed("//strong[contains(text(),'Model Number')]", true);
 		isElementDisplayed("//strong[contains(text(),'Submitted On')]", true);
-		try {
-			JavascriptExecutor jse = (JavascriptExecutor) driver;
-			jse.executeScript("arguments[0].scrollIntoView(true);",driver.findElement(By.xpath("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]")));
+		/*try {
+			page.evaluate("arguments[0].scrollIntoView(true);"),'300 Windsor Drive Oak Brook, IL')]"));
 		} catch (Exception e) {
 			e.printStackTrace();
-			driver.navigate().to(configFileReader.getApplicationUrl());
-		}
+			page.navigate(configFileReader.getApplicationUrl());
+		}*/
 		isElementDisplayed("//span[contains(text(),'2024 The Chamberlain Group LLC')]", true);
 		isElementDisplayed("//span[contains(text(),'300 Windsor Drive Oak Brook, IL')]", true);
-		driver.navigate().to(configFileReader.getApplicationUrl());
+		page.navigate(configFileReader.getApplicationUrl());
 	}
 }

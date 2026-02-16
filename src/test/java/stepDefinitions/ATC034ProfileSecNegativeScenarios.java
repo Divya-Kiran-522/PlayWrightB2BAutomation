@@ -2,16 +2,13 @@ package stepDefinitions;
 
 import java.util.Random;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 public class ATC034ProfileSecNegativeScenarios extends BaseClass {
-	ProfilePage profilePage= PageFactory.initElements(driver, ProfilePage.class);
+	ProfilePage profilePage= new ProfilePage();
 
 	@Then("^user validates First name and last name text box with invalid values$")
 	public void user_validates_First_name_and_last_name_text_box_with_invalid_values() throws Throwable {
@@ -28,7 +25,7 @@ public class ATC034ProfileSecNegativeScenarios extends BaseClass {
 
 	@Then("^Verifies Primary phone with invalid mobile numbers$")
 	public void verifies_Primary_phone_with_invalid_mobile_numbers() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account");
+		page.navigate(configFileReader.getApplicationUrl()+"my-account");
 		sendKeys(profilePage.PrimaryPhoneTB, "123456789012");
 		click(profilePage.NameandContactHeading);
 		jsClick(profilePage.ProfileSaveButton);
@@ -41,7 +38,7 @@ public class ATC034ProfileSecNegativeScenarios extends BaseClass {
 
 	@Then("^user validates old password text box with invalid password$")
 	public void user_validates_old_password_text_box_with_invalid_password() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account");
+		page.navigate(configFileReader.getApplicationUrl()+"my-account");
 		sendKeys(profilePage.OldPasswordTB, "Test1212");
 		sendKeys(profilePage.NewPasswordTB, "Test@123");
 		sendKeys(profilePage.ConfirmNewPasswordTB, "Test@123");
@@ -52,7 +49,7 @@ public class ATC034ProfileSecNegativeScenarios extends BaseClass {
 
 	@Then("^Verifies too short password$")
 	public void verifies_too_short_password() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account");
+		page.navigate(configFileReader.getApplicationUrl()+"my-account");
 		sendKeys(profilePage.NewPasswordTB, "Tes");
 		isElementDisplayed(profilePage.ErrorMsgTooShort, true);
 	}
@@ -71,7 +68,7 @@ public class ATC034ProfileSecNegativeScenarios extends BaseClass {
 
 	@Then("^verifies password matching$")
 	public void verifies_password_matching() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"my-account");
+		page.navigate(configFileReader.getApplicationUrl()+"my-account");
 		sendKeys(profilePage.OldPasswordTB, "Test@123");
 		sendKeys(profilePage.NewPasswordTB, "Test@123");
 		sendKeys(profilePage.ConfirmNewPasswordTB, "Test@123");

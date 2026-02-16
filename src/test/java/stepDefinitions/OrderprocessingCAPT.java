@@ -1,16 +1,14 @@
 package stepDefinitions;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.CheckoutPage;
 import pageObjects.LoginPage;
 
 public class OrderprocessingCAPT extends BaseClass {
-	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
-	CheckoutPage checkout = PageFactory.initElements(driver, CheckoutPage.class);
+	LoginPage loginpage = new LoginPage();
+	CheckoutPage checkout = new CheckoutPage();
 
 	
 	@Then("^User will add CA dropship address$")
@@ -21,7 +19,7 @@ public class OrderprocessingCAPT extends BaseClass {
 	    isElementDisplayed(checkout.DropShipAddressHeaderLabel, true);
 	    click(checkout.DropShipAddressCountryNameLabel);
 	    click("//li[@class='p3-dropdown__item']");
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 	    sendKeys(checkout.DropShipAddressLine1, "4879 Blind Bay Road");
 	    sendKeys(checkout.DropShipAddressCityName, "Sicamous");
 	    isElementDisplayed(checkout.DropShipAddressHeaderLabel, true);
@@ -29,9 +27,9 @@ public class OrderprocessingCAPT extends BaseClass {
 	    click("//input[@value='CA-BC']//parent::label");
 	    sendKeys(checkout.DropShipAddressPostalCode, "V0E 2V0");
 	    click(checkout.DropShipAddressHeaderLabel);
-	    Thread.sleep(2000);
+	    page.waitForTimeout(2000);
 	    ScrollToElement(checkout.DropShipAddressSaveButton);
 	    jsClick(checkout.DropShipAddressSaveButton);
-	    Thread.sleep(15000);
+	    page.waitForTimeout(15000);
 	}
 }

@@ -1,20 +1,18 @@
 package stepDefinitions;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.ProfilePage;
 
 
 public class SmokeProfilePagevalidations extends BaseClass {
 	String URLprofile = configFileReader.getApplicationUrl();
-	ProfilePage profilePage = PageFactory.initElements(driver, ProfilePage.class);
+	ProfilePage profilePage = new ProfilePage();
 	
 	@Then("^User navigate to profile page$")
 	public void user_navigate_to_profile_page() throws Throwable {
-	    driver.navigate().to(URLprofile+"my-account");
+	    page.navigate(URLprofile+"my-account");
 	}
 
 	@Then("^user verifies profile Section$")

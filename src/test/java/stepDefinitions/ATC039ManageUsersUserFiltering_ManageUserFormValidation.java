@@ -1,14 +1,13 @@
 package stepDefinitions;
 
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Then;
 import org.junit.Assert;
-import org.openqa.selenium.support.PageFactory;
 import pageObjects.UserFilteringPage;
 
 public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends BaseClass {
 
-    UserFilteringPage UserFilteringPage = PageFactory.initElements(driver, UserFilteringPage.class);
+    UserFilteringPage UserFilteringPage = new UserFilteringPage();
 
     @Then("^Verify the Company Administrator filters$")
     public void Verify_the_Company_Administrator_filters() throws Throwable {
@@ -19,7 +18,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify the Company Employee filters$")
@@ -31,7 +30,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify the Full Access filters$")
@@ -43,7 +42,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify the No Ordering With Limited Pricing filters$")
@@ -55,7 +54,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify the No Ordering Or Pricing filters$")
@@ -67,7 +66,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify the No Ordering With Pricing filters$")
@@ -79,12 +78,12 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
     }
 
     @Then("^Verify the Homeowner shared Diagnostics DHR Notification filters$")
     public void Verify_the_Homeowner_shared_Diagnostics_DHR_Notification_filters() throws Throwable{
-        Thread.sleep(4000);
+        page.waitForTimeout(4000);
         /*click(UserFilteringPage.homeownersharedDiagnosticsDHRNotificationCheckbox);
         String homeOwner = "Homeowner-shared Diagnostics (DHR) Notification";
         String value = getText(UserFilteringPage.totalRecords);
@@ -92,7 +91,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();*/
+        page.reload();*/
     }
 
     @Then("^Verify multiple filters$")
@@ -115,7 +114,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
     @Then("^Verify Tool tip message of the filters$")
     public void Verify_Tool_tip_message_of_the_filters() throws Throwable{
         elementHover(UserFilteringPage.firstToolTip);
-        Thread.sleep(3000);
+        page.waitForTimeout(3000);
         String efirstToolTipmsg = getText(pageObjects.UserFilteringPage.firstToolTipMsg);
         String firstToolTip = "Company Administrator - Can Control Rights and Access for Others" ;
         if (efirstToolTipmsg.contains(firstToolTip)) ;
@@ -148,17 +147,17 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         }
 
         /*elementHover(UserFilteringPage.fifthToolTip);
-        Thread.sleep(3000);
+        page.waitForTimeout(3000);
         String efifthToolTipmsg = getText(pageObjects.UserFilteringPage.fifthToolTipMsg);
         String fifthToolTip = "No Ordering Or Pricing - User cannot add products to the cart to see pricing or checkout; User has limited view into order history, but cannot see pricing on orders." ;
         if (efifthToolTipmsg.contains(fifthToolTip)) ;
         {
             Assert.assertTrue(true);
         }
-        driver.navigate().refresh();
+        page.reload();
 
         elementHover(UserFilteringPage.sixthToolTip);
-        Thread.sleep(3000);
+        page.waitForTimeout(3000);
         String eSixthToolTipmsg = getText(pageObjects.UserFilteringPage.sixthToolTipMsg);
         String sixthToolTip = "No Ordering With Pricing - User cannot place orders, but has full access to the rest of the site, including the ability to place items in the cart to see pricing and see order history, including pricing on orders." ;
         if (eSixthToolTipmsg.contains(sixthToolTip)) ;
@@ -167,7 +166,7 @@ public class ATC039ManageUsersUserFiltering_ManageUserFormValidation extends Bas
         }
 
         elementHover(UserFilteringPage.seventhToolTip);
-        Thread.sleep(3000);
+        page.waitForTimeout(3000);
         String eSeventhToolTipmsg = getText(pageObjects.UserFilteringPage.seventhToolTipMsg);
         String seventhToolTip = "Homeowner-shared Diagnostics (DHR) Notification - User has access to dealer notifications of diagnostic health reports." ;
         if (eSeventhToolTipmsg.contains(seventhToolTip)) ;

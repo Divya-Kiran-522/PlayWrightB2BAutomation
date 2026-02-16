@@ -1,14 +1,9 @@
 package stepDefinitions;
 
-import cucumber.api.java.en.Given;
-import gherkin.lexer.Th;
-import org.openqa.selenium.By;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
+import io.cucumber.java.en.Given;
 import baseClass.BaseClass;
-import cucumber.api.java.en.Then;
-import cucumber.api.java.en.When;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import pageObjects.DashBoardPage;
 import pageObjects.LoginPage;
 import pageObjects.PDPPage;
@@ -16,18 +11,13 @@ import pageObjects.PDPPage;
 import javax.swing.*;
 
 public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
-
-	Actions action = new Actions(driver);
-	LoginPage loginpage = PageFactory.initElements(driver, LoginPage.class);
-	DashBoardPage dashBoardPage = PageFactory.initElements(driver, DashBoardPage.class);
-	Actions actions = new Actions(driver);
-
+	LoginPage loginpage = new LoginPage();
+	DashBoardPage dashBoardPage = new DashBoardPage();
 	@Given("^User will log in as Partner Connect Dashboard Term user$")
 	public void user_will_log_in_as_Partner_Connect_Dashboard_Term_user() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		actions.moveToElement(loginpage.loginform).click();
-		driver.switchTo().frame("loginForm");
+		jsClick(loginpage.loginform);
 		sendKeys(loginpage.userName, "uat-dkidd@uat-re-sourceind.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
@@ -35,12 +25,12 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Then("^User navigates to Dashboard page$")
 	public void user_navigates_to_Dashboard_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"dashboard");
+		page.navigate(configFileReader.getApplicationUrl()+"dashboard");
 	}
 
 	@Then("^user verifies web elements of Dashboard Page$")
 	public void user_verifies_web_elements_of_Dashboard_Page() throws Throwable {
-		Thread.sleep(7000);
+		page.waitForTimeout(7000);
 		//jsClick(dashBoardPage.DashboardClosepopup);
 
 	}
@@ -72,10 +62,9 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Given("^User will log in as Free Freight Dashboard Term user$")
 	public void user_will_log_in_as_Free_Freight_Dashboard_Term_user() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		actions.moveToElement(loginpage.loginform).click();
-		driver.switchTo().frame("loginForm");
+		jsClick(loginpage.loginform);
 		sendKeys(loginpage.userName, "uat-dkidd@uat-re-sourceind.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
@@ -83,7 +72,7 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Then("^User navigates to Free Freight page$")
 	public void user_navigates_to_Free_Freight_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"incentivesfreefreight");
+		page.navigate(configFileReader.getApplicationUrl()+"incentivesfreefreight");
 
 	}
 
@@ -94,10 +83,9 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Given("^User will log in as Volume Discount Dashboard Term user$")
 	public void user_will_log_in_as_Volume_Discount_Dashboard_Term_user() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		actions.moveToElement(loginpage.loginform).click();
-		driver.switchTo().frame("loginForm");
+		jsClick(loginpage.loginform);
 		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
@@ -105,7 +93,7 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Then("^User navigates to Volume Discount page$")
 	public void user_navigates_to_Volume_Discount_page() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"incentivesvolumediscount");
+		page.navigate(configFileReader.getApplicationUrl()+"incentivesvolumediscount");
 
 	}
 
@@ -116,10 +104,9 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Given("^User will log in as Myq Rewards Dashboard Term user$")
 	public void user_will_log_in_as_Myq_Rewards_Dashboard_Term_user() throws Throwable {
-		driver.navigate().to(configFileReader.getApplicationUrl()+"logout");
+		page.navigate(configFileReader.getApplicationUrl()+"logout");
 		pageLoadTimeout();
-		actions.moveToElement(loginpage.loginform).click();
-		driver.switchTo().frame("loginForm");
+		jsClick(loginpage.loginform);
 		sendKeys(loginpage.userName, "uat-tompeel@uat-entryproducts.com");
 		sendKeys(loginpage.password, "12341234");
 		jsClick(loginpage.signinButton);
@@ -127,7 +114,7 @@ public class ATC117ValidatePartnerConnectDashboardpage extends BaseClass {
 
 	@Then("^User navigates to Myq Rewards page$")
 	public void user_navigates_to_Myq_Rewards_page() throws Throwable {
-		//driver.navigate().to(configFileReader.getApplicationUrl()+"incentivesvolumediscount");
+		//page.navigate(configFileReader.getApplicationUrl()+"incentivesvolumediscount");
 
 	}
 

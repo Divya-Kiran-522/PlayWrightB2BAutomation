@@ -1,23 +1,23 @@
 package stepDefinitions;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.WaitUntilState;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.HomePage;
 
 public class ATC080ValidationOfPartsTabLinks extends BaseClass {
-	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	HomePage homePage = new HomePage();
 	String pdpurl = configFileReader.getApplicationUrl();
 
 	@Then("^Hover on parts tab and verify GDO parts header link$")
 	public void hover_on_parts_tab_and_verify_GDO_parts_header_link() throws Throwable {
-		driver.navigate().to(pdpurl+"parts");
-		driver.navigate().back();
+		page.navigate(pdpurl+"parts");
+		page.goBack(new Page.GoBackOptions().setWaitUntil(WaitUntilState.LOAD));
 		explicitWaitVisible(homePage.PartsTab);
 		elementHover(homePage.PartsTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.GDOPartsLink);  
 	}
 
@@ -30,7 +30,7 @@ public class ATC080ValidationOfPartsTabLinks extends BaseClass {
 	@Then("^Hover on parts tab and verify CDO parts header link$")
 	public void hover_on_parts_tab_and_verify_CDO_parts_header_link() throws Throwable {
 		elementHover(homePage.PartsTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.CDOPartsLink);     
 	}
 
@@ -43,7 +43,7 @@ public class ATC080ValidationOfPartsTabLinks extends BaseClass {
 	@Then("^Hover on parts tab and verify Gate operators parts header link$")
 	public void hover_on_parts_tab_and_verify_Gate_operators_parts_header_link() throws Throwable {
 		elementHover(homePage.PartsTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.GateOperatorPartsLink);     
 	}
 
@@ -56,7 +56,7 @@ public class ATC080ValidationOfPartsTabLinks extends BaseClass {
 	@Then("^Hover on parts tab and verify Access control parts header link$")
 	public void hover_on_parts_tab_and_verify_Access_control_parts_header_link() throws Throwable {
 		elementHover(homePage.PartsTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.AccessControlPartsLink);     
 	}
 
@@ -69,7 +69,7 @@ public class ATC080ValidationOfPartsTabLinks extends BaseClass {
 	@Then("^Hover on parts tab and verify All Parts header link$")
 	public void hover_on_parts_tab_and_verify_All_Parts_header_link() throws Throwable {
 		elementHover(homePage.PartsTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.AllPartsLink);     
 	}
 
@@ -82,7 +82,7 @@ public class ATC080ValidationOfPartsTabLinks extends BaseClass {
 	@Then("^Hover on parts tab and verify Parts Prices List header link$")
 	public void hover_on_parts_tab_and_verify_Parts_Prices_List_header_link() throws Throwable {
 		elementHover(homePage.PartsTab);
-		Thread.sleep(1000);
+		page.waitForTimeout(1000);
 	    jsClick(homePage.PartsPriceListLink);     
 	}
 

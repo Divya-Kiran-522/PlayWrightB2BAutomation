@@ -1,23 +1,21 @@
 package stepDefinitions;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.CartPage;
 import pageObjects.HomePage;
 
 
 public class SmokeCartPageValidations extends BaseClass {
-	CartPage cartPage = PageFactory.initElements(driver, CartPage.class);
-	HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+	CartPage cartPage = new CartPage();
+	HomePage homePage = new HomePage();
 	String appurlCart = configFileReader.getApplicationUrl();
-	
+
 	@Given("^User will clear cart if there are any products present$")
 	public void i_will_clear_cart_if_there_are_any_products_present() throws Throwable {
-		driver.navigate().to(appurlCart+"cart");
-		Thread.sleep(3000);
+		page.navigate(appurlCart+"cart");
+		page.waitForTimeout(3000);
 		if(cartPage.CartPageClearcartIcon.isEnabled()) {
 			click(cartPage.CartPageClearcartIcon);
 			click(cartPage.CartPageClearCartPopUPButton);

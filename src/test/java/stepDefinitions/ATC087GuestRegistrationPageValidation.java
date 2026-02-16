@@ -1,15 +1,13 @@
 package stepDefinitions;
 
-import org.openqa.selenium.support.PageFactory;
-
 import baseClass.BaseClass;
-import cucumber.api.java.en.Given;
-import cucumber.api.java.en.Then;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
 import pageObjects.HomePage;
 import pageObjects.LoginPage;
 
 public class ATC087GuestRegistrationPageValidation extends BaseClass {
-	LoginPage loginPage = PageFactory.initElements(driver, LoginPage.class);
+	LoginPage loginPage = new LoginPage();
 
 	@Then("^user click on my company doesnt have a liftmaster partner account$")
 	public void user_click_on_my_company_doesnt_have_a_liftmaster_partner_account() throws Throwable {
