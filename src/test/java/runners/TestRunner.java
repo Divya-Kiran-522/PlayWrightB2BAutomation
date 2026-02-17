@@ -13,7 +13,7 @@ import java.io.IOException;
         features = "src/test/resources/features",
         glue = {"stepDefinitions"},
         plugin = {"pretty", "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
-        tags = "@ATC04",
+        tags = "@ATC088",
         monochrome = true
 )
 
