@@ -4,13 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="Fixes for failed test cases">
+    <list default="true" id="2dacfa4a-fd43-455f-a4b8-c0de250b9c4b" name="Changes" comment="PlayWright Test Cases">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="305" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -40,16 +44,21 @@
     &quot;state&quot;: &quot;OPEN&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">
-    <option name="selectedUrlAndAccountId">
-      <UrlAndAccount>
-        <option name="accountId" value="3ffe3fc9-ba38-4ca1-8770-e3d6747ad45a" />
-        <option name="url" value="https://github.com/Chamberlain-eBusiness/b2bautomation.git" />
-      </UrlAndAccount>
-    </option>
-  </component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "git@github.com:Divya-Kiran-522/PlayWrightB2BAutomation.git",
+    "accountId": "e8218648-4c24-46e1-8503-b4128ee1609e"
+  }
+}]]></component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="AISelfReview" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -66,21 +75,32 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ASKED_ADD_EXTERNAL_FILES": "true",
+    "JUnit.TestRunner.executor": "Run",
+    "Maven.B2BAutomation [clean].executor": "Run",
+    "Maven.B2BAutomation [install].executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "xenodochial-brahmagupta",
     "ignore.virus.scanning.warn.message": "true",
     "jdk.selected.JAVA_MODULE": "openjdk-19",
-    "last_opened_file_path": "C:/Users/dkiran/GitB2BAutomation/b2bautomation",
-    "project.structure.last.edited": "SDKs",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/Playwright/PlayWrightB2BAutomation",
+    "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "reference.projectsettings.compiler.javacompiler"
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\dkiran\B2B Automation\src\test\resources\features" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Playwright\PlayWrightB2BAutomation\src\main\resources" />
     </key>
   </component>
   <component name="RunManager" selected="JUnit.TestRunner">
@@ -193,7 +213,7 @@
         </pattern>
       </extension>
       <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
-      <option name="ALTERNATIVE_JRE_PATH" value="corretto-1.8" />
+      <option name="ALTERNATIVE_JRE_PATH" value="C:/Program Files/Java/jdk-17" />
       <option name="PACKAGE_NAME" value="runners" />
       <option name="MAIN_CLASS_NAME" value="runners.TestRunner" />
       <option name="METHOD_NAME" value="" />
@@ -234,6 +254,13 @@
       </list>
     </recent_temporary>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -243,26 +270,29 @@
       <option name="presentableId" value="Default" />
       <updated>1679747438808</updated>
     </task>
-    <task id="LOCAL-00001" summary="Updated Editshipto and users">
-      <created>1679755440347</created>
+    <task id="LOCAL-00001" summary="PlayWright Test Cases">
+      <option name="closed" value="true" />
+      <created>1771271805656</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1679755440347</updated>
+      <updated>1771271805656</updated>
     </task>
-    <task id="LOCAL-00002" summary="Updated Editshipto and users">
-      <created>1679755678739</created>
+    <task id="LOCAL-00002" summary="PlayWright Test Cases">
+      <option name="closed" value="true" />
+      <created>1771298176386</created>
       <option name="number" value="00002" />
       <option name="presentableId" value="LOCAL-00002" />
       <option name="project" value="LOCAL" />
-      <updated>1679755678739</updated>
+      <updated>1771298176386</updated>
     </task>
-    <task id="LOCAL-00003" summary="Incentives Test Cases are included">
-      <created>1679853335857</created>
+    <task id="LOCAL-00003" summary="PlayWright Test Cases">
+      <option name="closed" value="true" />
+      <created>1771298363937</created>
       <option name="number" value="00003" />
       <option name="presentableId" value="LOCAL-00003" />
       <option name="project" value="LOCAL" />
-      <updated>1679853335857</updated>
+      <updated>1771298363937</updated>
     </task>
     <task id="LOCAL-00004" summary="Incentives Test Cases are included">
       <created>1679878122817</created>
@@ -422,7 +452,7 @@
       <option name="project" value="LOCAL" />
       <updated>1713354005354</updated>
     </task>
-    <task id="LOCAL-00025" summary="Modifed test data">
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -461,7 +491,8 @@
     <MESSAGE value="Modifed test data" />
     <MESSAGE value="Created SSO logins" />
     <MESSAGE value="Fixes for failed test cases" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixes for failed test cases" />
+    <MESSAGE value="PlayWright Test Cases" />
+    <option name="LAST_COMMIT_MESSAGE" value="PlayWright Test Cases" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -477,6 +508,10 @@
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/B2B_Automation$Scenario__Product_Detail_Page_SPM_Product_accessories_adding_to_cart_.ic" NAME="Scenario: Product Detail Page SPM Product accessories adding to cart. Coverage Results" MODIFIED="1681131112922" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false">
